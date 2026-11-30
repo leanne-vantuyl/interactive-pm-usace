@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labor and Obligations Reference | PROSPECT 355</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #B8972A;
+      --gold-light: #F5EDD4;
+      --army-dark: #1B2B1E;
+      --army-mid: #2E4A34;
+      --army-pale: #F2F5F0;
+      --ink: #1A1A1A;
+      --ink-2: #3D3D3D;
+      --ink-3: #6B6B6B;
+      --border: #D8D8D8;
+      --bg: #FFFFFF;
+      --surface: #F7F7F5;
+      --tag-bg: #EEF0ED;
+      --ref-navy: #1B3A6B;
+      --ref-green: #1B5C2A;
+      --ref-cw: #1B5C7A;
+      --ref-mp: #5B2D8E;
+      --ref-orange: #8B4000;
+      --alert-bg: #FEF9EC;
+      --alert-border: #B8972A;
+      --warn-bg: #FDF2F2;
+      --warn-border: #C0392B;
+      --font-scale: 1;
+    }
+    [data-theme="dark"] {
+      --gold: #D4AA3A;
+      --gold-light: #3A2F10;
+      --army-dark: #E8EDE8;
+      --army-mid: #A8C4A8;
+      --army-pale: #1A1E1A;
+      --ink: #EAEAEA;
+      --ink-2: #C4C4C4;
+      --ink-3: #8A8A8A;
+      --border: #3A3A3A;
+      --bg: #121212;
+      --surface: #1E1E1C;
+      --tag-bg: #2A2E2A;
+      --ref-navy: #7AAAD4;
+      --ref-green: #7AC47A;
+      --ref-cw: #7AC4D4;
+      --ref-mp: #B47AE4;
+      --ref-orange: #D4884A;
+      --alert-bg: #2A2410;
+      --alert-border: #D4AA3A;
+      --warn-bg: #2A1A1A;
+      --warn-border: #E07070;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ---- topbar ---- */
+    .topbar {
+      background: var(--army-dark);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 1rem;
+    }
+    .topbar-left { display: flex; align-items: center; gap: .75rem; }
+    .topbar-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .topbar-sep { color: rgba(255,255,255,.25); font-size: 1.1rem; }
+    .topbar-title { font-size: .85rem; color: rgba(255,255,255,.8); }
+    .topbar-right { display: flex; align-items: center; gap: .5rem; }
+    .ctrl-btn {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.8);
+      border-radius: 4px;
+      padding: .3rem .65rem;
+      font-size: .75rem;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,.15); }
+    .back-link {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      padding: .3rem .65rem;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 4px;
+      transition: color .15s;
+    }
+    .back-link:hover { color: #fff; }
+
+    /* ---- page layout ---- */
+    .page-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem max(1rem, env(safe-area-inset-left, 0px)) 4rem max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* ---- page header ---- */
+    .page-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .4rem;
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--army-dark);
+      line-height: 1.2;
+      margin-bottom: .6rem;
+    }
+    [data-theme="dark"] .page-title { color: var(--gold); }
+    .page-lede {
+      font-size: .925rem;
+      color: var(--ink-2);
+      max-width: 680px;
+      line-height: 1.65;
+    }
+
+    /* ---- section headers ---- */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .4rem;
+      margin: 2rem 0 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--army-dark);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .section-title { color: var(--gold); }
+    .section-body {
+      font-size: .9rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    /* ---- reference tables ---- */
+    .ref-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .875rem;
+      min-width: 540px;
+    }
+    .ref-table th {
+      background: var(--surface);
+      text-align: left;
+      padding: .55rem .8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 2px solid var(--border);
+    }
+    .ref-table td {
+      padding: .6rem .8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .ref-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      width: 22%;
+      white-space: nowrap;
+    }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tr.section-row td {
+      background: var(--surface);
+      font-family: 'DM Mono', monospace;
+      font-size: .66rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: .35rem .8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ---- lifecycle flow ---- */
+    .lifecycle-flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .lf-step {
+      background: var(--surface);
+      padding: .85rem .75rem;
+      text-align: center;
+    }
+    .lf-step.active {
+      background: var(--army-dark);
+    }
+    [data-theme="dark"] .lf-step.active {
+      background: var(--army-mid);
+    }
+    .lf-num {
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      color: var(--ink-3);
+      letter-spacing: .08em;
+      margin-bottom: .2rem;
+    }
+    .lf-step.active .lf-num { color: rgba(255,255,255,.5); }
+    .lf-name {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .lf-step.active .lf-name { color: #fff; }
+    .lf-sub {
+      font-size: .72rem;
+      color: var(--ink-3);
+      margin-top: .2rem;
+      line-height: 1.3;
+    }
+    .lf-step.active .lf-sub { color: rgba(255,255,255,.65); }
+
+    /* ---- status flow (obligated lifecycle) ---- */
+    .status-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .sf-step {
+      flex: 1;
+      background: var(--surface);
+      padding: .85rem .8rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .sf-step:last-child { border-right: none; }
+    .sf-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      margin-bottom: .3rem;
+    }
+    .sf-label.committed { color: var(--ref-orange); }
+    .sf-label.obligated { color: var(--ref-navy); }
+    .sf-label.expended  { color: var(--ref-green); }
+    .sf-label.costed    { color: var(--ink-3); }
+    .sf-name {
+      font-weight: 600;
+      font-size: .88rem;
+      color: var(--ink);
+      margin-bottom: .3rem;
+    }
+    .sf-def {
+      font-size: .8rem;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+    .sf-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--ink-3);
+      padding: 0 .2rem;
+      flex-shrink: 0;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+    }
+
+    /* ---- alert / note boxes ---- */
+    .alert-box {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-left: 4px solid var(--alert-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .alert-box strong { color: var(--ink); }
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .warn-box strong { color: var(--ink); }
+
+    /* ---- report placeholder ---- */
+    .report-placeholder {
+      border: 2px dashed var(--border);
+      border-radius: 6px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+      background: var(--surface);
+    }
+    .report-placeholder .rp-icon {
+      font-size: 2rem;
+      margin-bottom: .5rem;
+      opacity: .4;
+    }
+    .report-placeholder .rp-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .35rem;
+    }
+    .report-placeholder .rp-desc {
+      font-size: .85rem;
+      color: var(--ink-3);
+      max-width: 440px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ---- two-col layout ---- */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+    }
+    .col-card-hdr {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .6rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .col-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .col-card li {
+      font-size: .85rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+      padding: .3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+    }
+    .col-card li:last-child { border-bottom: none; }
+    .col-card li::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: .35rem;
+    }
+
+    /* ---- divider ---- */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .lifecycle-flow { grid-template-columns: 1fr 1fr; }
+      .status-flow { flex-direction: column; }
+      .sf-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .sf-step:last-child { border-bottom: none; }
+      .sf-arrow { display: none; }
+      .two-col { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">PROSPECT 355</span>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-title">Labor &amp; Obligations Reference</span>
+  </div>
+  <div class="topbar-right">
+    <a class="back-link" href="index.html">&#8592; Home</a>
+    <button class="ctrl-btn" onclick="toggleTheme()">&#9680; Theme</button>
+    <button class="ctrl-btn" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="eyebrow">PROSPECT 355 &middot; Reference</div>
+    <h1 class="page-title">Labor and Obligations</h1>
+    <p class="page-lede">How funds move from appropriation to cost on a USACE project. This page explains the difference between committed, obligated, expended, and costed funds; how labor charges hit your project; and how to read the numbers on a business report without calling Finance first.</p>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: THE FOUR FUND STATUSES                           -->
+  <!-- ============================================================ -->
+  <div class="section-label">Section 1</div>
+  <h2 class="section-title">The Four Fund Statuses</h2>
+  <p class="section-body">These four terms describe where money is in the obligation lifecycle. They are not interchangeable. A dollar can be obligated but not yet expended. It can be expended but not yet costed. Each status has a different meaning for how much you have available and what you can still do with it.</p>
+
+  <div class="status-flow">
+    <div class="sf-step">
+      <div class="sf-label committed">Committed</div>
+      <div class="sf-name">Committed</div>
+      <div class="sf-def">Reserved against a planned purchase or action. The government has set funds aside but has not yet entered a legal obligation. Can still be un-committed.</div>
+    </div>
+    <div class="sf-step">
+      <div class="sf-label obligated">Obligated</div>
+      <div class="sf-name">Obligated</div>
+      <div class="sf-def">A legal obligation exists. The government must pay. Obligating creates a binding commitment by contract, order, or payroll action. Cannot be un-obligated without a modification.</div>
+    </div>
+    <div class="sf-step">
+      <div class="sf-label expended">Expended</div>
+      <div class="sf-name">Expended</div>
+      <div class="sf-def">Payment has been disbursed. The check has been sent, the contractor has been paid, or the government has transferred funds. Obligation is now a cash outflow.</div>
+    </div>
+    <div class="sf-step">
+      <div class="sf-label costed">Costed</div>
+      <div class="sf-name">Costed (Accrued)</div>
+      <div class="sf-def">The cost has been recorded against the project in the accounting system. For labor, costing occurs when timesheets post. For contracts, when an invoice is accepted and processed.</div>
+    </div>
+  </div>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>What it means</th>
+          <th>What triggers it</th>
+          <th>Can it be reversed?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Committed</td>
+          <td>Funds reserved; no legal obligation yet</td>
+          <td>Purchase request entered in system</td>
+          <td>Yes -- cancel the purchase request</td>
+        </tr>
+        <tr>
+          <td>Obligated</td>
+          <td>Legal obligation to pay; government is bound</td>
+          <td>Contract award, delivery order, payroll action, or government-to-government order</td>
+          <td>Only by formal modification or de-obligation action</td>
+        </tr>
+        <tr>
+          <td>Expended</td>
+          <td>Cash disbursed to vendor or employee</td>
+          <td>Payment processing; paycheck issued</td>
+          <td>No -- only adjustments through accounts payable corrections</td>
+        </tr>
+        <tr>
+          <td>Costed</td>
+          <td>Cost recorded in project accounting</td>
+          <td>Timesheet posting cycle; invoice acceptance in CEFMS</td>
+          <td>Through journal entry correction only; rare</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert-box">
+    <strong>The number that matters for PM decisions is unobligated balance</strong> -- the funds appropriated or allocated to your project that have not yet been legally obligated. This is what you have left to put under contract or spend. Expended or costed funds are already gone. Do not confuse unobligated balance with uncommitted balance; committed funds have been reserved but are not yet obligated.
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: HOW LABOR CHARGES HIT YOUR PROJECT               -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 2</div>
+  <h2 class="section-title">How Labor Charges Hit Your Project</h2>
+  <p class="section-body">Labor is the most common source of confusion on a USACE project report because the charge does not appear the moment someone works on your project. There is a lag between work, timesheet submission, supervisor approval, and posting. Understanding the lag prevents the PM from making decisions based on a report that is days or weeks behind actual consumption.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>What happens</th>
+          <th>Timing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="section-row"><td colspan="3">The Labor Posting Cycle</td></tr>
+        <tr>
+          <td>1. Work performed</td>
+          <td>Employee works hours charged to your project WBS or account number</td>
+          <td>Real time</td>
+        </tr>
+        <tr>
+          <td>2. Timesheet entered</td>
+          <td>Employee enters hours in CEFMS or the applicable time and attendance system</td>
+          <td>Typically end of pay period (bi-weekly)</td>
+        </tr>
+        <tr>
+          <td>3. Supervisor approval</td>
+          <td>Supervisor reviews and certifies timesheet</td>
+          <td>Within a few days of pay period close</td>
+        </tr>
+        <tr>
+          <td>4. Payroll processing</td>
+          <td>Finance processes payroll; labor obligation is created against your project</td>
+          <td>1 to 3 business days after approval</td>
+        </tr>
+        <tr>
+          <td>5. Cost posting</td>
+          <td>Labor cost is recorded in CEFMS against your project; now visible on reports</td>
+          <td>Typically 1 to 2 weeks after pay period end</td>
+        </tr>
+        <tr class="section-row"><td colspan="3">What this means for your report</td></tr>
+        <tr>
+          <td>Report lag</td>
+          <td>A labor cost report you pull today may not reflect work performed in the last 1 to 3 weeks</td>
+          <td>Know the report's "as of" date</td>
+        </tr>
+        <tr>
+          <td>Accruals</td>
+          <td>Finance may enter estimated labor accruals at month-end or quarter-end to close the gap. These are estimates, not actuals, and they will be reversed and replaced when timesheets post.</td>
+          <td>End of accounting period</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn-box">
+    <strong>Common mistake:</strong> A PM sees labor costs that look low, assumes the project is under budget, and approves additional scope. When the missing timesheets post two weeks later, the project is suddenly over budget. Always ask Finance what the report's "as of" date is and whether any accruals are included, before making a spend decision based on labor cost data.
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-hdr">What obligates labor funds</div>
+      <ul>
+        <li>Payroll action (hiring, detail, temporary duty assignment to the project)</li>
+        <li>Reimbursable work order issued to another district or agency</li>
+        <li>Interagency agreement executed</li>
+        <li>Government-to-government order</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-card-hdr">What does NOT obligate funds</div>
+      <ul>
+        <li>A verbal commitment to have someone work on your project</li>
+        <li>An email saying "we will support you"</li>
+        <li>A project management plan that shows labor costs</li>
+        <li>A budget estimate or cost model</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: READING A BUSINESS REPORT                        -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 3</div>
+  <h2 class="section-title">Reading a Business Report</h2>
+  <p class="section-body">The specific fields you will see depend on whether you are looking at a P2 program management view, a CEFMS financial report, or a district-generated cost summary. The vocabulary below applies across all of them. Know these terms and you can read any USACE cost report without a translator.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Field label</th>
+          <th>What it means</th>
+          <th>Watch for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="section-row"><td colspan="3">Funding fields</td></tr>
+        <tr>
+          <td>Authorized / Appropriated</td>
+          <td>Total funds appropriated by Congress and authorized for this project. The ceiling.</td>
+          <td>This can change mid-year by reprogramming or supplemental</td>
+        </tr>
+        <tr>
+          <td>Allotted / Allocated</td>
+          <td>Funds distributed from the appropriation to the district or division for this project. A subset of authorized.</td>
+          <td>Allotments can be withheld or phased -- you may not have all authorized funds in hand</td>
+        </tr>
+        <tr>
+          <td>Obligated (to date)</td>
+          <td>Cumulative legal obligations placed against the project since inception.</td>
+          <td>Includes labor, contracts, and all other binding commitments</td>
+        </tr>
+        <tr>
+          <td>Unobligated Balance</td>
+          <td>Allotted minus Obligated. What you have left to obligate.</td>
+          <td>This is the number that determines whether you can award new work</td>
+        </tr>
+        <tr class="section-row"><td colspan="3">Cost fields</td></tr>
+        <tr>
+          <td>Expended (Disbursed)</td>
+          <td>Actual cash payments made. Subset of obligated.</td>
+          <td>Will always lag obligated; payments take time to process</td>
+        </tr>
+        <tr>
+          <td>Costed / Accrued</td>
+          <td>Costs recorded in the accounting system. For labor, the posted timesheet amount. For contracts, accepted invoices.</td>
+          <td>May include estimated accruals at period end that will be reversed later</td>
+        </tr>
+        <tr>
+          <td>Remaining to Cost</td>
+          <td>Obligated minus Costed. Work that has been obligated but not yet recorded as a cost.</td>
+          <td>Large remaining-to-cost on a contract can mean invoices are behind -- or work is behind</td>
+        </tr>
+        <tr class="section-row"><td colspan="3">Labor-specific fields</td></tr>
+        <tr>
+          <td>Direct Labor</td>
+          <td>Hours and cost charged directly to your project WBS element. The employee's time is 100% on your project.</td>
+          <td>Verify the WBS element is correct -- mischarged labor is common and hard to correct after posting</td>
+        </tr>
+        <tr>
+          <td>Overhead / Indirect</td>
+          <td>Allocated share of overhead costs (facility, support staff, management). Applied as a rate against direct labor.</td>
+          <td>Overhead rates are set by Finance and can change. A rate change affects all projects, not just yours.</td>
+        </tr>
+        <tr>
+          <td>FTE or Workyear</td>
+          <td>Full-time equivalent staff. 1.0 FTE = one person working full time for a year (approximately 2,080 hours).</td>
+          <td>Used for workforce planning and reimbursable agreements. Not a dollar figure.</td>
+        </tr>
+        <tr>
+          <td>As-of Date</td>
+          <td>The date through which the report data is current. Data after this date has not yet posted.</td>
+          <td>Always check this before quoting a number to leadership or a sponsor</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: SAMPLE REPORT WALKTHROUGH                        -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 4</div>
+  <h2 class="section-title">Sample Report Walkthrough</h2>
+  <p class="section-body">The annotated example below shows a representative labor and obligations report. Use it to practice identifying the key fields before class.</p>
+
+  <div class="report-placeholder">
+    <div class="rp-icon">&#128196;</div>
+    <div class="rp-label">Annotated Report Example</div>
+    <div class="rp-desc">A sanitized sample report will be placed here. When you receive it, work through the fields using Section 3 as your guide. Identify the unobligated balance, the as-of date, and whether any accruals are noted.</div>
+  </div>
+
+  <div class="alert-box">
+    <strong>Three questions to ask every time you open a cost report:</strong> (1) What is the as-of date, and how stale is this data? (2) What is my unobligated balance -- and is it enough to cover planned awards or actions? (3) Are there accruals in the costed figures that have not yet been confirmed by actual timesheet postings?
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: P2 vs. CEFMS -- WHAT LIVES WHERE                 -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 5</div>
+  <h2 class="section-title">P2 vs. CEFMS -- What Lives Where</h2>
+  <p class="section-body">PMs typically see their project through P2. Finance sees the same project through CEFMS. These two systems do not always agree, and understanding why prevents the PM from arguing with Finance over numbers that are both correct -- just at different points in the posting cycle.</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-hdr">P2 (Program / Project Management)</div>
+      <ul>
+        <li>Schedule, scope, and program management view</li>
+        <li>Budget and cost tracking at the project level</li>
+        <li>Earned value and performance metrics</li>
+        <li>Pulls cost data from CEFMS -- it is a view, not the source of record</li>
+        <li>May show slightly older data depending on the data refresh cycle</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-card-hdr">CEFMS (Financial Accounting)</div>
+      <ul>
+        <li>The authoritative financial system of record for USACE</li>
+        <li>Where obligations, expenditures, and costs are actually recorded</li>
+        <li>Where timesheets post and invoices are processed</li>
+        <li>Finance reports are generated directly from CEFMS</li>
+        <li>Always more current than P2 for financial data</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>When P2 and CEFMS disagree:</strong> CEFMS wins. If your P2 dashboard shows a different obligation balance than what Finance is showing you in a CEFMS report for the same period, trust CEFMS. The discrepancy is almost always a data refresh lag in P2, not an error in Finance. Do not send a discrepancy notice to Finance before checking the P2 data refresh date.
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: QUICK REFERENCE                                  -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 6</div>
+  <h2 class="section-title">Quick Reference</h2>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>If you need to know...</th>
+          <th>Look at...</th>
+          <th>Ask...</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Can I award new work?</td>
+          <td>Unobligated balance</td>
+          <td>Finance or your resource manager</td>
+        </tr>
+        <tr>
+          <td>Have recent timesheets posted?</td>
+          <td>As-of date on the labor cost report</td>
+          <td>Finance: "Has the most recent pay period posted?"</td>
+        </tr>
+        <tr>
+          <td>Why is my costed amount low?</td>
+          <td>Remaining-to-cost field; check for outstanding invoices</td>
+          <td>Contracting: "Are there uninvoiced delivery orders?" Finance: "Are there unprocessed invoices?"</td>
+        </tr>
+        <tr>
+          <td>Is labor hitting the right account?</td>
+          <td>Direct labor detail by WBS element in CEFMS</td>
+          <td>Finance: "Can you pull a labor detail report by employee for my WBS?"</td>
+        </tr>
+        <tr>
+          <td>What is my overhead rate this year?</td>
+          <td>Finance overhead rate memo (issued annually)</td>
+          <td>Finance or your district resource management office</td>
+        </tr>
+        <tr>
+          <td>Why do my P2 numbers not match Finance?</td>
+          <td>P2 data refresh date vs. CEFMS report as-of date</td>
+          <td>Finance: "What is the as-of date on your CEFMS report?"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+  function toggleTheme() {
+    var html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('prospect355-theme', html.getAttribute('data-theme')); } catch(e) {}
+  }
+  function cycleFont() {
+    var root = document.documentElement;
+    var current = parseFloat(getComputedStyle(root).getPropertyValue('--font-scale')) || 1;
+    var next = current >= 1.2 ? 0.9 : current + 0.1;
+    root.style.setProperty('--font-scale', next.toFixed(1));
+    try { localStorage.setItem('prospect355-font', next.toFixed(1)); } catch(e) {}
+  }
+  (function() {
+    try {
+      var t = localStorage.getItem('prospect355-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var f = localStorage.getItem('prospect355-font');
+      if (f) document.documentElement.style.setProperty('--font-scale', f);
+    } catch(e) {}
+  })();
+</script>
+</body>
+</html>
