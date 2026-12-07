@@ -430,6 +430,19 @@ var CF_STRENGTHS_LENS={
 };
 var CF_DECISION_DOMAINS={1:'ST',2:'RB',3:'EX'};
 
+// Strengths rotation: the Discussion lens uses theme (CF_ROT_BASE), and decisions 1-3 use the next three
+// themes in order, so each case file shows four different strengths and all five rotate across the course.
+var CF_ROT_BASE=3;
+function getRotatedTheme(offset){
+  var ABBREV={'Strategic Thinking':'ST','Relationship Building':'RB','Influencing':'IN','Executing':'EX'};
+  var p=getProfile();
+  if(!p||!p.themes) return null;
+  var themes=p.themes.filter(function(t){return t&&t!=='N/A'&&THEME_DOMAIN[t];});
+  if(!themes.length) return null;
+  var t=themes[offset%themes.length];
+  return {theme:t,domain:ABBREV[THEME_DOMAIN[t]]};
+}
+
 function getThemeForDomain(preferredDomain){
   var ABBREV={'Strategic Thinking':'ST','Relationship Building':'RB','Influencing':'IN','Executing':'EX',
               'ST':'ST','RB':'RB','IN':'IN','EX':'EX'};
@@ -603,10 +616,9 @@ function renderDiscussion(){
   var CF_NUM='04';
   var themes=(CS.themes||[]).filter(function(t){return t&&t!=='N/A';});
   var matchedTheme=null;
-  for(var ti=0;ti<themes.length;ti++){
-    if(THEME_DOMAIN[themes[ti]]===primaryDomain){matchedTheme=themes[ti];break;}
-  }
-  if(!matchedTheme&&themes.length>0){matchedTheme=themes[0];}
+  // Rotate through the participant's top five: CF01 uses #1, CF02 uses #2, ... CF06 wraps to #1
+  themes=themes.filter(function(t){return THEME_DOMAIN[t];});
+  if(themes.length>0){matchedTheme=themes[CF_ROT_BASE%themes.length];}
   if(matchedTheme&&SF_PROMPTS[matchedTheme]&&SF_PROMPTS[matchedTheme][CF_NUM]){
     strengthNote='<strong>'+matchedTheme+'<\/strong>: '+SF_PROMPTS[matchedTheme][CF_NUM];
   } else if(matchedTheme){
@@ -728,7 +740,7 @@ function renderCaseStudy(){
     if(savedLetter){
       var c=step.consequences[savedLetter];
       var rLensHtml='';
-      var rTd=getThemeForDomain(CF_DECISION_DOMAINS[CASE_STEP]);
+      var rTd=getRotatedTheme(CF_ROT_BASE+CASE_STEP);
       if(rTd&&CF_STRENGTHS_LENS[CASE_STEP]&&CF_STRENGTHS_LENS[CASE_STEP][rTd.domain]){
         rLensHtml='<div class="strengths-lens-box"><div class="strengths-lens-label">Through your '+rTd.theme+' lens</div><div class="strengths-lens-text">'+CF_STRENGTHS_LENS[CASE_STEP][rTd.domain]+'</div></div>';
       }
@@ -772,7 +784,7 @@ function chooseOption(letter){
   if(chosen){chosen.style.opacity='1';chosen.style.borderColor='var(--gold)';}
   var c=step.consequences[letter];
   var lensHtml='';
-  var td=getThemeForDomain(CF_DECISION_DOMAINS[CASE_STEP]);
+  var td=getRotatedTheme(CF_ROT_BASE+CASE_STEP);
   if(td&&CF_STRENGTHS_LENS[CASE_STEP]&&CF_STRENGTHS_LENS[CASE_STEP][td.domain]){
     lensHtml='<div class="strengths-lens-box"><div class="strengths-lens-label">Through your '+td.theme+' lens</div><div class="strengths-lens-text">'+CF_STRENGTHS_LENS[CASE_STEP][td.domain]+'</div></div>';
   }
