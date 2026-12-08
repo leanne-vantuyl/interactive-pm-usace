@@ -190,10 +190,10 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="showTab('decisions')">Decision Trends</div>
+  <div class="tab active" onclick="showTab('groups')">Groups</div>
+  <div class="tab" onclick="showTab('decisions')">Decision Trends</div>
   <div class="tab" onclick="showTab('kc')">Knowledge Check</div>
   <div class="tab" onclick="showTab('prepost')">Pre / Post Test</div>
-  <div class="tab" onclick="showTab('groups')">Groups</div>
   <div class="tab" onclick="showTab('passwords')">Passwords</div>
   <div class="tab" onclick="showTab('testresults')">Test Results</div>
   <div class="tab" onclick="showTab('export')">Export &amp; Setup</div>
@@ -211,22 +211,7 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
     <div class="scard"><div class="val" id="s-post">--</div><div class="lbl">Avg Posttest</div><div class="sub" id="s-delta"></div></div>
   </div>
 
-  <div id="tab-decisions">
-    <div class="section-hdr">DECISION VOTES BY CASE FILE</div>
-    <div id="decisions-grid" class="cf-grid"><div class="loading">Select a cohort to load data.</div></div>
-  </div>
-
-  <div id="tab-kc" style="display:none">
-    <div class="section-hdr">KNOWLEDGE CHECK -- % CORRECT BY QUESTION</div>
-    <div id="kc-grid" class="cf-grid"><div class="loading">Select a cohort to load data.</div></div>
-  </div>
-
-  <div id="tab-prepost" style="display:none">
-    <div class="section-hdr">PRE-TEST / POST-TEST COMPARISON</div>
-    <div id="prepost-content"><div class="loading">Select a cohort to load data.</div></div>
-  </div>
-
-  <div id="tab-groups" style="display:none">
+  <div id="tab-groups">
     <div class="section-hdr">LEARNING GROUPS -- STRENGTHS DIVERSITY</div>
     <div id="groups-controls" style="margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
       <label style="font-size:.8rem;color:var(--gray-dk);">Group size:</label>
@@ -248,6 +233,21 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
       <button class="btn-gold" onclick="gsDownloadClass()" style="font-size:.75rem;padding:6px 14px;">Download Class Map PNG</button>
     </div>
     <div id="groups-content"><div class="loading">Select a cohort to load data.</div></div>
+  </div>
+
+  <div id="tab-decisions" style="display:none">
+    <div class="section-hdr">DECISION VOTES BY CASE FILE</div>
+    <div id="decisions-grid" class="cf-grid"><div class="loading">Select a cohort to load data.</div></div>
+  </div>
+
+  <div id="tab-kc" style="display:none">
+    <div class="section-hdr">KNOWLEDGE CHECK -- % CORRECT BY QUESTION</div>
+    <div id="kc-grid" class="cf-grid"><div class="loading">Select a cohort to load data.</div></div>
+  </div>
+
+  <div id="tab-prepost" style="display:none">
+    <div class="section-hdr">PRE-TEST / POST-TEST COMPARISON</div>
+    <div id="prepost-content"><div class="loading">Select a cohort to load data.</div></div>
   </div>
 
   <div id="tab-passwords" style="display:none">
@@ -439,7 +439,7 @@ const D_LABELS = [
 let currentCohort = null;
 let allResponses = [];
 let allTestScores = [];
-let activeTab = 'decisions';
+let activeTab = 'groups';
 
 // ── SUPABASE HELPERS ──────────────────────────────────────────────────────────
 async function sbGet(path, params='') {
@@ -739,7 +739,7 @@ function renderEmpty() {
 // ── TABS ──────────────────────────────────────────────────────────────────────
 function showTab(name) {
   activeTab = name;
-  const names = ['decisions','kc','prepost','groups','passwords','testresults','export'];
+  const names = ['groups','decisions','kc','prepost','passwords','testresults','export'];
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
   names.forEach(n=>document.getElementById('tab-'+n).style.display=n===name?'':'none');
   if (name === 'passwords' || name === 'export') { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); }
