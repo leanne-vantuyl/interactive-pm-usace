@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pre-Test &amp; Post-Test Answer Key | PROSPECT 355</title>
+<style>
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--surface2:#F0EDE6;--border:#DDD8CE;--gold:#8B6914;--gold-bg:#FDF8EE;--text:#1A1714;--muted:#6B6358;--ok:#1B6B3A;--ok-bg:#EAF4EC;
+--fd:'DM Serif Display',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono','Courier New',monospace;}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1117;--surface:#151C26;--surface2:#1C2535;--border:#2A3550;--gold:#C9A44A;--gold-bg:rgba(201,164,74,.08);--text:#E8E0D0;--muted:#8A9BB5;--ok:#7CC48F;--ok-bg:rgba(124,196,143,.1);color-scheme:dark;}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.5}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gate-box{background:var(--surface);border:1px solid var(--border);padding:32px;max-width:380px;width:100%}
+.gate-box h1{font-family:var(--fd);font-weight:400;font-size:1.5rem;margin:0 0 6px}
+.gate-box p{color:var(--muted);font-size:.875rem;margin:0 0 18px}
+.gate-box label{font-family:var(--fm);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px}
+.gate-box input{width:100%;padding:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit}
+.btn{font-family:var(--fm);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.solid{background:var(--gold);color:var(--surface)}
+.gate-box .btn{margin-top:12px;width:100%}
+#gate-err{color:#B03030;font-size:.8125rem;min-height:1.2em;margin-top:8px}
+#key{display:none;max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:18px}
+.eyebrow{font-family:var(--fm);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1.t{font-family:var(--fd);font-weight:400;font-size:2rem;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:.875rem;max-width:620px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:0;margin:0 0 16px;border-bottom:1px solid var(--border)}
+.tab{font-family:var(--fm);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.qa-strip{display:flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1px solid var(--border);padding:12px 14px;margin-bottom:16px}
+.qa-cell{display:flex;align-items:center;gap:4px;font-family:var(--fm);font-size:.75rem;background:var(--surface2);border:1px solid var(--border);padding:3px 7px}
+.qa-n{color:var(--muted)}
+.qa-l{color:var(--ok);font-weight:700}
+.note{color:var(--muted);font-size:.8125rem;margin:10px 0 0}
+section.cf{background:var(--surface);border:1px solid var(--border);padding:16px 18px;margin-bottom:14px}
+section.cf h2{font-family:var(--fd);font-weight:400;font-size:1.25rem;margin:0 0 10px}
+ol.qs{margin:0;padding-left:0;list-style:none}
+li.q{margin-bottom:18px;background:var(--surface);border:1px solid var(--border);padding:14px 16px}
+.qh{display:flex;gap:10px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.tag{font-family:var(--fm);font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:1px 6px}
+.cfn{font-family:var(--fm);font-size:.6875rem;color:var(--gold);letter-spacing:.06em}
+.ans{font-family:var(--fm);font-size:.6875rem;font-weight:700;color:var(--ok);margin-left:auto}
+.qt{font-weight:600;margin:2px 0 2px;font-size:.9375rem}
+.stem{font-size:.875rem;margin:0 0 6px}
+ul.opts{list-style:none;margin:0 0 8px;padding:0;font-size:.8125rem}
+ul.opts li{padding:3px 8px}
+ul.opts li.ok{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.why{font-size:.8125rem;color:var(--muted)}
+.hide{display:none}
+@media print{
+ body{background:#fff;color:#000}#key{display:block!important;padding:0;max-width:none}
+ .actions,.tabs,#gate{display:none!important}
+ .top{border-bottom:2px solid #000;margin-bottom:10px}h1.t{font-size:1.4rem}
+ .qa-strip{border:1px solid #999}.qa-cell{border:1px solid #bbb;background:#fff}
+ li.q{border:none;border-top:1px solid #999;padding:8px 0;margin:0;break-inside:avoid}
+ ul.opts li.ok{background:#e6f2e8!important;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .why{color:#333}.ans{color:#000}
+ .v-hide-print{display:none!important}
+ @page{margin:.5in}
+}
+</style>
+</head>
+<body>
+<div id="gate"><form class="gate-box" onsubmit="unlock(event)">
+<div class="eyebrow">PROSPECT 355 &middot; Instructor</div>
+<h1>Pre-Test &amp; Post-Test Answer Key</h1>
+<p>Instructor password required.</p>
+<label for="pw">Instructor password</label>
+<input id="pw" type="password" autocomplete="off" placeholder="Enter password">
+<button class="btn solid" type="submit">Open Key</button>
+<div id="gate-err" role="alert"></div>
+<p style="margin:14px 0 0;font-size:.8125rem"><a href="IG.html" style="color:var(--gold)">&larr; Instructor View</a></p>
+</form></div>
+<div id="key">
+<div class="top">
+<div><div class="eyebrow">PROSPECT 355 &middot; Instructor Only</div><h1 class="t">Pre-Test &amp; Post-Test Answer Key</h1>
+<p class="sub">Course 229-ULC-355 &middot; 20 questions per test &middot; 12 Doctrine (D) + 8 Judgment (J) questions each.</p></div>
+<div class="actions"><a class="btn" href="IG.html">&larr; Instructor View</a><button class="btn solid" type="button" onclick="window.print()">Print / PDF</button></div>
+</div>
+<div class="tabs" role="tablist"><button class="tab on" id="t-pre" type="button" role="tab" onclick="show('pre')">Pre-Test Key</button><button class="tab" id="t-post" type="button" role="tab" onclick="show('post')">Post-Test Key</button></div>
+<div id="v-pre">
+<div class="qa-strip"><span class="qa-cell"><span class="qa-n">Q1</span><span class="qa-l">A</span></span><span class="qa-cell"><span class="qa-n">Q2</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q3</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q4</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q5</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q6</span><span class="qa-l">D</span></span><span class="qa-cell"><span class="qa-n">Q7</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q8</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q9</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q10</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q11</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q12</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q13</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q14</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q15</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q16</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q17</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q18</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q19</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q20</span><span class="qa-l">B</span></span></div>
+<p class="note v-hide-print">Quick-reference answers above for fast grading; full rationale below. Print from this tab for the Pre-Test key, or switch tabs for the Post-Test key.</p>
+<ol class="qs"><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF01</span><span class="ans">Correct: A</span></div>
+<div class="qt">Q1. PDT Charter Requirements</div>
+<div class="stem">According to PDBP doctrine, the PDT Charter must include which of the following?</div>
+<ul class="opts"><li class="ok">A. Named individuals for each PDT role with decision authority</li><li>B. General role titles only</li><li>C. Only PM and sponsor signatures</li><li>D. Whatever PROMIS populates</li></ul>
+<div class="why"><strong>Rationale:</strong> The PDT Charter is a governance document, not a roster placeholder. Doctrine requires it to name specific individuals in each role and to define decision authority &mdash; who approves what, at what threshold. General titles create ambiguity about accountability; PROMIS data is administrative, not doctrinal. A charter without named individuals and defined authority is not a charter &mdash; it is a template.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF01</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q2. Charter Currency Before a Review</div>
+<div class="stem">The charter still shows the predecessor&rsquo;s name and the RACI has not been updated since project initiation. The sponsor review is in two days. What should the PM do?</div>
+<ul class="opts"><li>A. Proceed with the charter as a historical reference</li><li>B. Wait until after the review to update</li><li class="ok">C. Update the charter and RACI before the review</li><li>D. Ask the DPM if updating is necessary</li></ul>
+<div class="why"><strong>Rationale:</strong> A sponsor review is a governance checkpoint. Presenting a charter with a predecessor&rsquo;s name and an outdated RACI tells the sponsor that the PM is not maintaining the project&rsquo;s governing documents &mdash; a direct signal of management quality. The PM owns the charter throughout the lifecycle. Two days is sufficient time to make corrections. Waiting until after the review inverts the purpose of the document.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF02</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q3. Schedule-Cost Interdependency</div>
+<div class="stem">PROC2030 and PROC2040 are described as interdependent. What does this mean for planning?</div>
+<ul class="opts"><li>A. They are sequential steps</li><li>B. They are independent products</li><li class="ok">C. Interdependent &mdash; an unrealistic schedule produces an unreliable cost estimate</li><li>D. They are optional at the planning phase</li></ul>
+<div class="why"><strong>Rationale:</strong> PDBP doctrine treats schedule and cost as interdependent planning products. A schedule built to satisfy a deadline rather than reflect realistic work sequencing will generate a resource-loaded cost estimate that is equally unrealistic. When one is distorted, the other is too. This is why unrealistic baselines surface as variance during execution.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF03</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q4. Stakeholder Requirements Register</div>
+<div class="stem">The Stakeholder Requirements Register captures which of the following?</div>
+<ul class="opts"><li>A. Only approved requirements</li><li>B. Only the Scope of Work</li><li class="ok">C. All requirements with source and disposition, including out-of-scope items</li><li>D. Meeting attendance only</li></ul>
+<div class="why"><strong>Rationale:</strong> The register is a complete record, not a filtered one. Doctrine requires it to capture every requirement that surfaces &mdash; including those determined to be out of scope &mdash; along with its source and disposition. This creates a defensible audit trail. If a requirement appears later as a claim or a change request, the register shows when it was identified, who raised it, and what decision was made.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF03</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q5. Scope Requests During Design</div>
+<div class="stem">During a design walkthrough, the sponsor asks for three additions. What should the PM do?</div>
+<ul class="opts"><li>A. Accommodate the requests</li><li class="ok">B. Log each request and assess impact before responding</li><li>C. Tell the sponsor it is too far along</li><li>D. Verbally agree and document afterward</li></ul>
+<div class="why"><strong>Rationale:</strong> Scope discipline is not about saying no &mdash; it is about making informed decisions. Each request must be logged in the register and assessed for schedule, cost, and baseline impact before any response. A verbal agreement made in the moment, without assessment, creates an undocumented commitment the PM may not be able to honor.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF04</span><span class="ans">Correct: D</span></div>
+<div class="qt">Q6. Schedule Baseline and Variance</div>
+<div class="stem">An unrealistic schedule baseline surfaces as what during execution?</div>
+<ul class="opts"><li>A. It corrects itself as the team works harder</li><li>B. It triggers an automatic charter update</li><li>C. It is visible only during a site walk</li><li class="ok">D. Schedule variance during execution</li></ul>
+<div class="why"><strong>Rationale:</strong> A schedule baseline set to satisfy stakeholder expectations rather than reflect realistic work sequencing will generate variance the moment execution begins. Variance is the signal the system produces when plan and reality diverge. The PM cannot manage what cannot be measured, and a distorted baseline makes measurement meaningless.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF05</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q7. Estimate Above Funding Ceiling</div>
+<div class="stem">When a resource estimate exceeds the funding ceiling, doctrine requires the PM to do what?</div>
+<ul class="opts"><li>A. Cancel the project</li><li>B. Revise the estimate downward</li><li class="ok">C. Reconcile scope, schedule, or contingency</li><li>D. Have the sponsor immediately provide additional funding</li></ul>
+<div class="why"><strong>Rationale:</strong> A funding gap is a planning problem, not a reporting problem. Doctrine does not permit the PM to quietly reduce the estimate to fit available funding &mdash; that produces a plan that cannot be executed. The required response is transparent reconciliation: adjust scope, extend schedule, reduce contingency, or some combination. Only the appropriate authority can decide how to resolve it.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF05</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q8. Presenting a 12% Gap to Leadership</div>
+<div class="stem">The estimate comes in 12% above the program ceiling. How should the PM present this to leadership?</div>
+<ul class="opts"><li>A. Present the gap and wait</li><li>B. Quietly reduce contingency</li><li class="ok">C. Lead with what changed and present options with trade-offs</li><li>D. Recommend the cheapest option only</li></ul>
+<div class="why"><strong>Rationale:</strong> Leadership needs to make a decision, not receive a problem. The PM&rsquo;s role is to come prepared: explain what drove the gap, present two or three realistic options with their trade-offs, and frame the decision clearly. Waiting passively or reducing contingency without authority are both failures of PM judgment.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF06</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q9. SBI: Behavior Defined</div>
+<div class="stem">In a Situation-Behavior-Impact conversation, the &ldquo;Behavior&rdquo; element refers to what?</div>
+<ul class="opts"><li>A. General assessment of attitude</li><li>B. What you believe caused the issue</li><li class="ok">C. A specific observable action</li><li>D. The impact the issue has had</li></ul>
+<div class="why"><strong>Rationale:</strong> The SBI framework only works when the Behavior element is specific and observable &mdash; something another witness could confirm. &ldquo;Your attitude has been negative&rdquo; is not a behavior; &ldquo;In the last two schedule reviews, you did not provide updated percent-complete data&rdquo; is. Observable specificity makes the conversation about facts, not interpretation.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF06</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q10. Declining Performance, Competing Obligation</div>
+<div class="stem">A PDT member&rsquo;s quality has declined. In a conversation, they reveal they have been carrying another team&rsquo;s work. How should the PM address this?</div>
+<ul class="opts"><li>A. Document and issue a formal warning</li><li>B. Accept the situation and extend deadlines</li><li class="ok">C. Address the constraint through PROC1020 while holding the quality expectation</li><li>D. Reassign the work</li></ul>
+<div class="why"><strong>Rationale:</strong> The constraint is real and should be surfaced through appropriate channels (PROC1020 &mdash; resource assignment process) so the competing obligation can be addressed formally. But holding the quality expectation is not punitive &mdash; it is the PM&rsquo;s accountability to the project. Accepting declining quality without addressing the root cause harms both the project and the team member.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF07</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q11. EVM Schedule Variance Timing</div>
+<div class="stem">EVM Schedule Variance can indicate a potential slip at what point?</div>
+<ul class="opts"><li>A. Only after a site walk confirms it</li><li class="ok">B. Weeks before the problem is visible on site</li><li>C. Only when CPI also drops</li><li>D. Only if the PM manually flags it</li></ul>
+<div class="why"><strong>Rationale:</strong> This is the core value proposition of EVM: it surfaces schedule and cost trends early, before they become visible in the physical work. If Earned Value is not being updated to reflect actual percent-complete, SV will not catch the slippage &mdash; which is why data quality is inseparable from EVM utility.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF07</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q12. Interpreting SPI 0.81, CPI 1.06</div>
+<div class="stem">EVM data shows SPI of 0.81 and CPI of 1.06. What is the appropriate next step?</div>
+<ul class="opts"><li>A. Escalate immediately</li><li>B. Wait one more reporting cycle</li><li class="ok">C. Verify that the schedule is updated and percent-complete reflects actual progress</li><li>D. Recalculate using the last 30 days only</li></ul>
+<div class="why"><strong>Rationale:</strong> An SPI below 1.0 with a CPI above 1.0 signals: behind schedule, but spending efficiently on work completed. Before escalating, the PM must verify data integrity &mdash; is percent-complete being honestly reported, or estimated optimistically? If the data is accurate, the PM has a schedule recovery conversation. If the data is stale, the first action is to get accurate numbers.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF08</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q13. Risk Tracking Requirement</div>
+<div class="stem">According to PDBP doctrine, project risks must be:</div>
+<ul class="opts"><li>A. Documented once and closed</li><li class="ok">B. Actively tracked, owned, and monitored throughout execution</li><li>C. Reported only at each milestone</li><li>D. Elevated to the District before tracking begins</li></ul>
+<div class="why"><strong>Rationale:</strong> A risk register is a living document, not a one-time planning artifact. Doctrine requires each risk to have an assigned owner accountable for monitoring and response. Risks that are logged at planning and never revisited provide false assurance. Active monitoring means each risk is reviewed on a cadence, its probability and impact are updated as conditions change, and responses are adjusted accordingly.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF09</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q14. Meeting Discipline: CCB Deadline Item</div>
+<div class="stem">A CCB meeting has a deadline-sensitive item on the agenda. An unplanned discussion has started. What should the PM do?</div>
+<ul class="opts"><li>A. Let the current discussion finish and handle the CCB item by email</li><li class="ok">B. Interrupt and defer the unplanned discussion; address the CCB item</li><li>C. Cancel the meeting and reschedule</li><li>D. Skip the CCB item entirely</li></ul>
+<div class="why"><strong>Rationale:</strong> The PM is the meeting owner and is accountable for the CCB item&rsquo;s deadline. Allowing an unplanned discussion to consume time at the expense of a deadline item is a failure of facilitation. Park the unplanned topic explicitly and move to the agenda item that has a deadline consequence. The unplanned topic can be addressed after.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF10</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q15. Nonconforming Work Response</div>
+<div class="stem">When nonconforming work is discovered, doctrine requires the PM to:</div>
+<ul class="opts"><li>A. Direct the contractor to fix it immediately</li><li>B. Notify the sponsor that the project is behind schedule</li><li class="ok">C. Document the deviation, assess options, and present to the appropriate authority</li><li>D. Wait for a formal claim</li></ul>
+<div class="why"><strong>Rationale:</strong> Nonconforming work is a baseline integrity event. Doctrine requires a disciplined response: document the nonconformance with specificity, assess the options (correction, deviation acceptance, waiver), determine the technical and contractual implications, and present the decision to the appropriate authority. Directing an immediate fix without assessment cannot be the first action.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF10</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q16. Customer Accepts Deviation from Spec</div>
+<div class="stem">The customer verbally accepts a deviation from specification. What must the PM do?</div>
+<ul class="opts"><li>A. Accept verbally and move on</li><li class="ok">B. Document the deviation, the customer&rsquo;s decision, and the rationale per PROC3010</li><li>C. Require correction regardless</li><li>D. Escalate to the District Commander</li></ul>
+<div class="why"><strong>Rationale:</strong> A verbal acceptance of a deviation is not documentation. PROC3010 requires that any deviation from an approved baseline be formally recorded &mdash; including the technical basis for acceptance, the customer&rsquo;s documented decision, and the rationale. Without this, the project has an undocumented departure from its baseline that may resurface as a dispute, a warranty issue, or an audit finding.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF11</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q17. Opportunity Response Strategies</div>
+<div class="stem">The four opportunity response strategies in PDBP are:</div>
+<ul class="opts"><li>A. Avoid, Transfer, Mitigate, Accept</li><li class="ok">B. Exploit, Share, Enhance, Accept</li><li>C. Reject, Defer, Escalate, Document</li><li>D. Monitor, Flag, Assign, Close</li></ul>
+<div class="why"><strong>Rationale:</strong> PDBP doctrine distinguishes threat responses from opportunity responses. Threats: Avoid, Transfer, Mitigate, Accept. Opportunities: Exploit (ensure it happens), Share (bring in a partner better positioned to capture it), Enhance (increase probability or impact), Accept (take it if it comes). Option A describes threat responses. Conflating the two is a common error.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF12</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q18. PM Role in DPMAP</div>
+<div class="stem">PM input on a PDT member&rsquo;s DPMAP appraisal is:</div>
+<ul class="opts"><li>A. Outside the PM&rsquo;s role</li><li class="ok">B. Legitimate and valuable &mdash; the PM directly observed the member&rsquo;s contributions</li><li>C. Optional and informal</li><li>D. Required in writing through DPMAP only</li></ul>
+<div class="why"><strong>Rationale:</strong> The PM is uniquely positioned to provide performance input &mdash; they observed the team member&rsquo;s work directly across the project lifecycle. PDBP doctrine affirms this as legitimate and valuable input to the Resource Provider&rsquo;s appraisal process. The PM&rsquo;s observations are specific and grounded in project outcomes, which is exactly what a performance appraisal should reflect.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF13</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q19. AAR Purpose</div>
+<div class="stem">The primary purpose of an After-Action Review is to:</div>
+<ul class="opts"><li>A. Assign accountability for cost or schedule overruns</li><li>B. Satisfy a reporting requirement</li><li class="ok">C. Capture lessons learned before the PDT disperses</li><li>D. Document sponsor satisfaction</li></ul>
+<div class="why"><strong>Rationale:</strong> The AAR is a knowledge-preservation event. Its purpose is to capture what worked, what did not, and what should change &mdash; before the PDT disperses and that institutional knowledge is lost. It is not a performance review and not a reporting obligation. The timing matters: an AAR conducted after the team has moved on captures shadows of knowledge, not the knowledge itself.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF13</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q20. Surfacing a Process Gap in the AAR</div>
+<div class="stem">The AAR surfaces a recurring process gap that affected this project and likely others. How should the PM handle this?</div>
+<ul class="opts"><li>A. Leave it out since the project succeeded overall</li><li class="ok">B. Include it as a named, actionable lesson with a recommended process change</li><li>C. Attribute it to the team member closest to the failure</li><li>D. Present it only if leadership asks</li></ul>
+<div class="why"><strong>Rationale:</strong> A lesson without a recommended action is an observation, not a lesson learned. Doctrine requires the AAR to produce named, actionable lessons &mdash; specific enough that a future PM can find and apply them. A systemic gap should be framed with a specific recommended change to the process, not a vague reminder to &ldquo;communicate better.&rdquo;</div>
+</li></ol>
+</div>
+<div id="v-post" class="hide">
+<div class="qa-strip"><span class="qa-cell"><span class="qa-n">Q1</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q2</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q3</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q4</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q5</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q6</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q7</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q8</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q9</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q10</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q11</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q12</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q13</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q14</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q15</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q16</span><span class="qa-l">C</span></span><span class="qa-cell"><span class="qa-n">Q17</span><span class="qa-l">A</span></span><span class="qa-cell"><span class="qa-n">Q18</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q19</span><span class="qa-l">B</span></span><span class="qa-cell"><span class="qa-n">Q20</span><span class="qa-l">B</span></span></div>
+<p class="note v-hide-print">Quick-reference answers above for fast grading; full rationale below.</p>
+<ol class="qs"><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF01</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q1. Charter Maintenance Responsibility</div>
+<div class="stem">According to PDBP doctrine, the PDT Charter is:</div>
+<ul class="opts"><li>A. Drafted by the PM at initiation and then archived</li><li class="ok">B. The PM&rsquo;s responsibility to keep current throughout the lifecycle</li><li>C. Maintained by the DPM</li><li>D. Updated only when PROMIS prompts a review</li></ul>
+<div class="why"><strong>Rationale:</strong> The charter is a living governance document. Doctrine places responsibility for its currency squarely on the PM &mdash; not the DPM, not PROMIS. Every time the team changes, roles shift, or decision authority is clarified, the charter must reflect that. A PM who treats the charter as an initiation artifact and archives it after kickoff has abandoned one of their core governance responsibilities.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF01</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q2. Undocumented Team Changes Four Months In</div>
+<div class="stem">Two PDT members were replaced four months ago and were never documented in the charter. What should the PM do?</div>
+<ul class="opts"><li>A. Leave it &mdash; the charter is a planning document</li><li class="ok">B. Update the charter with current members and confirm authority</li><li>C. Ask the DPM to handle it</li><li>D. Wait for the next scheduled review</li></ul>
+<div class="why"><strong>Rationale:</strong> Four months of undocumented team changes means the charter no longer reflects who is on the PDT or whether their decision authority has been confirmed. This is a governance gap the PM must close &mdash; not delegate to the DPM, not defer to a future review. An outdated charter undermines its function as a reliable governance reference.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF02</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q3. Front-Loaded Schedule Effect</div>
+<div class="stem">A front-loaded schedule distorts what?</div>
+<ul class="opts"><li>A. The sponsor&rsquo;s approval timeline</li><li class="ok">B. The resource estimate &mdash; costs appear higher than the work warrants</li><li>C. The PDT Charter update frequency</li><li>D. The PROMIS risk register</li></ul>
+<div class="why"><strong>Rationale:</strong> A front-loaded schedule compresses work into early periods, inflating resource demand and producing a resource-loaded cost estimate that is higher than the actual work requires. This is the PROC2030/PROC2040 interdependency in action: an unrealistic schedule produces an unreliable cost estimate.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF03</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q4. Out-of-Scope Requirements in the Register</div>
+<div class="stem">An out-of-scope requirement that has been formally dispositioned should be:</div>
+<ul class="opts"><li>A. Deleted once the scope decision is documented</li><li class="ok">B. Retained in the register with its disposition and rationale</li><li>C. Moved to a separate out-of-scope log</li><li>D. Elevated to the sponsor for final decision</li></ul>
+<div class="why"><strong>Rationale:</strong> The register is the authoritative record of what was considered and decided. Deleting a requirement because it was determined to be out of scope removes the evidence of that decision. If the requirement resurfaces as a change request, a claim, or a stakeholder escalation, the register should show when it was raised and what disposition was applied.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF03</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q5. Emailed &ldquo;Minor Adjustment&rdquo; Never Logged</div>
+<div class="stem">A stakeholder emails a &ldquo;minor adjustment&rdquo; request that was never logged in the requirements register. What should the PM do?</div>
+<ul class="opts"><li>A. Reply agreeing &mdash; it is minor</li><li class="ok">B. Log the request, assess scope and cost impact, then respond</li><li>C. Forward to the design team</li><li>D. Decline &mdash; changes cannot be made by email</li></ul>
+<div class="why"><strong>Rationale:</strong> &ldquo;Minor&rdquo; is a stakeholder judgment, not a PM assessment. Every requirement that enters through any channel must be logged before a response is given. The act of logging forces the assessment that &ldquo;minor&rdquo; may not survive. If the adjustment is truly minor and within scope, logging it costs nothing. If it is not, the log protects the PM from an undocumented commitment.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF04</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q6. Approved Schedule Baseline Defined</div>
+<div class="stem">The approved schedule baseline serves as:</div>
+<ul class="opts"><li>A. A legal record for contract disputes</li><li class="ok">B. The fixed reference against which actual progress is measured</li><li>C. Input to the PDT Charter update</li><li>D. A summary for the quarterly review</li></ul>
+<div class="why"><strong>Rationale:</strong> The baseline is the plan as approved &mdash; it does not change without formal authorization. Its function is to provide a stable reference for variance analysis. Without a fixed baseline, there is no way to measure whether the project is ahead or behind. Changes require a formal change control process precisely because the baseline is the measurement instrument.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF05</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q7. Funding Gap: Required Response</div>
+<div class="stem">When a project estimate exceeds available funding, the PM must:</div>
+<ul class="opts"><li>A. Adjust the estimate to fit the ceiling</li><li class="ok">B. Present the gap transparently and work to reconcile it</li><li>C. Proceed and address it after award</li><li>D. Notify the sponsor and request supplemental funding</li></ul>
+<div class="why"><strong>Rationale:</strong> The PM&rsquo;s obligation is transparency, not compliance. Adjusting the estimate to fit the ceiling produces a plan that cannot be executed as written &mdash; the gap has not been resolved, it has been hidden. PDBP doctrine requires the PM to surface the gap with its drivers and to present reconciliation options. The decision about how to resolve it belongs to leadership.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF05</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q8. Estimate 15% Above Ceiling</div>
+<div class="stem">The estimate comes in 15% above the ceiling. How should the PM lead the conversation with leadership?</div>
+<ul class="opts"><li>A. Present the best-case number only</li><li class="ok">B. Lead with the gap drivers and two or three realistic options</li><li>C. Ask the DPM to present on your behalf</li><li>D. Delay until the gap can be closed internally</li></ul>
+<div class="why"><strong>Rationale:</strong> Leadership needs to make a decision. The PM&rsquo;s role is to arrive prepared: explain what drove the gap, present two or three realistic resolution paths with their trade-offs, and frame the decision clearly. Presenting only best-case numbers or delaying the conversation transfer risk to leadership without giving them the information to manage it.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF06</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q9. SBI: Impact Defined</div>
+<div class="stem">In a Situation-Behavior-Impact conversation, the &ldquo;Impact&rdquo; element refers to:</div>
+<ul class="opts"><li>A. The disciplinary action that will follow</li><li class="ok">B. How the behavior affected the project, team, or relationship</li><li>C. A general assessment of overall performance</li><li>D. What the person should do differently</li></ul>
+<div class="why"><strong>Rationale:</strong> Impact is not consequence or prescription &mdash; it is the effect the specific behavior has had on the work, the team, or the working relationship. Naming the impact makes the feedback concrete: it connects the behavior to something the person can understand as significant. &ldquo;When you did not update percent-complete before the review, I had to present data I could not stand behind&rdquo; is an impact statement.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF06</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q10. Two Months of Lateness: PM Response</div>
+<div class="stem">A PDT member has been late to deliverables for two months. What is the appropriate first step?</div>
+<ul class="opts"><li>A. Continue to absorb the delays</li><li class="ok">B. Have a private SBI conversation: behavior, impact on the schedule, and what on-time looks like</li><li>C. Ask another PDT member to coach them</li><li>D. Send a group message to the team about meeting deadlines</li></ul>
+<div class="why"><strong>Rationale:</strong> Two months of late deliverables is a pattern, not an incident. The PM&rsquo;s response is a private, direct SBI conversation: name the specific behavior, name the impact (downstream schedule effects, team credibility at reviews), and define what the expectation is going forward. A group message addresses everyone except the person responsible.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF07</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q11. EVM Value: Early Detection</div>
+<div class="stem">EVM&rsquo;s primary value over site visits is that it:</div>
+<ul class="opts"><li>A. Creates a legal record of contractor performance</li><li class="ok">B. Allows detection of cost and schedule trends early, before they are visible on site</li><li>C. Replaces the need for site visits</li><li>D. Automatically generates performance reports</li></ul>
+<div class="why"><strong>Rationale:</strong> Physical progress is a lagging indicator &mdash; by the time a problem is visible on site, the schedule and cost implications have already accumulated. EVM is a leading indicator system: when Earned Value is updated honestly against an accurate baseline, variances appear in the data before they appear in the ground.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF07</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q12. SPI 0.78, CPI 0.95</div>
+<div class="stem">EVM data shows SPI of 0.78 and CPI of 0.95. What is the correct assessment?</div>
+<ul class="opts"><li>A. The project is on track &mdash; both values are above 0.75</li><li class="ok">B. The project is behind schedule and slightly over budget; here are the drivers and recovery options</li><li>C. This is likely a data entry issue</li><li>D. Schedule variance is acceptable within tolerance</li></ul>
+<div class="why"><strong>Rationale:</strong> SPI of 0.78 means the project has earned 78 cents of schedule progress for every dollar of time elapsed &mdash; it is behind schedule. CPI of 0.95 means 95 cents of work for every dollar spent &mdash; slightly over budget. Both indicators are below 1.0. The PM&rsquo;s response is to understand the drivers, assess the recovery path, and present options to leadership.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF08</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q13. Risk Owner Accountability</div>
+<div class="stem">For each risk in the register, doctrine requires:</div>
+<ul class="opts"><li>A. A probability score approved by the District</li><li class="ok">B. An assigned owner accountable for monitoring</li><li>C. A written contingency plan</li><li>D. A link to a PROC number</li></ul>
+<div class="why"><strong>Rationale:</strong> Risk ownership is the enforcement mechanism for risk management. Without an assigned owner, a risk has no one accountable for watching it, updating its status, or triggering a response when it materializes. Ownership is distinct from documentation &mdash; a risk can be fully documented and still be unmanaged if no one is watching it.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF09</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q14. 25 Minutes Lost to Unplanned Topic</div>
+<div class="stem">An unplanned topic consumes 25 minutes of the meeting. The deadline-sensitive agenda item has not been reached. What should the PM do?</div>
+<ul class="opts"><li>A. Let the discussion continue</li><li class="ok">B. Park the unplanned topic, address the deadline item, then return</li><li>C. End the meeting and reschedule</li><li>D. Skip the remaining items and address by email</li></ul>
+<div class="why"><strong>Rationale:</strong> The PM is accountable for the meeting&rsquo;s purpose &mdash; which includes the deadline-sensitive item. Parking the unplanned topic and moving to the agenda item that has external consequence is the correct intervention. Ending the meeting does not resolve the deadline item. Handling it by email after the fact may be too late.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF10</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q15. Undocumented Verbal Change Acceptance</div>
+<div class="stem">When a customer verbally accepts a deviation and nothing is documented, what has the PM created?</div>
+<ul class="opts"><li>A. An informal agreement &mdash; acceptable for minor deviations</li><li class="ok">B. A risk &mdash; undocumented changes create liability and baseline integrity problems</li><li>C. A minor administrative oversight</li><li>D. An acceptable deviation per standard practice</li></ul>
+<div class="why"><strong>Rationale:</strong> An undocumented verbal acceptance is a baseline integrity risk. If the deviation is later disputed &mdash; by the customer, in an audit, or in a contract claim &mdash; there is no record of what was accepted, by whom, on what basis, or under what authority. PROC3010 exists precisely to close this gap.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF10</span><span class="ans">Correct: C</span></div>
+<div class="qt">Q16. Contractor Claims Equivalence, Customer Accepts</div>
+<div class="stem">A contractor claims a substituted material is equivalent. The customer accepts verbally. What must the PM do?</div>
+<ul class="opts"><li>A. Accept the sponsor&rsquo;s position &mdash; customer preference is final</li><li>B. Require the contractor to correct regardless</li><li class="ok">C. Document the nonconformance, the sponsor&rsquo;s decision, and the technical basis per PROC3010</li><li>D. Escalate to the Contracting Officer</li></ul>
+<div class="why"><strong>Rationale:</strong> Customer acceptance of a deviation does not eliminate the documentation requirement &mdash; it creates a new one. The PM must record: what the nonconformance was, what the contractor claimed (equivalence), on what technical basis, and what the customer decided. PROC3010 requires this record regardless of the outcome. A customer who accepted verbally today may not remember the details in a warranty dispute two years from now.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF11</span><span class="ans">Correct: A</span></div>
+<div class="qt">Q17. Threat Response Strategies</div>
+<div class="stem">The four threat response strategies in PDBP are:</div>
+<ul class="opts"><li class="ok">A. Avoid, Transfer, Mitigate, Accept</li><li>B. Exploit, Share, Enhance, Accept</li><li>C. Eliminate, Reduce, Share, Ignore</li><li>D. Monitor, Flag, Assign, Close</li></ul>
+<div class="why"><strong>Rationale:</strong> PDBP doctrine defines separate response strategy sets for threats and opportunities. Threats: Avoid (eliminate the condition), Transfer (shift the impact to a third party), Mitigate (reduce probability or impact), Accept (consciously carry the risk). Option B describes opportunity responses. The post-test asks about threats specifically, testing whether participants retained the distinction introduced in CF11.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF12</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q18. Most Useful DPMAP Input</div>
+<div class="stem">The most useful PM input to a DPMAP appraisal is:</div>
+<ul class="opts"><li>A. Focus on personality and attitude</li><li class="ok">B. Specific, observable examples tied to the rating period</li><li>C. A numerical scale the PM defines</li><li>D. Submitted only if the Resource Provider requests it</li></ul>
+<div class="why"><strong>Rationale:</strong> The value of PM input is its specificity. The PM observed the team member&rsquo;s work directly across the project &mdash; decisions made, deliverables produced, behaviors demonstrated under pressure. Generic statements about attitude add no value. Concrete examples tied to the rating period are what a Resource Provider cannot see from an office.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">D</span><span class="cfn">CF13</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q19. AAR Timing</div>
+<div class="stem">When should the AAR be conducted?</div>
+<ul class="opts"><li>A. After PROMIS is closed and the team has dispersed</li><li class="ok">B. Before the PDT disperses, while institutional knowledge is accessible</li><li>C. Only if there were cost or schedule overruns</li><li>D. At the sponsor&rsquo;s request</li></ul>
+<div class="why"><strong>Rationale:</strong> The AAR&rsquo;s value is a function of when it is conducted. Once the PDT disperses, the people who know why decisions were made, what worked, and what failed are no longer in the room together. Institutional memory degrades immediately. The AAR must happen while the team is still assembled &mdash; close of construction, before demobilization.</div>
+</li><li class="q">
+<div class="qh"><span class="tag">J</span><span class="cfn">CF13</span><span class="ans">Correct: B</span></div>
+<div class="qt">Q20. Systemic AAR Gap: How to Document</div>
+<div class="stem">The AAR surfaces a process gap that appears to be systemic. How should this be documented in the AAR?</div>
+<ul class="opts"><li>A. Identify the team member closest to the gap</li><li class="ok">B. Describe the situation, root cause, and a specific recommended process change</li><li>C. Note that the project succeeded overall and the issue was minor</li><li>D. Record it as a general reminder to communicate better</li></ul>
+<div class="why"><strong>Rationale:</strong> A systemic gap documented as a vague reminder will not be acted on. The lesson must be actionable: describe the situation specifically, identify the root cause, and recommend a specific process change. This is the form of a lesson that actually transfers organizational learning. &ldquo;Communicate better&rdquo; is not a lesson &mdash; it is a platitude.</div>
+</li></ol>
+</div>
+<p class="note">PROSPECT 355 &middot; Course 229-ULC-355 &middot; Answer Key with Rationale &middot; For Instructor Use</p>
+</div>
+<script>
+var CORRECT='355FY2027';
+function open_(){document.getElementById('gate').style.display='none';document.getElementById('key').style.display='block';}
+function unlock(e){e.preventDefault();var v=document.getElementById('pw').value.trim().toUpperCase();
+ if(v===CORRECT){try{sessionStorage.setItem('ig-auth','1');}catch(x){}open_();}
+ else{var r=document.getElementById('gate-err');r.textContent='Incorrect password.';document.getElementById('pw').value='';setTimeout(function(){r.textContent='';},3000);}}
+function show(v){['pre','post'].forEach(function(k){document.getElementById('v-'+k).classList.toggle('hide',k!==v);document.getElementById('t-'+k).classList.toggle('on',k===v);});}
+try{if(sessionStorage.getItem('ig-auth')==='1')open_();}catch(x){}
+</script>
+</body>
+</html>
