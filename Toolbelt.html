@@ -295,6 +295,8 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 .tb-pdf{margin-top:12px;border:1px solid var(--border);}
 .tb-pdf iframe{width:100%;height:520px;border:none;display:block;background:#fff;}
 .tb-note{font-family:'DM Mono',monospace;font-size:0.5625rem;color:var(--gold-dim);padding:6px 10px;text-align:center;}
+.tb-figure{display:block;border:1px solid var(--border);margin:4px 0 10px;background:#fff;}
+.tb-figure img{width:100%;height:auto;display:block;}
 .tb-video{width:100%;display:block;background:#000;margin-bottom:10px;}
 .tb-audio{width:100%;display:block;margin-bottom:10px;}
 .tb-context{border-left:3px solid var(--gold-dim);padding:12px 16px;margin:6px 0 8px;background:rgba(200,168,75,.05);}
@@ -339,9 +341,9 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 <a class="tb-tile" href="#pmp" onclick="openFolder('pmp');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;</span><span class="tb-tile-title">Project Management Plan</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#stakeholders" onclick="openFolder('stakeholders');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9737;</span><span class="tb-tile-title">Stakeholder Engagement</span><span class="tb-tile-count">3 items</span></a>
 <a class="tb-tile" href="#contracting-funding" onclick="openFolder('contracting-funding');return false;"><span class="tb-tile-icon" aria-hidden="true">&#36;</span><span class="tb-tile-title">Contracting &amp; Funding</span><span class="tb-tile-count">2 items</span></a>
-<a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">1 item</span></a>
+<a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">2 items</span></a>
 <a class="tb-tile" href="#cliftonstrengths" onclick="openFolder('cliftonstrengths');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9733;</span><span class="tb-tile-title">CliftonStrengths</span><span class="tb-tile-count">11 items</span></a>
-<a class="tb-tile" href="#conflict" onclick="openFolder('conflict');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9878;</span><span class="tb-tile-title">Conflict</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#conflict" onclick="openFolder('conflict');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9878;</span><span class="tb-tile-title">Conflict</span><span class="tb-tile-count">3 items</span></a>
 </nav>
 <div class="tb-expand-row"><button class="tb-link-btn" onclick="setAllFolders(true)">Open all folders</button><button class="tb-link-btn" onclick="setAllFolders(false)">Close all</button></div>
 <details class="tb-folder" id="systems">
@@ -528,7 +530,7 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 </div>
 </details>
 <details class="tb-folder" id="priorities">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9719;</span><span class="tb-folder-text"><span class="tb-folder-title">Time &amp; Priorities</span><span class="tb-folder-desc">The Eisenhower Matrix: sorting requests by urgency, importance, and whose job it is</span></span><span class="tb-count">1 item</span></summary>
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9719;</span><span class="tb-folder-text"><span class="tb-folder-title">Time &amp; Priorities</span><span class="tb-folder-desc">The Eisenhower Matrix: sorting requests by urgency, importance, and whose job it is</span></span><span class="tb-count">2 items</span></summary>
 <div class="tb-folder-body">
 <div class="tb-sub">Video</div>
 <details class="proc-card" id="eisenhower-video">
@@ -539,6 +541,16 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 <video controls preload="none" class="tb-video"><source src="priorities/Eisenhower_Matrix.mp4" type="video/mp4">Your browser does not support video. <a href="priorities/Eisenhower_Matrix.mp4">Download the video</a>.</video>
 <div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="priorities/Eisenhower_Matrix.mp4" download="Eisenhower_Matrix.mp4">Download Video &darr;</a></div>
 <div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile12_TheFavor.html"><span class="cf-num">CF12</span>The Favor &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Job Aid</div>
+<details class="proc-card" id="eisenhower-infographic">
+<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: The Eisenhower Matrix</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Infographic &middot; Print or Wall Reference</p>
+<p class="proc-card-desc">The four quadrants at a glance: Do First, Schedule, Delegate, and Delete.</p>
+<a class="tb-figure" href="priorities/Eisenhower_Matrix_Guide.png" target="_blank" rel="noopener" title="Open full size"><img src="priorities/Eisenhower_Matrix_Guide_web.jpg" alt="Eisenhower Matrix: Q1 urgent and important, do first; Q2 important not urgent, schedule; Q3 urgent not important, delegate; Q4 neither, delete." loading="lazy"></a>
+<div class="tb-actions"><a class="tb-btn" href="priorities/Eisenhower_Matrix_Guide.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="priorities/Eisenhower_Matrix_Guide.png" download="Eisenhower_Matrix_Guide.png">Download &darr;</a></div>
 </div>
 </details>
 </div>
@@ -649,7 +661,7 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 </div>
 </details>
 <details class="tb-folder" id="conflict">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9878;</span><span class="tb-folder-text"><span class="tb-folder-title">Conflict</span><span class="tb-folder-desc">TKI conflict modes video and the five Thomas-Kilmann modes</span></span><span class="tb-count">2 items</span></summary>
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9878;</span><span class="tb-folder-text"><span class="tb-folder-title">Conflict</span><span class="tb-folder-desc">TKI conflict modes video and the five Thomas-Kilmann modes</span></span><span class="tb-count">3 items</span></summary>
 <div class="tb-folder-body">
 <div class="tb-context"><p><strong>Conflict on a PDT is normal, and often useful.</strong> What matters is whether the PM chooses a deliberate approach or defaults to habit. This folder collects the course resources on recognizing conflict styles and picking the right one for the situation.</p></div>
 <div class="tb-sub">Video</div>
@@ -680,6 +692,15 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 <div class="tb-mode"><div class="tb-mode-name">Accommodating</div><div class="tb-mode-axis">Unassertive &middot; Cooperative</div></div>
 </div>
 <p class="tb-fine" style="margin-top:12px;">Additional TKI information coming soon.</p>
+</div>
+</details>
+<details class="proc-card" id="tki-infographic">
+<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: The Thomas-Kilmann 5 Modes</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Infographic &middot; Print or Wall Reference</p>
+<p class="proc-card-desc">The five conflict modes on the assertiveness and cooperativeness grid, with when each one fits.</p>
+<a class="tb-figure" href="conflict/TKI_Five_Modes.png" target="_blank" rel="noopener" title="Open full size"><img src="conflict/TKI_Five_Modes_web.jpg" alt="Thomas-Kilmann grid: Competing (high assertiveness, low cooperativeness), Collaborating (high both), Compromising (moderate both), Avoiding (low both), Accommodating (low assertiveness, high cooperativeness)." loading="lazy"></a>
+<div class="tb-actions"><a class="tb-btn" href="conflict/TKI_Five_Modes.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="conflict/TKI_Five_Modes.png" download="TKI_Five_Modes.png">Download &darr;</a></div>
 </div>
 </details>
 </div>
