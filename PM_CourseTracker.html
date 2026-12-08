@@ -240,7 +240,12 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
       <span style="flex-basis:100%;height:0"></span>
       <span style="font-size:.8rem;color:var(--gray-dk);">Slides for your deck:</span>
       <button class="btn-navy" onclick="gsCopyOverview(this)" style="font-size:.75rem;padding:6px 14px;" title="Copy an overview of all groups, then paste into PowerPoint">Copy Overview Slide</button>
-      <button class="btn-gold" onclick="gsDownloadAll(this)" style="font-size:.75rem;padding:6px 14px;" title="Overview plus one slide per group, as PNG images in a .zip">Download All Slides (.zip)</button>
+      <button class="btn-gold" onclick="gsDownloadAll(this)" style="font-size:.75rem;padding:6px 14px;" title="Class map, groups overview, and one slide per group, as PNG images in a .zip">Download All Slides (.zip)</button>
+      <span style="flex-basis:100%;height:0"></span>
+      <span style="font-size:.8rem;color:var(--gray-dk);">Whole class:</span>
+      <button class="btn-navy" onclick="gsPrintClass()" style="font-size:.75rem;padding:6px 14px;" title="Print or save as PDF: all 34 themes, how many participants have each, and who">&#9113; Print Class Strengths Map</button>
+      <button class="btn-navy" onclick="gsCopyClass(this)" style="font-size:.75rem;padding:6px 14px;">Copy Class Map Slide</button>
+      <button class="btn-gold" onclick="gsDownloadClass()" style="font-size:.75rem;padding:6px 14px;">Download Class Map PNG</button>
     </div>
     <div id="groups-content"><div class="loading">Select a cohort to load data.</div></div>
   </div>
@@ -746,7 +751,7 @@ const DOMAIN_MAP = {
 const DOMAIN_LABEL = {ST:'Strategic Thinking',RB:'Relationship Building',IN:'Influencing',EX:'Executing'};
 
 let currentGroupAssignment = null; // cached so re-render doesn't re-shuffle
-window.gsData = () => ({ groups: currentGroupAssignment, map: DOMAIN_MAP, cohort: currentCohort });
+window.gsData = () => ({ groups: currentGroupAssignment, map: DOMAIN_MAP, cohort: currentCohort, learners: getLearnersWithThemes() });
 
 // Saved group assignment per cohort + group size, so a page reload does not reshuffle
 // groups after instructors have announced them or pulled slides.

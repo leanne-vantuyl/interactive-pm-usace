@@ -160,14 +160,84 @@
     return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});
   }
 
+
+  /* ---------- Class Strengths Map ---------- */
+  var THEMES={
+    EX:['Achiever','Arranger','Belief','Consistency','Deliberative','Discipline','Focus','Responsibility','Restorative'],
+    IN:['Activator','Command','Communication','Competition','Maximizer','Self-Assurance','Significance','Woo'],
+    RB:['Adaptability','Connectedness','Developer','Empathy','Harmony','Includer','Individualization','Positivity','Relator'],
+    ST:['Analytical','Context','Futuristic','Ideation','Input','Intellection','Learner','Strategic']
+  };
+  function shortNames(people){
+    var first={};people.forEach(function(p){var f=p.name.trim().split(/\s+/)[0];first[f]=(first[f]||0)+1;});
+    var out={};people.forEach(function(p){var parts=p.name.trim().split(/\s+/),f=parts[0];out[p.name]=(first[f]>1&&parts.length>1)?f+' '+parts[parts.length-1][0]+'.':f;});return out;
+  }
+  function classMap(people){
+    var cx=newCanvas(),c=cx[0],x=cx[1];
+    var withT=people.filter(function(p){return p.themes&&p.themes.length;}),sn=shortNames(people);
+    var all=[].concat.apply([],withT.map(function(p){return p.themes;})),cnt=counts(all),tot=all.length||1;
+    var who={};withT.forEach(function(p){p.themes.forEach(function(th,i){(who[th]=who[th]||[]).push({n:sn[p.name],r:i+1});});});
+    Object.keys(who).forEach(function(k){who[k].sort(function(a,b){return a.r-b.r||a.n.localeCompare(b.n);});});
+    var missing=people.length-withT.length;
+    header(x,'Class Strengths Map',withT.length+' participants'+(missing?' with themes on file ('+missing+' missing)':'')+'  ·  top 5 themes  ·  '+all.length+' themes in all');
+    /* domain share bar */
+    var bx=80,by=222,bw=W-160,bh=34,px=bx;
+    ORDER.forEach(function(d){var w=bw*cnt[d]/tot;if(w<=0)return;x.fillStyle=COL[d];x.fillRect(px,by,w,bh);
+      font(x,20,'700',SANS);x.fillStyle='#FFFFFF';var lab=NAME[d]+'  '+Math.round(100*cnt[d]/tot)+'%';if(x.measureText(lab).width<w-20)x.fillText(lab,px+12,by+24);else{var l2=Math.round(100*cnt[d]/tot)+'%';if(x.measureText(l2).width<w-8)x.fillText(l2,px+6,by+24);}px+=w;});
+    /* four columns */
+    var top=286,colGap=22,cw=(W-160-colGap*3)/4,maxCount=1;
+    ORDER.forEach(function(d){THEMES[d].forEach(function(th){maxCount=Math.max(maxCount,(who[th]||[]).length);});});
+    ORDER.forEach(function(d,ci){
+      var X=80+ci*(cw+colGap);
+      x.fillStyle=COL[d];rr(x,X,top,cw,46,10);x.fill();x.fillRect(X,top+30,cw,16);
+      font(x,22,'700',SANS);x.fillStyle='#FFFFFF';x.fillText(NAME[d],X+16,top+31);
+      font(x,18,'600',SANS);var ct=cnt[d]+'';x.fillText(ct,X+cw-16-x.measureText(ct).width,top+31);
+      var rowsTop=top+46,rowH=(H-110-rowsTop)/9;
+      x.fillStyle='#FFFFFF';x.fillRect(X,rowsTop,cw,rowH*9);x.strokeStyle=LINE;x.lineWidth=2;x.strokeRect(X,rowsTop,cw,rowH*9);
+      THEMES[d].forEach(function(th,ri){
+        var Y=rowsTop+ri*rowH,list=who[th]||[],n=list.length;
+        if(ri>0){x.strokeStyle='#EEEAE0';x.lineWidth=1;x.beginPath();x.moveTo(X+10,Y);x.lineTo(X+cw-10,Y);x.stroke();}
+        font(x,21,n?'700':'400',SANS);x.fillStyle=n?INK:'#B5AFA5';x.fillText(th,X+14,Y+28);
+        var barX=X+14+190,barW=cw-14-190-46;
+        x.fillStyle='#F1EEE6';rr(x,barX,Y+14,barW,16,8);x.fill();
+        if(n){x.fillStyle=COL[d];rr(x,barX,Y+14,Math.max(16,barW*n/maxCount),16,8);x.fill();}
+        font(x,20,'700',SANS);x.fillStyle=n?COL[d]:'#B5AFA5';var nt=String(n);x.fillText(nt,X+cw-14-x.measureText(nt).width,Y+29);
+        if(n){font(x,15,'400',SANS);x.fillStyle=MUTED;
+          var names=list.map(function(o){return o.n+(o.r===1?' ★':'');}),line='',shown=0,maxW=cw-28;
+          for(var k=0;k<names.length;k++){var test=line?line+', '+names[k]:names[k];var rest=names.length-k-1;var tail=rest?', +'+rest+' more':'';if(x.measureText(test+tail).width>maxW){break;}line=test;shown=k+1;}
+          if(shown<names.length)line+=(line?', ':'')+'+'+(names.length-shown)+' more';
+          x.fillText(line,X+14,Y+rowH-12);
+        } else {font(x,15,'400',SANS);x.fillStyle='#B5AFA5';x.fillText('No one in the top 5',X+14,Y+rowH-12);}
+      });
+    });
+    font(x,18,'400',SANS);x.fillStyle=MUTED;x.fillText('★ = that person’s #1 theme. Bars show how many participants have the theme in their top 5.',80,H-58);
+    legend(x,H-24);
+    return c;
+  }
+  function people(){var p=D().learners;if(!p||!p.length){alert('Load a cohort with registrations first.');return null;}return p;}
+  window.gsCopyClass=function(btn){var p=people();if(p)copyCanvas(classMap(p),btn,'Class_Strengths_Map_'+cohortTag()+'.png');};
+  window.gsDownloadClass=function(){var p=people();if(p)blobOf(classMap(p)).then(function(b){dl(b,'Class_Strengths_Map_'+cohortTag()+'.png');});};
+  window.gsPrintClass=function(){
+    var p=people();if(!p)return;var url=classMap(p).toDataURL('image/png');
+    var box=document.getElementById('gs-print');if(!box){box=document.createElement('div');box.id='gs-print';document.body.appendChild(box);}
+    box.innerHTML='<img alt="Class Strengths Map" src="'+url+'">';
+    var st=document.getElementById('gs-print-css');if(!st){st=document.createElement('style');st.id='gs-print-css';document.head.appendChild(st);}
+    st.textContent='#gs-print{display:none}@media print{@page{size:landscape;margin:0.35in}body.gs-printing>*:not(#gs-print){display:none!important}body.gs-printing #gs-print{display:block!important}#gs-print img{width:100%;height:auto;display:block}}';
+    var old=document.title;document.title='Class_Strengths_Map_'+cohortTag();document.body.classList.add('gs-printing');
+    var off=function(){document.body.classList.remove('gs-printing');document.title=old;window.removeEventListener('afterprint',off);};
+    window.addEventListener('afterprint',off);
+    var img=box.querySelector('img');var go=function(){window.print();setTimeout(off,1500);};
+    if(img.complete)go();else img.onload=go;
+  };
   window.gsCopyOverview=function(btn){var g=groups();if(g)copyCanvas(overview(g),btn,'Groups_Overview_'+cohortTag()+'.png');};
   window.gsCopyGroup=function(i,btn){var g=groups();if(g)copyCanvas(groupSlide(g[i],i,g.length),btn,'Group_'+(i+1)+'_'+cohortTag()+'.png');};
   window.gsDownloadGroup=function(i){var g=groups();if(g)blobOf(groupSlide(g[i],i,g.length)).then(function(b){dl(b,'Group_'+(i+1)+'_'+cohortTag()+'.png');});};
   window.gsDownloadAll=function(btn){
     var g=groups();if(!g)return;flash(btn,'Building slides…');
-    var canv=[{name:'00_Groups_Overview.png',c:overview(g)}].concat(g.map(function(grp,i){return {name:(i<9?'0':'')+(i+1)+'_Group_'+(i+1)+'.png',c:groupSlide(grp,i,g.length)};}));
+    var lp=D().learners||[];
+    var canv=(lp.length?[{name:'00_Class_Strengths_Map.png',c:classMap(lp)}]:[]).concat([{name:'00_Groups_Overview.png',c:overview(g)}]).concat(g.map(function(grp,i){return {name:(i<9?'0':'')+(i+1)+'_Group_'+(i+1)+'.png',c:groupSlide(grp,i,g.length)};}));
     Promise.all(canv.map(function(o){return blobOf(o.c).then(function(b){return b.arrayBuffer();}).then(function(ab){return {name:o.name,data:new Uint8Array(ab)};});}))
       .then(function(files){dl(makeZip(files),'Learning_Group_Slides_'+cohortTag()+'.zip');flash(btn,'Downloaded');});
   };
-  window.gsPreview=function(which){var g=groups();if(!g)return null;return which==='overview'?overview(g):groupSlide(g[which],which,g.length);};
+  window.gsPreview=function(which){var g=groups();if(!g)return null;if(which==='class')return classMap(D().learners||[]);return which==='overview'?overview(g):groupSlide(g[which],which,g.length);};
 })();
