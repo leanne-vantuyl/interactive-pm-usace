@@ -116,6 +116,9 @@ body{
   font-family:'DM Mono',monospace;font-size:.65rem;
   color:var(--white-dim);white-space:nowrap;flex-shrink:0;
 }
+.ra-for{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .75rem;border:1px solid var(--border);border-left:3px solid var(--gold-dim);padding:.6rem .85rem;margin:0 0 1.1rem;font-size:.85rem;}
+.ra-for-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);}
+.ra-for a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
 .ra-chevron{
   font-size:.8rem;color:var(--gold-dim);flex-shrink:0;
   transition:transform .2s;
@@ -235,20 +238,20 @@ body{
   <div class="page-header">
     <div class="eyebrow">PROSPECT 355 &middot; Pre-Work</div>
     <h1 class="page-title">Read-Ahead Cards</h1>
-    <p class="page-lede">One card per lesson. Read each card before the day it belongs to. Class time is reserved entirely for application, judgment, and discussion&mdash;the definitions and doctrine are here. Come in having read them.</p>
+    <p class="page-lede">Fourteen numbered cards: an orientation card, then one for each lesson. Each card names the lesson and case file it prepares you for. Read each card before the day it belongs to. Class time is reserved entirely for application, judgment, and discussion&mdash;the definitions and doctrine are here. Come in having read them.</p>
   </div>
 
   <!-- ======================================================= -->
   <!-- DAY 1: L1 - L6 -->
   <!-- ======================================================= -->
   <div class="day-block">
-    <div class="day-label">Day 1 &mdash; Lessons 1 through 6</div>
+    <div class="day-label">Day 1 &middot; Read-Aheads 1 through 7</div>
 
     <!-- L1 -->
     <div class="ra-item" id="ra-L1">
       <div class="ra-header" onclick="toggle('ra-L1')">
         <div class="ra-meta">
-          <span class="ra-number">L1</span>
+          <span class="ra-number">01</span>
           <span class="ra-title">How This Course Works&mdash;Using the Case Files</span>
           <span class="ra-ref">Using the Case Files</span>
         </div>
@@ -258,6 +261,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Module 0: Orientation, and how every lesson and case file in the course works</span></div>
         <div class="ra-lede">This card explains how the course works before the course begins. Read it first. Everything else builds on the structure described here.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; The Structure of This Course</div>
@@ -285,10 +289,10 @@ body{
         <p class="ra-p">Bring your experience. The case files are designed to surface the gap between doctrine and reality&mdash;and that gap shows up most clearly when participants bring real examples. Disagreements are productive. Bring those too.</p>
         <div class="ra-h2">Day Assignments</div>
         <table class="ra-table">
-          <tr><td>Day 1</td><td>L1 &mdash; L6 read-aheads</td></tr>
-          <tr><td>Day 2</td><td>L7 &mdash; L9 read-aheads</td></tr>
-          <tr><td>Day 3</td><td>L10 &mdash; L12 read-aheads</td></tr>
-          <tr><td>Day 4</td><td>L13 read-ahead</td></tr>
+          <tr><td>Day 1</td><td>Read-Aheads 1 through 7</td></tr>
+          <tr><td>Day 2</td><td>Read-Aheads 8 through 10</td></tr>
+          <tr><td>Day 3</td><td>Read-Aheads 11 through 13</td></tr>
+          <tr><td>Day 4</td><td>Read-Ahead 14</td></tr>
         </table>
 
         <div class="ra-section-hdr">Section 4 &mdash; The Knowledge Check</div>
@@ -321,7 +325,7 @@ body{
     <div class="ra-item" id="ra-L2">
       <div class="ra-header" onclick="toggle('ra-L2')">
         <div class="ra-meta">
-          <span class="ra-number">L2</span>
+          <span class="ra-number">02</span>
           <span class="ra-title">The Project Management Plan</span>
           <span class="ra-ref">PROC2020</span>
         </div>
@@ -331,6 +335,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 1 &middot; <a href="CaseFile01_NewPM_UnclearRoles.html">Case File 01: New PM, Unclear Roles</a></span></div>
         <div class="ra-lede">The Project Management Plan is the governing document for a USACE project. Every other planning product -- scope, WBS, schedule, cost estimate -- lives inside it. This card explains what the PMP is, what it requires, and what the PM owns. Read this before the first case file.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; What the PMP Is</div>
@@ -372,7 +377,7 @@ body{
     <div class="ra-item" id="ra-L3">
       <div class="ra-header" onclick="toggle('ra-L3')">
         <div class="ra-meta">
-          <span class="ra-number">L3</span>
+          <span class="ra-number">03</span>
           <span class="ra-title">The Scope</span>
           <span class="ra-ref">PROC2010</span>
         </div>
@@ -382,6 +387,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 2 &middot; <a href="CaseFile02_ScheduleVsScope.html">Case File 02: Schedule vs. Scope</a></span></div>
         <div class="ra-lede">Lesson 2 is about how scope gets established, documented, and agreed to in USACE project delivery. PROC2010 governs the scope development process. The case file that follows (CF02: Schedule vs. Scope) turns on a scope gap that was visible during planning and not addressed. Read this card before class.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; What Scope Is</div>
@@ -392,7 +398,7 @@ body{
         <p class="ra-p">The scope statement is the primary document for managing project scope. A complete scope statement includes:</p>
         <table class="ra-table">
           <tr><td>Project objectives</td><td>What the project must accomplish, in measurable terms. "Provide 50,000 square feet of administrative space" is an objective. "Build a nice building" is not.</td></tr>
-          <tr><td>Deliverables</td><td>The specific outputs the project will produce. These become the basis for the WBS in L3.</td></tr>
+          <tr><td>Deliverables</td><td>The specific outputs the project will produce. These become the basis for the WBS in Read-Ahead 4.</td></tr>
           <tr><td>Boundaries</td><td>What is explicitly inside the project scope and what is explicitly outside it. The boundaries are where disputes begin when they are not written down.</td></tr>
           <tr><td>Constraints</td><td>Funding ceiling, schedule limits, regulatory requirements, site conditions. These do not change the scope&mdash;they bound the solution space.</td></tr>
           <tr><td>Assumptions</td><td>Conditions the project team is treating as true for planning purposes. Every assumption is a risk. If an assumption proves false, the scope statement must be revisited.</td></tr>
@@ -451,7 +457,7 @@ body{
     <div class="ra-item" id="ra-L4">
       <div class="ra-header" onclick="toggle('ra-L4')">
         <div class="ra-meta">
-          <span class="ra-number">L4</span>
+          <span class="ra-number">04</span>
           <span class="ra-title">The Work Breakdown Structure</span>
           <span class="ra-ref">WBS / Scope Decomposition</span>
         </div>
@@ -461,6 +467,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 3 &middot; <a href="CaseFile03_TheNewHome.html">Case File 03: The New Home</a></span></div>
         <div class="ra-lede">Lesson 3 is about the Work Breakdown Structure&mdash;what it is, how it is built, and why it is the foundation for the schedule, cost estimate, and risk register. The case file (CF03: The New Home) turns on a WBS that had a gap. Read this card before class so the discussion can focus on how to find gaps before they matter.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; What the WBS Is</div>
@@ -514,7 +521,7 @@ body{
     <div class="ra-item" id="ra-L5">
       <div class="ra-header" onclick="toggle('ra-L5')">
         <div class="ra-meta">
-          <span class="ra-number">L5</span>
+          <span class="ra-number">05</span>
           <span class="ra-title">The Schedule</span>
           <span class="ra-ref">PROC2030</span>
         </div>
@@ -524,6 +531,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 4 &middot; <a href="CaseFile04_BuiltToSlip.html">Case File 04: Built to Slip</a></span></div>
         <div class="ra-lede">Lesson 4 is about the project schedule&mdash;what PROC2030 requires, how to read one, and what questions to ask when a duration does not look right. The case file (CF04: Built to Slip) turns on a duration that was never questioned. Read this card before class so the lesson can stay on the judgment, not the mechanics.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; What a Schedule Is&mdash;and What It Is Not</div>
@@ -585,7 +593,7 @@ body{
     <div class="ra-item" id="ra-L6">
       <div class="ra-header" onclick="toggle('ra-L6')">
         <div class="ra-meta">
-          <span class="ra-number">L6</span>
+          <span class="ra-number">06</span>
           <span class="ra-title">The Cost Estimate</span>
           <span class="ra-ref">PROC2040</span>
         </div>
@@ -595,6 +603,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 5 &middot; <a href="CaseFile05_TheNumberDoesntFit.html">Case File 05: The Number Doesn&rsquo;t Fit</a></span></div>
         <div class="ra-lede">This card covers cost estimate components, the relationship between the project cost estimate and the funding ceiling, and the framework for presenting a funding gap to leadership. Read it before class. Class time will not be spent defining IGE, SIOH, or contingency types&mdash;that is what this card is for.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; The Cost Estimate Components</div>
@@ -649,7 +658,7 @@ body{
     <div class="ra-item" id="ra-L7">
       <div class="ra-header" onclick="toggle('ra-L7')">
         <div class="ra-meta">
-          <span class="ra-number">L7</span>
+          <span class="ra-number">07</span>
           <span class="ra-title">Leading the Team</span>
           <span class="ra-ref">PROC2020</span>
         </div>
@@ -659,6 +668,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 6 &middot; <a href="CaseFile06_FeedbackConversation.html">Case File 06: The Feedback Conversation</a></span></div>
         <div class="ra-lede">Lesson 6 is about how a USACE PM leads a Project Delivery Team without supervisory authority over most of its members. PROC2020 establishes the PM's role in team leadership. The case file (CF06: The Feedback Conversation) turns on a feedback conversation that needed to happen sooner and differently than it did. Read this card before class.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; The PM's Authority Problem</div>
@@ -710,13 +720,13 @@ body{
   <!-- DAY 2: L7 - L9 -->
   <!-- ======================================================= -->
   <div class="day-block">
-    <div class="day-label">Day 2 &mdash; Lessons 7 through 9</div>
+    <div class="day-label">Day 2 &middot; Read-Aheads 8 through 10</div>
 
     <!-- L8 -->
     <div class="ra-item" id="ra-L8">
       <div class="ra-header" onclick="toggle('ra-L8')">
         <div class="ra-meta">
-          <span class="ra-number">L8</span>
+          <span class="ra-number">08</span>
           <span class="ra-title">Measuring Performance&mdash;EVM</span>
           <span class="ra-ref">PROC3000 / EVM</span>
         </div>
@@ -726,6 +736,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 7 &middot; <a href="CaseFile07_PhantomSlip.html">Case File 07: The Phantom Slip</a></span></div>
         <div class="ra-lede">This card covers Earned Value Management&mdash;the three input values, the four metrics, and the diagnostic steps for reading a variance. Read it before class. Class time will not be spent defining PV, EV, or AC, or explaining what SPI means&mdash;that is what this card is for.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; The Three EVM Values</div>
@@ -783,7 +794,7 @@ body{
     <div class="ra-item" id="ra-L9">
       <div class="ra-header" onclick="toggle('ra-L9')">
         <div class="ra-meta">
-          <span class="ra-number">L9</span>
+          <span class="ra-number">09</span>
           <span class="ra-title">Risk Management&mdash;The Risk Register</span>
           <span class="ra-ref">REF8007G</span>
         </div>
@@ -793,6 +804,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 8 &middot; <a href="CaseFile08_RiskNobodyTracked.html">Case File 08: The Risk Nobody Tracked</a></span></div>
         <div class="ra-lede">This card covers the distinction between risks, assumptions, and issues; the required fields for a REF8007G-compliant Risk Register entry; and the two-minute capture technique. Read it before class. Class time will not be spent defining what a risk is or listing the required fields.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; Risks, Assumptions, and Issues</div>
@@ -842,7 +854,7 @@ body{
     <div class="ra-item" id="ra-L10">
       <div class="ra-header" onclick="toggle('ra-L10')">
         <div class="ra-meta">
-          <span class="ra-number">L10</span>
+          <span class="ra-number">10</span>
           <span class="ra-title">Running PDT Meetings</span>
           <span class="ra-ref">PROC3000</span>
         </div>
@@ -852,6 +864,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 9 &middot; <a href="CaseFile09_MeetingGotAway.html">Case File 09: The Meeting Got Away</a></span></div>
         <div class="ra-lede">This card covers the USACE doctrine for PDT meeting management&mdash;agenda design, recovery techniques, and post-meeting requirements. Read it before class. Class time will be used to run a meeting recovery role play, not to explain what a parking lot is.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; Agenda Design</div>
@@ -891,13 +904,13 @@ body{
   <!-- DAY 3: L10 - L12 -->
   <!-- ======================================================= -->
   <div class="day-block">
-    <div class="day-label">Day 3 &mdash; Lessons 10 through 12</div>
+    <div class="day-label">Day 3 &middot; Read-Aheads 11 through 13</div>
 
     <!-- L11 -->
     <div class="ra-item" id="ra-L11">
       <div class="ra-header" onclick="toggle('ra-L11')">
         <div class="ra-meta">
-          <span class="ra-number">L11</span>
+          <span class="ra-number">11</span>
           <span class="ra-title">Change Management</span>
           <span class="ra-ref">PROC3010</span>
         </div>
@@ -907,6 +920,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 10 &middot; <a href="CaseFile10_WrongShadeOfGray.html">Case File 10: The Wrong Shade of Gray</a></span></div>
         <div class="ra-lede">This card covers PROC3010&mdash;what constitutes a change in USACE, how the approval chain works, and why verbal approvals are not approvals. Read it before class. Class time will be used to classify an ambiguous change scenario and work through the consequences of getting it wrong.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; What Constitutes a Change (PROC3010)</div>
@@ -948,7 +962,7 @@ body{
     <div class="ra-item" id="ra-L12">
       <div class="ra-header" onclick="toggle('ra-L12')">
         <div class="ra-meta">
-          <span class="ra-number">L12</span>
+          <span class="ra-number">12</span>
           <span class="ra-title">Risk as Opportunity</span>
           <span class="ra-ref">REF8007G &mdash; Opportunity Management</span>
         </div>
@@ -958,6 +972,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 11 &middot; <a href="CaseFile11_TwoFacesOfRisk.html">Case File 11: Two Faces of Risk</a></span></div>
         <div class="ra-lede">This card covers the opportunity side of REF8007G&mdash;how USACE doctrine treats favorable uncertainty, and the pre-action check that prevents opportunity capture from creating new risks. Read it before class. Class time will be used to run the pre-action check on a live scenario, not to explain the difference between a threat and an opportunity.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; Opportunity in USACE Risk Doctrine</div>
@@ -992,7 +1007,7 @@ body{
     <div class="ra-item" id="ra-L13">
       <div class="ra-header" onclick="toggle('ra-L13')">
         <div class="ra-meta">
-          <span class="ra-number">L13</span>
+          <span class="ra-number">13</span>
           <span class="ra-title">Prioritization</span>
           <span class="ra-ref">Professional Judgment Framework</span>
         </div>
@@ -1002,6 +1017,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 12 &middot; <a href="CaseFile12_TheFavor.html">Case File 12: The Favor</a></span></div>
         <div class="ra-lede">This card covers the Eisenhower Matrix and the professional decline. Read it before class. Class time will not be used to explain the four quadrants&mdash;that is what this card is for. Class time will be used to practice writing a professional decline and to work through the scenario where a reasonable request from a valued colleague puts the project at risk.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; The Eisenhower Matrix</div>
@@ -1039,13 +1055,13 @@ body{
   <!-- DAY 4: L13 -->
   <!-- ======================================================= -->
   <div class="day-block">
-    <div class="day-label">Day 4 &mdash; Lesson 13</div>
+    <div class="day-label">Day 4 &middot; Read-Ahead 14</div>
 
     <!-- L14 -->
     <div class="ra-item" id="ra-L14">
       <div class="ra-header" onclick="toggle('ra-L14')">
         <div class="ra-meta">
-          <span class="ra-number">L14</span>
+          <span class="ra-number">14</span>
           <span class="ra-title">Closing the Project</span>
           <span class="ra-ref">PROC4000 / AAR Doctrine</span>
         </div>
@@ -1055,6 +1071,7 @@ body{
         </div>
       </div>
       <div class="ra-body">
+        <div class="ra-for"><span class="ra-for-label">Prepares you for</span><span>Lesson 13 &middot; <a href="CaseFile13_ClosingWell.html">Case File 13: Closing Well</a></span></div>
         <div class="ra-lede">This card covers the PROC4000 closeout requirements and the four-question After Action Review structure. Read it before class. Class time will not be spent listing closeout deliverables or defining what an AAR is&mdash;that is what this card is for. Class time will be used to run a live AAR on the course itself.</div>
 
         <div class="ra-section-hdr">Section 1 &mdash; PROC4000 Closeout Requirements</div>
