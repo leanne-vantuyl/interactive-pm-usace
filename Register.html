@@ -307,6 +307,11 @@ function loadCohortList(){
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(rows){
       rows=(rows||[]).filter(function(c){return c.code;});
+      // Order by the class start date in the cohort name (e.g. "Huntsville 01-04 March 2027"); undated cohorts go last
+      var MON={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+      function startOf(c){var m=/(\d{1,2})(?:\s*-\s*\d{1,2})?\s+([A-Za-z]+)\s+(\d{4})/.exec(c.name||'');
+        if(!m||MON[m[2].toLowerCase()]===undefined)return Infinity;return new Date(+m[3],MON[m[2].toLowerCase()],+m[1]).getTime();}
+      rows.sort(function(x,y){var a=startOf(x),b=startOf(y);if(a!==b)return a<b?-1:1;return String(x.code).localeCompare(String(y.code));});
       if(!rows.length){fallback('No cohorts are listed yet. Type the cohort code your instructor gave you.');return;}
       var h='<option value="">Select your cohort</option>';
       rows.forEach(function(c){var code=String(c.code).toUpperCase().replace(/</g,'&lt;'),nm=c.name?String(c.name).replace(/</g,'&lt;'):'';
