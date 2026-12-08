@@ -384,7 +384,7 @@ function unlockTest(){
 
 function verifyPassword(pw, cb){
   // Fetch allowed cohort passwords from Supabase
-  fetch(SB_URL+'/rest/v1/cohort_passwords?select=cohort_code,password_hash,active&active=eq.true&test_type=eq.pre',{
+  fetch(SB_URL+'/rest/v1/cohort_passwords?select=cohort_code,password_hash,password_plain,active&active=eq.true&test_type=eq.pre',{
     headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
   }).then(function(r){return r.json();}).then(function(rows){
     if(!rows||!rows.length){
@@ -394,7 +394,8 @@ function verifyPassword(pw, cb){
     }
     var matched=null;
     rows.forEach(function(row){
-      if(row.password_hash&&hashSimple(pw)===row.password_hash){matched=row;}
+      if(row.password_plain&&pw===String(row.password_plain).toUpperCase()){matched=row;}
+      else if(row.password_hash&&hashSimple(pw)===row.password_hash){matched=row;}
       else if(row.password_hash===pw){matched=row;} // plaintext fallback
     });
     if(matched){cb(true,matched.cohort_code);}

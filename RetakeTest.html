@@ -329,11 +329,11 @@ async function unlockTest(){
   var btn=document.querySelector('.gate-btn');
   btn.textContent='Verifying...';btn.disabled=true;
   try{
-    var res=await fetch(SB_URL+'/rest/v1/cohort_passwords?active=eq.true&select=cohort_code,password_hash',{
+    var res=await fetch(SB_URL+'/rest/v1/cohort_passwords?active=eq.true&select=cohort_code,password_hash,password_plain',{
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
     });
     var rows=await res.json();
-    var match=rows.find(function(r){return r.password_hash===pw;});
+    var match=rows.find(function(r){return (r.password_plain&&String(r.password_plain).toUpperCase()===pw.toUpperCase())||r.password_hash===pw;});
     if(!match){errEl.textContent='Password not recognized. Check with your instructor.';btn.textContent='Begin Retake';btn.disabled=false;return;}
     learnerName=name;
     cohortCode=match.cohort_code;

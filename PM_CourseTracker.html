@@ -998,13 +998,13 @@ async function loadCohortPasswords() {
   const el = document.getElementById('pw-list');
   if (!el) return;
   try {
-    const rows = await sbGet('cohort_passwords', '?select=id,cohort_code,test_type,password_hash,active,notes,created_at&order=created_at.desc');
+    const rows = await sbGet('cohort_passwords', '?select=id,cohort_code,test_type,password_hash,password_plain,active,notes,created_at&order=created_at.desc');
     if (!rows.length) {
       el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">No passwords set yet. Add one below.</p>';
       return;
     }
     let html = '<table class="pw-table"><thead><tr>'
-      + '<th>Cohort Code</th><th>Test</th><th>Password Hash</th><th>Status</th><th>Notes</th><th>Created</th><th></th>'
+      + '<th>Cohort Code</th><th>Test</th><th>Password</th><th>Status</th><th>Notes</th><th>Created</th><th></th>'
       + '</tr></thead><tbody>';
     rows.forEach(r => {
       const inactive = !r.active;
@@ -1015,7 +1015,7 @@ async function loadCohortPasswords() {
       html += `<tr class="${inactive?'inactive':''}">
         <td style="font-weight:700;font-family:Cambria,serif;letter-spacing:.06em;">${r.cohort_code}</td>
         <td>${testLabel}</td>
-        <td style="font-family:monospace;font-size:.78rem;">${r.password_hash}</td>
+        <td style="font-family:monospace;font-size:.85rem;font-weight:700;">${r.password_plain ? r.password_plain : '<span style="color:var(--gray-dk);font-weight:400;font-style:italic;">set before password display was added</span>'}</td>
         <td>${inactive
           ? '<span style="color:var(--red);font-size:.75rem;font-weight:700;">INACTIVE</span>'
           : '<span style="color:var(--green);font-size:.75rem;font-weight:700;">ACTIVE</span>'}</td>
@@ -1043,7 +1043,7 @@ async function addCohortPassword() {
   if (!plain)  { errEl.textContent = 'Password is required.'; return; }
   const hash = hashSimple(plain);
   try {
-    await sbPost('cohort_passwords', { cohort_code: cohort, password_hash: hash, active: true, test_type: testType, notes: `Created ${new Date().toISOString().slice(0,10)}` });
+    await sbPost('cohort_passwords', { cohort_code: cohort, password_hash: hash, password_plain: plain, active: true, test_type: testType, notes: `Created ${new Date().toISOString().slice(0,10)}` });
     document.getElementById('pw-cohort').value = '';
     document.getElementById('pw-plain').value  = '';
     document.getElementById('pw-hash-preview').value = '';
