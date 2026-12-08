@@ -297,6 +297,22 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 .tb-note{font-family:'DM Mono',monospace;font-size:0.5625rem;color:var(--gold-dim);padding:6px 10px;text-align:center;}
 .tb-figure{display:block;border:1px solid var(--border);margin:4px 0 10px;background:#fff;}
 .tb-figure img{width:100%;height:auto;display:block;}
+.sbi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 6px;}
+.sbi-part{border:1px solid var(--border);padding:12px 14px;}
+.sbi-letter{font-family:'DM Mono',monospace;font-size:0.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.sbi-q{font-weight:600;margin-bottom:6px;}
+.sbi-ex{font-size:0.8125rem;line-height:1.5;}
+.sbi-do{color:#5E9E5E;}.sbi-dont{color:#C06A6A;}
+body.light-mode .sbi-do{color:#2E6B2E;}body.light-mode .sbi-dont{color:#8B1A1A;}
+.sbi-script{border-left:3px solid var(--gold);padding:12px 16px;margin:10px 0;font-style:italic;line-height:1.6;}
+.sbi-steps{margin:8px 0 6px 18px;line-height:1.7;}
+.sbi-form label{display:block;font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px;}
+.sbi-form .sbi-hint{font-size:0.75rem;color:var(--white-dim);margin:0 0 4px;}
+.sbi-form textarea{width:100%;box-sizing:border-box;min-height:54px;padding:8px 10px;font:inherit;font-size:0.875rem;background:transparent;color:inherit;border:1px solid var(--border);resize:vertical;}
+.sbi-form textarea:focus{outline:2px solid var(--gold-dim);}
+#sbi-preview{min-height:1em;}
+@media print{body.sbi-printing *{visibility:hidden!important}body.sbi-printing #sbi-print,body.sbi-printing #sbi-print *{visibility:visible!important}body.sbi-printing #sbi-print{position:absolute;left:0;top:0;width:100%;color:#000}}
+#sbi-print{display:none}body.sbi-printing #sbi-print{display:block}
 .tb-video{width:100%;display:block;background:#000;margin-bottom:10px;}
 .tb-audio{width:100%;display:block;margin-bottom:10px;}
 .tb-context{border-left:3px solid var(--gold-dim);padding:12px 16px;margin:6px 0 8px;background:rgba(200,168,75,.05);}
@@ -333,7 +349,7 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 <a class="ref-toplink" href="index.html">&larr; Course Home</a>
 <p class="eyebrow">Course Reference</p>
 <h1 class="title-main">The PM&#39;s Toolbelt</h1>
-<p class="lede">Everything a USACE PM reaches for, organized into folders: the PDBP lifecycle, the real systems PMs use day to day, the planning documents a PDT builds, and the people-side tools for strengths and conflict. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
+<p class="lede">Everything a USACE PM reaches for, organized into folders: the PDBP lifecycle, the real systems PMs use day to day, the planning documents a PDT builds, and the people-side tools for strengths, conflict, and feedback. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
 <nav class="tb-grid" aria-label="Toolbelt folders">
 <a class="tb-tile" href="#pdbp-lifecycle" onclick="openFolder('pdbp-lifecycle');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10227;</span><span class="tb-tile-title">PDBP Lifecycle</span><span class="tb-tile-count">1 item</span></a>
 <a class="tb-tile" href="#systems" onclick="openFolder('systems');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9881;</span><span class="tb-tile-title">Systems of Record</span><span class="tb-tile-count">10 items</span></a>
@@ -344,7 +360,8 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 <a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">2 items</span></a>
 <a class="tb-tile" href="#cliftonstrengths" onclick="openFolder('cliftonstrengths');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9733;</span><span class="tb-tile-title">CliftonStrengths</span><span class="tb-tile-count">11 items</span></a>
 <a class="tb-tile" href="#conflict" onclick="openFolder('conflict');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9878;</span><span class="tb-tile-title">Conflict</span><span class="tb-tile-count">3 items</span></a>
-</nav>
+
+<a class="tb-tile" href="#feedback" onclick="openFolder('feedback');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8644;</span><span class="tb-tile-title">Feedback</span><span class="tb-tile-count">4 items</span></a></nav>
 <div class="tb-expand-row"><button class="tb-link-btn" onclick="setAllFolders(true)">Open all folders</button><button class="tb-link-btn" onclick="setAllFolders(false)">Close all</button></div>
 <details class="tb-folder" id="pdbp-lifecycle">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#10227;</span><span class="tb-folder-text"><span class="tb-folder-title">PDBP Lifecycle</span><span class="tb-folder-desc">Initiation through Closeout: the processes behind every case file, per EM 5-1-11</span></span><span class="tb-count">1 item</span></summary>
@@ -719,6 +736,75 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 </details>
 </div>
 </details>
+<details class="tb-folder" id="feedback">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#8644;</span><span class="tb-folder-text"><span class="tb-folder-title">Feedback</span><span class="tb-folder-desc">SBI, the Four-Part Formula, and RASA listening: giving feedback that lands and hearing what comes back</span></span><span class="tb-count">4 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Feedback is a two-way conversation, not an announcement.</strong> SBI keeps what you say specific and observable. The Four-Part Formula opens the door and ends on a question. RASA is how you listen once the other person starts talking. All three are taught in Case File 06.</p></div>
+<div class="tb-sub">Job Aids</div>
+<details class="proc-card" id="sbi">
+<summary><span class="tb-type">SBI</span><span class="proc-card-title">Situation, Behavior, Impact</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Feedback Model &middot; Center for Creative Leadership</p>
+<p class="proc-card-desc">Describe <strong>what happened</strong>, not <strong>who someone is</strong>. &ldquo;You were careless&rdquo; invites defensiveness. &ldquo;These three dates were not updated, and here is what that caused&rdquo; invites a conversation, and may surface something the PM does not yet know.</p>
+<div class="sbi-grid">
+<div class="sbi-part"><div class="sbi-letter">S &middot; Situation</div><div class="sbi-q">When and where?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;In the last two schedule updates&hellip;&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;Lately&hellip;&rdquo;</span></div></div>
+<div class="sbi-part"><div class="sbi-letter">B &middot; Behavior</div><div class="sbi-q">What did you observe?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;&hellip;the actual-start dates for three activities were not updated&hellip;&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;You were careless.&rdquo;</span></div></div>
+<div class="sbi-part"><div class="sbi-letter">I &middot; Impact</div><div class="sbi-q">What resulted?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;&hellip;so Dana had to redo the cost linkages before the report could go out.&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;This is a problem.&rdquo;</span></div></div>
+</div>
+<p class="tb-fine" style="margin-top:10px;">Quick check: could a camera have recorded the Behavior? If not, it is a judgment, not an observation.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile06_FeedbackConversation.html"><span class="cf-num">CF06</span>The Feedback Conversation &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="four-part-formula">
+<summary><span class="tb-type">4-PT</span><span class="proc-card-title">The Four-Part Formula</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Conversation Structure &middot; SBI Sits in the Middle</p>
+<p class="proc-card-desc">SBI is the core of a slightly larger structure. The first and last steps are what turn a one-way statement into a two-way conversation.</p>
+<ol class="sbi-steps">
+<li><strong>Micro &ldquo;Yes&rdquo;:</strong> a brief, low-stakes opener. &ldquo;Got a few minutes? I wanted to ask about something.&rdquo;</li>
+<li><strong>Data Point:</strong> the Situation and Behavior, specific and observable.</li>
+<li><strong>Show Impact:</strong> what resulted, concrete and tied to the work.</li>
+<li><strong>End on a Question:</strong> a genuine, open question. &ldquo;What&rsquo;s going on from your side?&rdquo;</li>
+</ol>
+</div>
+</details>
+<details class="proc-card" id="rasa">
+<summary><span class="tb-type">RASA</span><span class="proc-card-title">RASA Listening</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Listening Model &middot; The Other Half of the Conversation</p>
+<p class="proc-card-desc">Once the other person starts talking, your job changes from delivering to listening.</p>
+<div class="sbi-grid">
+<div class="sbi-part"><div class="sbi-letter">R &middot; Receive</div><div class="sbi-ex">Take in what they say without immediately reacting.</div></div>
+<div class="sbi-part"><div class="sbi-letter">A &middot; Appreciate</div><div class="sbi-ex">Acknowledge it: a nod, &ldquo;I see,&rdquo; &ldquo;Thank you for telling me that.&rdquo;</div></div>
+<div class="sbi-part"><div class="sbi-letter">S &middot; Summarize</div><div class="sbi-ex">Reflect it back in your own words.</div></div>
+<div class="sbi-part"><div class="sbi-letter">A &middot; Ask</div><div class="sbi-ex">A genuine follow-up question.</div></div>
+</div>
+</div>
+</details>
+<div class="tb-sub">Practice Tool</div>
+<details class="proc-card" id="sbi-planner">
+<summary><span class="tb-type">TOOL</span><span class="proc-card-title">SBI Conversation Planner</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Copy or Print &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Draft a real feedback conversation before you have it. Your script builds below as you type.</p>
+<div class="sbi-form">
+<label for="sbi-opener">1. Micro &ldquo;Yes&rdquo; (opener)</label><textarea id="sbi-opener" placeholder="Got a few minutes? I wanted to ask about something."></textarea>
+<label for="sbi-s">2. Situation</label><p class="sbi-hint">When and where, specifically.</p><textarea id="sbi-s" placeholder="In Tuesday's PDT meeting..."></textarea>
+<label for="sbi-b">3. Behavior</label><p class="sbi-hint">What a camera would have recorded. No adjectives about the person.</p><textarea id="sbi-b" placeholder="...the cost update wasn't ready when we reached that agenda item..."></textarea>
+<label for="sbi-i">4. Impact</label><p class="sbi-hint">What resulted for the project, the team, or you.</p><textarea id="sbi-i" placeholder="...so we had to push the funding decision to next week."></textarea>
+<label for="sbi-q">5. End on a Question</label><textarea id="sbi-q" placeholder="What's going on from your side?"></textarea>
+</div>
+<div class="tb-sub" style="margin-top:16px;">Your Script</div>
+<div class="sbi-script" id="sbi-preview"></div>
+<div class="tb-actions"><button type="button" class="tb-btn" onclick="sbiCopy()">Copy Script</button><button type="button" class="tb-btn tb-btn-ghost" onclick="sbiPrint()">Print / PDF</button><button type="button" class="tb-btn tb-btn-ghost" onclick="sbiClear()">Clear</button><span id="sbi-msg" class="tb-fine" style="margin:0 0 0 8px;align-self:center;"></span></div>
+<p class="tb-fine">Then listen with RASA: Receive, Appreciate, Summarize, Ask.</p>
+</div>
+</details>
+<p class="tb-fine">SBI&trade; is a model of the Center for Creative Leadership. The Four-Part Formula is adapted from LeeAnn Renninger; RASA from Julian Treasure.</p>
+</div>
+</details>
+<div id="sbi-print"></div>
+
 </div>
 <footer>
 <div class="footer-inner">
@@ -773,6 +859,35 @@ window.addEventListener('hashchange',openFromHash);
 openFromHash();
 // Show the Conflict video only once conflict/TKI_Conflict_Modes.mp4 exists in the repo
 (function(){try{fetch('conflict/TKI_Conflict_Modes.mp4',{method:'HEAD'}).then(function(r){if(r.ok){document.getElementById('conflict-video-wrap').style.display='block';document.getElementById('conflict-video-pending').style.display='none';}}).catch(function(){});}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ids=['sbi-opener','sbi-s','sbi-b','sbi-i','sbi-q'];
+  function v(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+  function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  window.sbiText=function(){
+    var parts=[v('sbi-opener'),[v('sbi-s'),v('sbi-b'),v('sbi-i')].filter(Boolean).join(' '),v('sbi-q')].filter(Boolean);
+    return parts.join('\n\n');
+  };
+  function update(){var t=sbiText();var p=document.getElementById('sbi-preview');if(p)p.innerHTML=t?esc(t).replace(/\n/g,'<br>'):'<span style="font-style:normal;opacity:.6">Start typing above.</span>';}
+  window.sbiCopy=function(){var t=sbiText(),m=document.getElementById('sbi-msg');if(!t){m.textContent='Nothing to copy yet.';return;}
+    var done=function(){m.textContent='Copied.';setTimeout(function(){m.textContent='';},2000);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}else{fallback(t);done();}};
+  function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+  window.sbiClear=function(){ids.forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});update();};
+  window.sbiPrint=function(){
+    var L=[['Micro "Yes"','sbi-opener'],['Situation','sbi-s'],['Behavior','sbi-b'],['Impact','sbi-i'],['End on a Question','sbi-q']];
+    var h='<h2 style="font-family:Georgia,serif;margin:0 0 4px">SBI Conversation Planner</h2><p style="font-size:11px;margin:0 0 16px">Interactive PM in USACE &middot; PM&#39;s Toolbelt</p>';
+    L.forEach(function(x){h+='<p style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 2px">'+x[0]+'</p><div style="border:1px solid #999;padding:8px;min-height:36px;font-size:13px;line-height:1.5">'+esc(v(x[1])).replace(/\n/g,'<br>')+'</div>';});
+    h+='<p style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 2px">Full Script</p><div style="border-left:3px solid #555;padding:8px 12px;font-size:13px;line-height:1.6">'+esc(sbiText()).replace(/\n/g,'<br>')+'</div>';
+    h+='<p style="font-size:11px;margin-top:16px">Then listen with RASA: Receive, Appreciate, Summarize, Ask.</p>';
+    var pr=document.getElementById('sbi-print');pr.innerHTML=h;document.body.classList.add('sbi-printing');
+    var off=function(){document.body.classList.remove('sbi-printing');window.removeEventListener('afterprint',off);};
+    window.addEventListener('afterprint',off);window.print();setTimeout(off,1500);
+  };
+  document.addEventListener('input',function(e){if(ids.indexOf(e.target.id)>-1)update();});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();
+})();
 </script>
 </body>
 </html>
