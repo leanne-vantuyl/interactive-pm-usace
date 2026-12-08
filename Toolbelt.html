@@ -262,6 +262,52 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 .ref-toplink:hover{border-color:var(--border-strong);}
 .ref-crosslink-row{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
 
+/* ===== TOOLBELT FOLDERS (v2) ===== */
+.tb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:8px 0 12px;}
+.tb-tile{display:flex;flex-direction:column;gap:4px;border:1px solid var(--border);padding:14px;text-decoration:none;color:var(--white);background:rgba(37,45,28,.25);transition:border-color .15s;}
+.tb-tile:hover,.tb-tile:focus{border-color:var(--border-strong);outline:none;}
+body.light-mode .tb-tile{background:#FAF8F2;border:1px solid rgba(90,64,16,.35);}
+.tb-tile-icon{font-size:1.25rem;color:var(--gold);line-height:1;}
+.tb-tile-title{font-family:'DM Serif Display',serif;font-size:0.9375rem;}
+.tb-tile-count{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);}
+.tb-expand-row{display:flex;gap:14px;margin-bottom:18px;}
+.tb-link-btn{background:none;border:none;padding:0;font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);cursor:pointer;text-decoration:underline;}
+details.tb-folder{border:1px solid var(--border-strong);margin-bottom:12px;scroll-margin-top:90px;}
+details.tb-folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;background:rgba(200,168,75,.06);}
+body.light-mode details.tb-folder>summary{background:#F4F0E4;}
+details.tb-folder>summary::-webkit-details-marker{display:none;}
+details.tb-folder>summary::after{content:'\25B8';color:var(--gold);font-size:0.875rem;margin-left:4px;transition:transform .15s;}
+details.tb-folder[open]>summary::after{transform:rotate(90deg);}
+.tb-folder-icon{width:36px;height:36px;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:1.125rem;color:var(--gold);flex-shrink:0;}
+.tb-folder-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;}
+.tb-folder-title{font-family:'DM Serif Display',serif;font-size:1.125rem;color:var(--white);}
+.tb-folder-desc{font-size:0.75rem;color:var(--white-dim);line-height:1.5;}
+.tb-count{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);white-space:nowrap;}
+.tb-folder-body{padding:6px 18px 16px;}
+.tb-sub{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.tb-type{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:.08em;color:var(--gold);border:1px solid var(--border-strong);padding:3px 6px;flex-shrink:0;min-width:42px;text-align:center;}
+.tb-meta{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:10px;}
+.tb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.tb-btn{font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;}
+.tb-btn:hover{background:var(--gold);color:var(--army-dark);}
+.tb-btn-ghost{border-color:var(--border-strong);color:var(--white-dim);}
+.tb-btn-disabled{opacity:.45;pointer-events:none;}
+.tb-pdf{margin-top:12px;border:1px solid var(--border);}
+.tb-pdf iframe{width:100%;height:520px;border:none;display:block;background:#fff;}
+.tb-note{font-family:'DM Mono',monospace;font-size:0.5625rem;color:var(--gold-dim);padding:6px 10px;text-align:center;}
+.tb-video{width:100%;display:block;background:#000;margin-bottom:10px;}
+.tb-audio{width:100%;display:block;margin-bottom:10px;}
+.tb-context{border-left:3px solid var(--gold-dim);padding:12px 16px;margin:6px 0 8px;background:rgba(200,168,75,.05);}
+.tb-context p{font-size:0.8125rem;line-height:1.75;color:var(--white-dim);}
+.tb-context p+p{margin-top:8px;}
+.tb-context strong{color:var(--white);}
+.tb-fine{font-size:0.6875rem;color:var(--white-dim);line-height:1.6;margin-top:14px;}
+.tb-modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+.tb-mode{border:1px solid var(--border);padding:10px 12px;}
+.tb-mode-name{font-family:'DM Serif Display',serif;font-size:0.9375rem;color:var(--white);}
+.tb-mode-axis{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.06em;color:var(--gold-dim);margin-top:3px;text-transform:uppercase;}
+@media(max-width:560px){.tb-count{display:none;}.tb-pdf iframe{height:380px;}}
+
 </style>
 </head>
 <body class="light-mode">
@@ -275,7 +321,7 @@ body.light-mode .proc-code-pill{color:#5A4010;}
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
-      <span class="case-badge">Real Systems &middot; Toolbelt</span>
+      <span class="case-badge">Course Reference &middot; Toolbelt</span>
       <button class="font-toggle" id="font-toggle" onclick="toggleFontSize()">Text: M</button>
       <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">&#9790; Dark</button>
     </div>
@@ -286,9 +332,21 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 <div class="ref-crosslink-row"><a class="ref-toplink" href="PROC_Map.html">&larr; The PDBP Lifecycle Map</a></div>
 <p class="eyebrow">Course Reference</p>
 <h1 class="title-main">The PM&#39;s Toolbelt</h1>
-<p class="lede">These are the real systems USACE PMs use day to day. Rather than a slide of acronyms, each tool here is linked to the moment in this course where a PM is actually shown using it &mdash; and why.</p>
-<div class="ref-phase">
-<div class="ref-phase-bar"><div class="ref-phase-swatch" style="background:var(--gold);"></div><div class="ref-phase-title">Used by every PM</div></div>
+<p class="lede">Everything a USACE PM reaches for, organized into folders: the real systems PMs use day to day, the planning documents a PDT builds, and the people-side tools for strengths and conflict. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
+<nav class="tb-grid" aria-label="Toolbelt folders">
+<a class="tb-tile" href="#systems" onclick="openFolder('systems');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9881;</span><span class="tb-tile-title">Systems of Record</span><span class="tb-tile-count">10 items</span></a>
+<a class="tb-tile" href="#pdt-charter" onclick="openFolder('pdt-charter');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9873;</span><span class="tb-tile-title">PDT Charter</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#pmp" onclick="openFolder('pmp');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;</span><span class="tb-tile-title">Project Management Plan</span><span class="tb-tile-count">4 items</span></a>
+<a class="tb-tile" href="#stakeholders" onclick="openFolder('stakeholders');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9737;</span><span class="tb-tile-title">Stakeholder Engagement</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#contracting-funding" onclick="openFolder('contracting-funding');return false;"><span class="tb-tile-icon" aria-hidden="true">&#36;</span><span class="tb-tile-title">Contracting &amp; Funding</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#cliftonstrengths" onclick="openFolder('cliftonstrengths');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9733;</span><span class="tb-tile-title">CliftonStrengths</span><span class="tb-tile-count">11 items</span></a>
+<a class="tb-tile" href="#conflict" onclick="openFolder('conflict');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9878;</span><span class="tb-tile-title">Conflict</span><span class="tb-tile-count">2 items</span></a>
+</nav>
+<div class="tb-expand-row"><button class="tb-link-btn" onclick="setAllFolders(true)">Open all folders</button><button class="tb-link-btn" onclick="setAllFolders(false)">Close all</button></div>
+<details class="tb-folder" id="systems">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9881;</span><span class="tb-folder-text"><span class="tb-folder-title">Systems of Record</span><span class="tb-folder-desc">PROMIS, CEFMS, CWIFD, CMI and the other systems PMs use every day</span></span><span class="tb-count">10 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-sub">Used by every PM</div>
 <details class="proc-card" id="promis">
 <summary><span class="proc-card-title">PROMIS / Primavera P6</span></summary>
 <div class="proc-card-body">
@@ -324,9 +382,7 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 <div class="proc-cf-links"><a class="proc-cf-link" href="https://usace.dps.mil/sites.INTRA-HQ/sitePages/Quicl-Linkls.aspx" target="_blank" rel="noopener noreferrer">Open USACE Quick Links &rarr;</a></div>
 </div>
 </details>
-</div>
-<div class="ref-phase">
-<div class="ref-phase-bar"><div class="ref-phase-swatch" style="background:var(--gold);"></div><div class="ref-phase-title">Civil Works</div></div>
+<div class="tb-sub">Civil Works</div>
 <details class="proc-card" id="cwifd">
 <summary><span class="proc-card-title">CWIFD</span></summary>
 <div class="proc-card-body">
@@ -341,9 +397,7 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 <div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile08_RiskNobodyTracked.html"><span class="cf-num">CF08</span>The Risk Nobody Tracked &rarr;</a><a class="proc-cf-link" href="CaseFile11_TwoFacesOfRisk.html"><span class="cf-num">CF11</span>Two Faces of Risk &rarr;</a></div>
 </div>
 </details>
-</div>
-<div class="ref-phase">
-<div class="ref-phase-bar"><div class="ref-phase-swatch" style="background:var(--gold);"></div><div class="ref-phase-title">Military Programs</div></div>
+<div class="tb-sub">Military Programs</div>
 <details class="proc-card" id="cmi">
 <summary><span class="proc-card-title">CMI</span></summary>
 <div class="proc-card-body">
@@ -366,8 +420,10 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 </div>
 </details>
 </div>
-<div class="ref-phase">
-<div class="ref-phase-bar"><div class="ref-phase-swatch" style="background:var(--gold);"></div><div class="ref-phase-title">PDT Charter</div></div>
+</details>
+<details class="tb-folder" id="pdt-charter">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9873;</span><span class="tb-folder-text"><span class="tb-folder-title">PDT Charter</span><span class="tb-folder-desc">Handout, fill-in template, and a completed sample</span></span><span class="tb-count">3 items</span></summary>
+<div class="tb-folder-body">
 <details class="proc-card" id="pdt-charter-handout">
 <summary><span class="proc-card-title">PDT Charter Handout</span></summary>
 <div class="proc-card-body">
@@ -391,8 +447,17 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 </div>
 </details>
 </div>
-<div class="ref-phase">
-<div class="ref-phase-bar"><div class="ref-phase-swatch" style="background:var(--gold);"></div><div class="ref-phase-title">Planning Reference</div></div>
+</details>
+<details class="tb-folder" id="pmp">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9776;</span><span class="tb-folder-text"><span class="tb-folder-title">Project Management Plan</span><span class="tb-folder-desc">PMP handout, PMP Builder, and annotated CW and MP example plans</span></span><span class="tb-count">4 items</span></summary>
+<div class="tb-folder-body">
+<details class="proc-card" id="pmp-handout">
+<summary><span class="proc-card-title">PMP Handout</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">A quick-start guide to the Project Management Plan -- what the PMP is and is not, when to build it, required sections, five mistakes first-time PMs make, a first-week quick start, and three questions to ask your sponsor before you finalize scope.</p>
+<p class="proc-no-cf"><a href="PMP_Handout.docx" style="color:var(--gold);">Download PMP Handout &darr;</a></p>
+</div>
+</details>
 <details class="proc-card" id="pmpbuilder">
 <summary><span class="proc-card-title">PMP Builder (Walla Walla District)</span></summary>
 <div class="proc-card-body">
@@ -400,9 +465,25 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 <p class="proc-no-cf">Not yet directly featured in a case file.</p>
 </div>
 </details>
+<details class="proc-card" id="pmp-cw">
+<summary><span class="proc-card-title">Example PMP &mdash; Civil Works</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">An annotated example Project Management Plan for a Civil Works O&amp;M project -- District Operations Center Renovation, Building 412. Shows the 14 required components in a CW context.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_CW.html">Open Example PMP &rarr;</a></div>
 </div>
-<div class="ref-phase">
-<div class="ref-phase-bar"><div class="ref-phase-swatch" style="background:var(--gold);"></div><div class="ref-phase-title">Stakeholder Engagement</div></div>
+</details>
+<details class="proc-card" id="pmp-mp">
+<summary><span class="proc-card-title">Example PMP &mdash; Military Programs</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">An annotated example Project Management Plan for a MILCON project -- Building 2247 Replacement at Fort Marcus. Shows the 14 required components in context.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_MP.html">Open Example PMP &rarr;</a></div>
+</div>
+</details>
+</div>
+</details>
+<details class="tb-folder" id="stakeholders">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9737;</span><span class="tb-folder-text"><span class="tb-folder-title">Stakeholder Engagement</span><span class="tb-folder-desc">SEP guide and public and sensitive sample plans</span></span><span class="tb-count">3 items</span></summary>
+<div class="tb-folder-body">
 <details class="proc-card" id="sep-guide">
 <summary><span class="proc-card-title">SEP Guide</span></summary>
 <div class="proc-card-body">
@@ -425,31 +506,10 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 </div>
 </details>
 </div>
-
-</div>
-<div class="ref-phase">
-<div class="ref-phase-bar"><div class="ref-phase-swatch" style="background:var(--gold);"></div><div class="ref-phase-title">Reference Guides</div></div>
-<details class="proc-card" id="pmp-handout">
-<summary><span class="proc-card-title">PMP Handout</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">A quick-start guide to the Project Management Plan -- what the PMP is and is not, when to build it, required sections, five mistakes first-time PMs make, a first-week quick start, and three questions to ask your sponsor before you finalize scope.</p>
-<p class="proc-no-cf"><a href="PMP_Handout.docx" style="color:var(--gold);">Download PMP Handout &darr;</a></p>
-</div>
 </details>
-<details class="proc-card" id="pmp-mp">
-<summary><span class="proc-card-title">Example PMP &mdash; Military Programs</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">An annotated example Project Management Plan for a MILCON project -- Building 2247 Replacement at Fort Marcus. Shows the 14 required components in context.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_MP.html">Open Example PMP &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="pmp-cw">
-<summary><span class="proc-card-title">Example PMP &mdash; Civil Works</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">An annotated example Project Management Plan for a Civil Works O&amp;M project -- District Operations Center Renovation, Building 412. Shows the 14 required components in a CW context.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_CW.html">Open Example PMP &rarr;</a></div>
-</div>
-</details>
+<details class="tb-folder" id="contracting-funding">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#36;</span><span class="tb-folder-text"><span class="tb-folder-title">Contracting &amp; Funding</span><span class="tb-folder-desc">Working with the KO, color of money, and appropriations</span></span><span class="tb-count">2 items</span></summary>
+<div class="tb-folder-body">
 <details class="proc-card" id="ko-reference">
 <summary><span class="proc-card-title">PM and the Contracting Officer</span></summary>
 <div class="proc-card-body">
@@ -465,9 +525,151 @@ body.light-mode .proc-code-pill{color:#5A4010;}
 </div>
 </details>
 </div>
+</details>
+<details class="tb-folder" id="cliftonstrengths">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9733;</span><span class="tb-folder-text"><span class="tb-folder-title">CliftonStrengths</span><span class="tb-folder-desc">Debrief handout, Gallup video, audio, team deck, and 7 worksheets</span></span><span class="tb-count">11 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>CliftonStrengths runs as a third instructor voice throughout PROSPECT 355.</strong> SF introduces the framework on Day 1 and revisits it at each day&rsquo;s opening review, connecting the 34 themes to what participants are living inside the case files. Every case file closes with a Strengths Lens that rotates through each participant&rsquo;s top five themes.</p><p>Gallup resources are provided for PROSPECT 355 use. PDFs open in the browser and can be downloaded; the team deck is download-only.</p></div>
+<div class="tb-sub">Course Tools</div>
+<details class="proc-card" id="sf-debrief-handout">
+<summary><span class="tb-type">HTML</span><span class="proc-card-title">Strengths Debrief Handout</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">A printable, personalized handout. It pulls each participant&rsquo;s top five themes and builds a debrief prompt for every case file, with space for reflection.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="SF_Debrief_Handout.html">Open Debrief Handout &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Video &amp; Audio</div>
+<details class="proc-card" id="cs-video">
+<summary><span class="tb-type">MP4</span><span class="proc-card-title">Start With Talent</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Video &middot; Supplemental Viewing</p>
+<video controls preload="none" class="tb-video"><source src="gallup/Start_With_Talent.mp4" type="video/mp4">Your browser does not support video. <a href="gallup/Start_With_Talent.mp4">Download the video</a>.</video>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="gallup/Start_With_Talent.mp4" download="Start_With_Talent.mp4">Download Video &darr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="cs-audio">
+<summary><span class="tb-type">M4A</span><span class="proc-card-title">Turn Your Quirks Into Strengths</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Audio &middot; Supplemental Listening</p>
+<audio controls preload="none" class="tb-audio"><source src="gallup/Turn_Your_Quirks_Into_Strengths.m4a" type="audio/mp4">Your browser does not support audio. <a href="gallup/Turn_Your_Quirks_Into_Strengths.m4a">Download the audio</a>.</audio>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="gallup/Turn_Your_Quirks_Into_Strengths.m4a" download="Turn_Your_Quirks_Into_Strengths.m4a">Download Audio &darr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Team Presentation</div>
+<details class="proc-card" id="cs-team-deck">
+<summary><span class="tb-type">PPTX</span><span class="proc-card-title">CliftonStrengths Team Presentation</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; 33 Slides &middot; PowerPoint</p>
+<p class="proc-card-desc">The full Gallup CliftonStrengths team facilitation deck. Download to open in PowerPoint; the file is too large to preview in the browser.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/CliftonStrengths_Team_Presentation.pptx" download="Gallup_CliftonStrengths_Team_Presentation.pptx">Download PPTX &darr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Worksheets &amp; Job Aids</div>
+<details class="proc-card" id="cs-theme-dynamics">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Theme Dynamics Worksheet</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; 2 pages &middot; Blank + Completed Example</p>
+<p class="proc-card-desc">Explore how two of your themes interact, where they amplify each other and where they pull in different directions.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/theme_dynamics.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/theme_dynamics.pdf" download="Gallup_Theme_Dynamics_Worksheet.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/theme_dynamics.pdf" title="Theme Dynamics Worksheet" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-ncia">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Name It, Claim It, Aim It Worksheet</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Reflection Exercise</p>
+<p class="proc-card-desc">The core Gallup development sequence: name a talent, claim it as your own, and aim it at a real goal.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Name_It_Claim_It_Aim_It.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Name_It_Claim_It_Aim_It.pdf" download="Gallup_Name_It_Claim_It_Aim_It.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Name_It_Claim_It_Aim_It.pdf" title="Name It, Claim It, Aim It Worksheet" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-qrc">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">CliftonStrengths Quick Reference Card</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; All 34 Themes at a Glance</p>
+<p class="proc-card-desc">A one-page summary of all 34 themes, useful for decoding teammates&rsquo; themes in the moment.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Quick_Reference_Card.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Quick_Reference_Card.pdf" download="Gallup_CliftonStrengths_Quick_Reference.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Quick_Reference_Card.pdf" title="CliftonStrengths Quick Reference Card" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-themes-map">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Themes Map</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Domain Overview &middot; Wall Reference</p>
+<p class="proc-card-desc">The 34 themes organized by the four domains: Executing, Influencing, Relationship Building, and Strategic Thinking.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Themes_Map.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Themes_Map.pdf" download="Gallup_Themes_Map.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Themes_Map.pdf" title="Themes Map" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-wheel">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">The Strengths Wheel</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Circular Domain Visual</p>
+<p class="proc-card-desc">A circular visual of the four domains and their themes, handy for mapping a whole PDT&rsquo;s strengths.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Strengths_Wheel.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Strengths_Wheel.pdf" download="Gallup_Strengths_Wheel.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Strengths_Wheel.pdf" title="The Strengths Wheel" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-tiac">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Talents in Action Cards</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Print &amp; Cut &middot; Activity Support</p>
+<p class="proc-card-desc">Printable theme cards for small-group activities and team discussions.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Talents_in_Action_Cards.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Talents_in_Action_Cards.pdf" download="Gallup_Talents_in_Action_Cards.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Talents_in_Action_Cards.pdf" title="Talents in Action Cards" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-unleash">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Unleash Your Talents</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Poster / Discussion Guide</p>
+<p class="proc-card-desc">A poster-style discussion guide for turning talents into strengths.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Unleash_Your_Talents.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Unleash_Your_Talents.pdf" download="Gallup_Unleash_Your_Talents.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Unleash_Your_Talents.pdf" title="Unleash Your Talents" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<p class="tb-fine">All Gallup materials are proprietary resources provided for PROSPECT 355 use. &copy; Gallup, Inc. All rights reserved.</p>
+</div>
+</details>
+<details class="tb-folder" id="conflict">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9878;</span><span class="tb-folder-text"><span class="tb-folder-title">Conflict</span><span class="tb-folder-desc">Conflict video and the Thomas-Kilmann (TKI) conflict modes</span></span><span class="tb-count">2 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Conflict on a PDT is normal, and often useful.</strong> What matters is whether the PM chooses a deliberate approach or defaults to habit. This folder collects the course resources on recognizing conflict styles and picking the right one for the situation.</p></div>
+<div class="tb-sub">Video</div>
+<details class="proc-card" id="conflict-video">
+<summary><span class="tb-type">VIDEO</span><span class="proc-card-title">Conflict Video</span></summary>
+<div class="proc-card-body">
+<!-- TO ADD THE VIDEO: upload the file to the repo as conflict/Conflict_Video.mp4. It appears here automatically. -->
+<p class="tb-meta">Video &middot; Self-Hosted</p>
+<div id="conflict-video-wrap" style="display:none;">
+<video controls preload="none" class="tb-video" id="conflict-video-player"><source src="conflict/Conflict_Video.mp4" type="video/mp4">Your browser does not support video. <a href="conflict/Conflict_Video.mp4">Download the video</a>.</video>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="conflict/Conflict_Video.mp4" download="Conflict_Video.mp4">Download Video &darr;</a></div>
+</div>
+<p class="proc-card-desc" id="conflict-video-pending">Video coming soon.</p>
+</div>
+</details>
+<div class="tb-sub">Thomas-Kilmann Conflict Mode Instrument (TKI)</div>
+<details class="proc-card" id="tki">
+<summary><span class="tb-type">TKI</span><span class="proc-card-title">The Five Conflict Modes</span></summary>
+<div class="proc-card-body">
+<!-- TKI CONTENT: replace or expand this card with the course TKI information. -->
+<p class="proc-card-desc">The TKI describes conflict behavior on two dimensions: <strong>assertiveness</strong> (meeting your own concerns) and <strong>cooperativeness</strong> (meeting the other person&rsquo;s concerns). Those two dimensions produce five modes. Each one fits some situations better than others.</p>
+<div class="tb-modes">
+<div class="tb-mode"><div class="tb-mode-name">Competing</div><div class="tb-mode-axis">Assertive &middot; Uncooperative</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Collaborating</div><div class="tb-mode-axis">Assertive &middot; Cooperative</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Compromising</div><div class="tb-mode-axis">Moderate on both</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Avoiding</div><div class="tb-mode-axis">Unassertive &middot; Uncooperative</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Accommodating</div><div class="tb-mode-axis">Unassertive &middot; Cooperative</div></div>
+</div>
+<p class="tb-fine" style="margin-top:12px;">Additional TKI information coming soon.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
 <footer>
 <div class="footer-inner">
-  <span class="footer-doc">EM 5-1-11 &middot; PROSPECT 355 &middot; Toolbelt v1.0</span>
+  <span class="footer-doc">EM 5-1-11 &middot; PROSPECT 355 &middot; Toolbelt v2.0</span>
   <span class="footer-attr">Interactive PM in USACE</span>
 </div>
 </footer>
@@ -501,6 +703,23 @@ function toggleFontSize(){
   applyFontSize(saved);
 })();
 (function(){try{if(localStorage.getItem('pm-course-theme')==='dark'){document.body.classList.remove('light-mode');var b=document.getElementById('theme-toggle');if(b)b.innerHTML='&#9788; Light';}}catch(e){}})();
+// ===== Toolbelt folders: open a folder (and card) from a link or URL hash =====
+function loadPdfs(scope){scope.querySelectorAll('iframe[data-src]').forEach(function(fr){if(fr.closest('details.proc-card').open&&!fr.src){fr.src=fr.getAttribute('data-src');}});}
+document.querySelectorAll('details.proc-card').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)loadPdfs(d);});});
+function openFolder(id,noScroll){
+  var el=document.getElementById(id); if(!el) return;
+  var folder=el.classList.contains('tb-folder')?el:el.closest('details.tb-folder');
+  if(folder) folder.open=true;
+  if(el.tagName==='DETAILS') el.open=true;
+  if(!noScroll) el.scrollIntoView({behavior:'smooth',block:'start'});
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+}
+function setAllFolders(open){document.querySelectorAll('details.tb-folder').forEach(function(d){d.open=open;});}
+function openFromHash(){var h=decodeURIComponent((location.hash||'').slice(1)); if(h&&document.getElementById(h)){openFolder(h,true); setTimeout(function(){document.getElementById(h).scrollIntoView({block:'start'});},50);}}
+window.addEventListener('hashchange',openFromHash);
+openFromHash();
+// Show the Conflict video only once conflict/Conflict_Video.mp4 exists in the repo
+(function(){try{fetch('conflict/Conflict_Video.mp4',{method:'HEAD'}).then(function(r){if(r.ok){document.getElementById('conflict-video-wrap').style.display='block';document.getElementById('conflict-video-pending').style.display='none';}}).catch(function(){});}catch(e){}})();
 </script>
 </body>
 </html>
