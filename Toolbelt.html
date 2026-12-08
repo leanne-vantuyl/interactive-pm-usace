@@ -270,7 +270,14 @@ body.light-mode .tb-tile{background:#FAF8F2;border:1px solid rgba(90,64,16,.35);
 .tb-tile-icon{font-size:1.25rem;color:var(--gold);line-height:1;}
 .tb-tile-title{font-family:'DM Serif Display',serif;font-size:0.9375rem;}
 .tb-tile-count{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);}
-.tb-expand-row{display:flex;gap:14px;margin-bottom:18px;}
+.tb-backbar{scroll-margin-top:90px;display:none;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 14px;}
+.tb-backbar-nav{display:flex;gap:18px;}
+details.tb-folder{display:none;}
+body.tb-one .tb-grid{display:none;}
+body.tb-one .tb-backbar{display:flex;}
+body.tb-one details.tb-folder.tb-current{display:block;}
+body.tb-one details.tb-folder>summary{cursor:default;}
+body.tb-one details.tb-folder>summary::after{display:none;}
 .tb-link-btn{background:none;border:none;padding:0;font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);cursor:pointer;text-decoration:underline;}
 details.tb-folder{border:1px solid var(--border-strong);margin-bottom:12px;scroll-margin-top:90px;}
 details.tb-folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;background:rgba(200,168,75,.06);}
@@ -412,7 +419,7 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 <a class="tb-tile" href="#conflict" onclick="openFolder('conflict');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9878;</span><span class="tb-tile-title">Conflict</span><span class="tb-tile-count">3 items</span></a>
 
 <a class="tb-tile" href="#feedback" onclick="openFolder('feedback');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8644;</span><span class="tb-tile-title">Feedback</span><span class="tb-tile-count">6 items</span></a></nav>
-<div class="tb-expand-row"><button class="tb-link-btn" onclick="setAllFolders(true)">Open all folders</button><button class="tb-link-btn" onclick="setAllFolders(false)">Close all</button></div>
+<div class="tb-backbar" id="tb-backbar"><button type="button" class="tb-link-btn" onclick="showAllFolders()">&larr; All Toolbelt folders</button><span class="tb-backbar-nav"><button type="button" class="tb-link-btn" id="tb-prev" onclick="stepFolder(-1)"></button><button type="button" class="tb-link-btn" id="tb-next" onclick="stepFolder(1)"></button></span></div>
 <details class="tb-folder" id="pdbp-lifecycle">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#10227;</span><span class="tb-folder-text"><span class="tb-folder-title">PDBP Lifecycle</span><span class="tb-folder-desc">Initiation through Closeout: the processes behind every case file, per EM 5-1-11</span></span><span class="tb-count">1 item</span></summary>
 <div class="tb-folder-body">
@@ -1143,16 +1150,35 @@ function toggleFontSize(){
 // ===== Toolbelt folders: open a folder (and card) from a link or URL hash =====
 function loadPdfs(scope){scope.querySelectorAll('iframe[data-src]').forEach(function(fr){if(fr.closest('details.proc-card').open&&!fr.src){fr.src=fr.getAttribute('data-src');}});}
 document.querySelectorAll('details.proc-card').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)loadPdfs(d);});});
+var TB_FOLDERS=[].slice.call(document.querySelectorAll('details.tb-folder'));
+function tbTitle(d){var t=d&&d.querySelector('.tb-folder-title');return t?t.textContent:'';}
+function tbShow(folder){
+  TB_FOLDERS.forEach(function(d){var on=d===folder;d.classList.toggle('tb-current',on);d.open=on;});
+  document.body.classList.toggle('tb-one',!!folder);
+  if(folder){var k=TB_FOLDERS.indexOf(folder),p=TB_FOLDERS[k-1],n=TB_FOLDERS[k+1];
+    var pb=document.getElementById('tb-prev'),nb=document.getElementById('tb-next');
+    pb.style.visibility=p?'visible':'hidden';pb.innerHTML=p?'&lsaquo; '+tbTitle(p):'';
+    nb.style.visibility=n?'visible':'hidden';nb.innerHTML=n?tbTitle(n)+' &rsaquo;':'';}
+}
 function openFolder(id,noScroll){
   var el=document.getElementById(id); if(!el) return;
   var folder=el.classList.contains('tb-folder')?el:el.closest('details.tb-folder');
-  if(folder) folder.open=true;
+  tbShow(folder);
   if(el.tagName==='DETAILS') el.open=true;
-  if(!noScroll) el.scrollIntoView({behavior:'smooth',block:'start'});
-  try{history.replaceState(null,'','#'+id);}catch(e){}
+  if(el!==folder&&el.tagName==='DETAILS'&&el.classList.contains('proc-card')&&typeof loadPdfs==='function') loadPdfs(el);
+  if(location.hash!=='#'+id){try{history.pushState(null,'','#'+id);}catch(e){}}
+  var target=el===folder?document.getElementById('tb-backbar'):el;
+  if(!noScroll) target.scrollIntoView({behavior:'smooth',block:'start'}); else target.scrollIntoView({block:'start'});
 }
-function setAllFolders(open){document.querySelectorAll('details.tb-folder').forEach(function(d){d.open=open;});}
-function openFromHash(){var h=decodeURIComponent((location.hash||'').slice(1)); if(h&&document.getElementById(h)){openFolder(h,true); setTimeout(function(){document.getElementById(h).scrollIntoView({block:'start'});},50);}}
+function showAllFolders(){
+  tbShow(null);
+  if(location.hash){try{history.pushState(null,'',location.pathname+location.search);}catch(e){}}
+  var g=document.querySelector('.tb-grid'); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function stepFolder(dir){var cur=document.querySelector('details.tb-folder.tb-current');if(!cur)return;var n=TB_FOLDERS[TB_FOLDERS.indexOf(cur)+dir];if(n)openFolder(n.id);}
+function openFromHash(){var h=decodeURIComponent((location.hash||'').slice(1)); if(h&&document.getElementById(h)){openFolder(h,true);} else {tbShow(null);}}
+TB_FOLDERS.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();});});
+window.addEventListener('popstate',openFromHash);
 window.addEventListener('hashchange',openFromHash);
 openFromHash();
 // Show the Conflict video only once conflict/TKI_Conflict_Modes.mp4 exists in the repo
