@@ -837,27 +837,27 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'PROC2030 (Schedule) and PROC2040 (Resource Estimate) are best described as:',
-   options:['Sequential \u2014 PROC2040 must be fully complete before PROC2030 begins','Unrelated \u2014 each is owned independently with no coordination needed','Developed in parallel, with structural interdependency between schedule durations and cost data','Optional during early planning and only required before PROC2070'],
-   correct:2,
+   options:["Developed in parallel, with structural interdependency between schedule durations and cost data","Unrelated — each is owned independently with no coordination needed","Sequential — PROC2040 must be fully complete before PROC2030 begins","Optional during early planning and only required before PROC2070"],
+   correct:0,
    explain:'PROC2030 and PROC2040 run in parallel and are structurally interdependent \u2014 a schedule needs cost-informed durations, and a cost estimate needs a realistic schedule. This interdependency is why the people who own these processes are structurally prone to deadline tension.'},
   {tag:'Judgment',text:'Two PDT members are visibly disagreeing in a meeting, each citing a real constraint. What should the project manager do first?',
-   options:['Decide immediately so the meeting can move on','Stay silent and let them resolve it themselves','Create space to understand both constraints before any decision is made','Side with whichever constraint affects the schedule baseline'],
-   correct:2,
+   options:["Decide immediately so the meeting can move on","Stay silent and let them resolve it themselves","Side with whichever constraint affects the schedule baseline","Create space to understand both constraints before any decision is made"],
+   correct:3,
    explain:'Pausing to understand both real constraints \u2014 without deciding yet \u2014 often reveals that what looked like a personality conflict is actually two legitimate constraints colliding. That reframe changes what "resolving" the conflict actually means.'},
   {tag:'People Skill',text:'Of the five conflict styles (Competing, Accommodating, Avoiding, Compromising, Collaborating), which one seeks a solution that fully addresses both parties\u2019 underlying concerns \u2014 rather than splitting the difference?',
-   options:['Compromising','Collaborating','Accommodating','Avoiding'],
-   correct:1,
+   options:["Collaborating","Compromising","Accommodating","Avoiding"],
+   correct:0,
    explain:'Compromising splits the difference \u2014 both sides give something up. Collaborating finds a solution that addresses the real concerns of both parties, often by reframing the problem. In the case study, "flag it and set a resolution date" was a Collaborating outcome, not a 50/50 split.'},
   {tag:'Judgment',text:'A PM resolves a live conflict by personally deciding the outcome, then announcing it to both parties as a joint plan. Compared to facilitating the two parties to reach that same outcome together, this approach:',
-   options:['Is identical in every meaningful way \u2014 the outcome is what matters','Produces the same outcome, but does not build the team\u2019s own capacity to resolve similar conflicts without the PM','Is always the better choice because it is faster','Violates PROC2020 regardless of the outcome'],
-   correct:1,
+   options:["Is identical in every meaningful way — the outcome is what matters","Violates PROC2020 regardless of the outcome","Is always the better choice because it is faster","Produces the same outcome, but does not build the team’s own capacity to resolve similar conflicts without the PM"],
+   correct:3,
    explain:'A PM-delivered solution can produce the same result \u2014 but the team did not build it together, so they are more likely to wait for the PM to decide again next time. Facilitating the parties to reach the solution themselves builds lasting team capacity, which matters over a multi-year project.'},
   {tag:'Doctrine',text:'After resolving a PROC2030/PROC2040 conflict, documenting the resolution approach as a standing working norm most directly supports:',
-   options:['PROC4000 Closeout documentation requirements','PROC2020 \u2014 PDT Charter working agreements that guide future decisions','PROC1040 Receipt of Funds verification','PROC3020 After Action Review submission timing'],
-   correct:1,
+   options:["PROC4000 Closeout documentation requirements","PROC3020 After Action Review submission timing","PROC1040 Receipt of Funds verification","PROC2020 — PDT Charter working agreements that guide future decisions"],
+   correct:3,
    explain:'PROC2020 (PDT Charter) is where team working agreements live \u2014 including how the team handles recurring planning conflicts. Documenting a norm here means the next PROC2030/2040 (or PROC2050) conflict, even between different people, has a shared reference point instead of requiring live PM mediation.'},
   {tag:'People Skill',text:'When two PDT members reach an agreement on a scheduling conflict, the PM’s most important next action is:',
-   options:['Send a congratulatory message to both parties to recognize the collaboration','Document the agreed approach in writing and confirm both parties accept it before the meeting ends','Immediately escalate to the DPM to ensure the agreement is officially sanctioned','Wait to see if the agreement holds before documenting anything'],
+   options:["Send a congratulatory message to both parties to recognize the collaboration","Document the agreed approach in writing and confirm both parties accept it before the meeting ends","Immediately escalate to the DPM to ensure the agreement is officially sanctioned","Wait to see if the agreement holds before documenting anything"],
    correct:1,
    explain:'Verbal agreements in PDT meetings evaporate. The PM’s role is to capture the agreed approach in writing -- before the meeting ends, while both parties can confirm accuracy. An undocumented agreement is one misremembering away from becoming the next conflict.'}
 ];
@@ -876,7 +876,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

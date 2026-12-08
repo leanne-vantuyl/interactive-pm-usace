@@ -840,28 +840,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'Under PROC4000, the primary purpose of the After Action Review (AAR) is to:',
-   options:['Assign responsibility for any issues that occurred during the project','Capture lessons learned while the PDT is still together and memories are fresh, for the benefit of future projects','Document only successes for leadership reporting','Replace the need for closeout documentation'],
-   correct:1,
+   options:["Assign responsibility for any issues that occurred during the project","Replace the need for closeout documentation","Document only successes for leadership reporting","Capture lessons learned while the PDT is still together and memories are fresh, for the benefit of future projects"],
+   correct:3,
    explain:'The AAR exists to capture institutional knowledge \u2014 what worked, what did not, and what to do differently \u2014 while the PDT that lived it is still available to discuss it. This benefits future projects, not just this one\u2019s record.'},
   {tag:'People Skill',text:'Structuring an AAR to begin with "what went well," before "what did not go as planned," primarily helps because:',
-   options:['It shortens the overall discussion','It ensures only positive items are discussed','It establishes a balanced, collaborative tone before harder topics are raised, making those topics easier to discuss constructively','It is required by PROC4000 regardless of content'],
-   correct:2,
+   options:["It shortens the overall discussion","It ensures only positive items are discussed","It is required by PROC4000 regardless of content","It establishes a balanced, collaborative tone before harder topics are raised, making those topics easier to discuss constructively"],
+   correct:3,
    explain:'Order affects tone. Starting with genuine positives does not avoid harder topics \u2014 it establishes the conversation as balanced before those topics come up, which tends to make them easier to discuss constructively rather than defensively.'},
   {tag:'Judgment',text:'An AAR lesson documents a process gap (e.g., an unescalated workload conflict). Compared to a version that names specific individuals, a version framed around the process gap itself is:',
-   options:['More useful and more comfortable to discuss, since it describes a system issue anyone could help fix rather than an individual\u2019s actions','Less accurate, since it omits relevant details','Only appropriate if the individuals involved have left the organization','Equivalent, since the underlying facts are the same either way'],
-   correct:0,
+   options:["Only appropriate if the individuals involved have left the organization","Less accurate, since it omits relevant details","More useful and more comfortable to discuss, since it describes a system issue anyone could help fix rather than an individual’s actions","Equivalent, since the underlying facts are the same either way"],
+   correct:2,
    explain:'Process-framed lessons describe gaps in the SYSTEM \u2014 something any future PDT could act on. Naming individuals shifts the focus to who-did-what, which can make an AAR feel risky to contribute to and obscures the systemic lesson underneath.'},
   {tag:'People Skill',text:'When communicating closeout outcomes to leadership, a concise summary with key outcomes and standout lessons \u2014 with the full AAR available on request \u2014 is generally preferable to sending the full raw AAR because:',
-   options:['The full AAR is confidential and cannot be shared','Leadership is not interested in lessons learned','A concise summary respects the reader\u2019s time and makes key lessons more likely to be seen and acted upon, while the full detail remains available','Raw AAR notes are not permitted under PROC4000'],
+   options:["The full AAR is confidential and cannot be shared","Leadership is not interested in lessons learned","A concise summary respects the reader’s time and makes key lessons more likely to be seen and acted upon, while the full detail remains available","Raw AAR notes are not permitted under PROC4000"],
    correct:2,
    explain:'A long, unsynthesized document asks the reader to find what matters themselves \u2014 work the PM, who was present for the AAR, is better positioned to do. A concise summary surfaces the lessons most likely to be useful, without losing access to full detail for anyone who wants it.'},
   {tag:'Doctrine',text:'A project encountered real friction (e.g., an unresolved workload conflict, a funding gap) but ultimately succeeded. For the AAR and closeout summary, this project history is best treated as:',
-   options:['Something to minimize, since the project succeeded despite the friction','A genuinely useful record \u2014 friction encountered and how it was resolved is often more valuable to future PDTs than an account with no friction at all','Irrelevant to closeout, since PROC4000 focuses only on final deliverables','Evidence that the PDT performed poorly, regardless of the final outcome'],
-   correct:1,
+   options:["A genuinely useful record — friction encountered and how it was resolved is often more valuable to future PDTs than an account with no friction at all","Something to minimize, since the project succeeded despite the friction","Irrelevant to closeout, since PROC4000 focuses only on final deliverables","Evidence that the PDT performed poorly, regardless of the final outcome"],
+   correct:0,
    explain:'A project that encountered real challenges and resolved them has more to teach future PDTs than one with no friction to report \u2014 because future PDTs WILL encounter friction, and a record of how it was handled (including what the PDT would do differently) is exactly what helps them.'},
   {tag:'Judgment',text:'A project closes with one significant process gap identified in the AAR: a workload conflict that was flagged informally but never formally escalated. What is the most important disposition for this lesson?',
-   options:['File it in the AAR report and close the project -- the lesson is documented','Attribute the gap to the individual who failed to escalate and note it in their performance record','Summarize the lesson and submit it to the lessons-learned repository so future PMs can find it','Reopen the project record to document the escalation path that should have been used'],
-   correct:2,
+   options:["File it in the AAR report and close the project -- the lesson is documented","Summarize the lesson and submit it to the lessons-learned repository so future PMs can find it","Attribute the gap to the individual who failed to escalate and note it in their performance record","Reopen the project record to document the escalation path that should have been used"],
+   correct:1,
    explain:'An AAR lesson that stays inside a project folder is not a lesson -- it is a memory. The obligation at closeout is to push the lesson where the next PM can find it: the lessons-learned repository. Attribution to an individual misses the systemic nature of most process gaps, and reopening a project record to document a counterfactual is not a recognized closeout action. The lesson has value only if it transfers.'}
 ];
 var kcAnswers={};
@@ -879,7 +879,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

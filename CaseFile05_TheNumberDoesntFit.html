@@ -841,28 +841,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'A PROC2040 Resource Estimate that comes in above the funding ceiling set under PROC1040 most accurately indicates:',
-   options:['The PDT made an error that must be corrected before proceeding','The project must be cancelled','New information that needs to be understood and addressed \u2014 not automatically a crisis','The ceiling was set incorrectly and should be ignored'],
-   correct:2,
+   options:["New information that needs to be understood and addressed — not automatically a crisis","The project must be cancelled","The PDT made an error that must be corrected before proceeding","The ceiling was set incorrectly and should be ignored"],
+   correct:0,
    explain:'Ceilings are often set before design is complete. A refined estimate landing above the ceiling is information \u2014 about scope, market conditions, or corrected assumptions \u2014 that the PDT needs to understand and address, not evidence of an error or a reason to ignore the ceiling.'},
   {tag:'Doctrine',text:'Per REF8007G, contingency in the Resource Estimate is best understood as:',
-   options:['A flexible buffer that can be resized whenever convenient','Funds set aside for scope additions requested by the sponsor','An estimate of the PM\u2019s personal judgment about uncertainty','An amount sized to specific risks documented in the Risk Register'],
-   correct:3,
+   options:["An amount sized to specific risks documented in the Risk Register","Funds set aside for scope additions requested by the sponsor","An estimate of the PM’s personal judgment about uncertainty","A flexible buffer that can be resized whenever convenient"],
+   correct:0,
    explain:'Contingency under REF8007G is tied to specific identified risks in the Risk Register \u2014 it is not a generic cushion. Changing it without examining the underlying risk basis changes what risks the project is actually protected against, whether or not that is explicitly acknowledged.'},
   {tag:'People Skill',text:'Bringing a funding gap to leadership already framed with realistic options, rather than just stating the gap, primarily helps because:',
-   options:['It guarantees leadership will approve the preferred option','It removes the need for leadership to make any decision','It shifts the conversation from "what even is this problem" to "which path forward makes sense"','It means the PM does not need to mention the size of the gap'],
-   correct:2,
+   options:["It guarantees leadership will approve the preferred option","It removes the need for leadership to make any decision","It means the PM does not need to mention the size of the gap","It shifts the conversation from \"what even is this problem\" to \"which path forward makes sense\""],
+   correct:3,
    explain:'Framing with real options does not predetermine the outcome \u2014 leadership still decides. But it changes where the conversation starts: instead of leadership absorbing a raw problem and then asking "what are our options," they encounter the problem and the options together.'},
   {tag:'Judgment',text:'A DPM responds to a funding gap with "find a way to make it work within the ceiling." What should the project manager do next?',
-   options:['Refuse outright, since the ceiling cannot accommodate the estimate','Comply immediately without discussing what "making it work" would actually require','Agree to make it work, then quietly decide later how to handle any consequences','Acknowledge the constraint while being precise about what meeting it would require \u2014 including any risk tradeoffs'],
-   correct:3,
+   options:["Refuse outright, since the ceiling cannot accommodate the estimate","Comply immediately without discussing what \"making it work\" would actually require","Acknowledge the constraint while being precise about what meeting it would require — including any risk tradeoffs","Agree to make it work, then quietly decide later how to handle any consequences"],
+   correct:2,
    explain:'Neither blanket refusal nor silent compliance serves the DPM well. Being precise about what "making it work" actually requires \u2014 e.g., a contingency reduction below the risk-based amount \u2014 gives the DPM real information to make an informed decision, which may also support raising the issue further up the chain if needed.'},
   {tag:'Judgment',text:'A PM quietly reduces contingency to close a funding gap without documenting the change in risk exposure. The most likely long-term consequence is:',
-   options:['No consequence, since the funding gap is resolved','PROC2070 approval will be automatically withheld','A risk the contingency was sized to cover may materialize later with no funding cushion, and the reduction\u2019s basis will be unclear','The Risk Register will be automatically updated to reflect the change'],
-   correct:2,
+   options:["A risk the contingency was sized to cover may materialize later with no funding cushion, and the reduction’s basis will be unclear","PROC2070 approval will be automatically withheld","No consequence, since the funding gap is resolved","The Risk Register will be automatically updated to reflect the change"],
+   correct:0,
    explain:'Contingency reductions are decisions about risk exposure, not just numbers. Without documentation, a risk the contingency was meant to cover can materialize later with no cushion \u2014 and without a record of why or when the contingency changed, the situation is harder to explain or address.'},
   {tag:'People Skill',text:'When a PM must deliver a funding gap to leadership, beginning with context (what changed and why) before stating the gap amount most directly supports:',
-   options:['Regulatory compliance -- PROC2040 requires sequenced reporting','Leadership’s ability to evaluate the options rather than react to the number','Protecting the PM from blame by establishing external causes first','Building rapport before introducing a difficult topic'],
-   correct:1,
+   options:["Regulatory compliance -- PROC2040 requires sequenced reporting","Protecting the PM from blame by establishing external causes first","Leadership’s ability to evaluate the options rather than react to the number","Building rapport before introducing a difficult topic"],
+   correct:2,
    explain:'A gap number without context lands as a problem to be fixed, not a decision to be made. Starting with what changed and why gives leadership the frame they need to evaluate realistic options -- which is what you want them doing, not reacting. The BLUF for a funding gap is the options, not just the number.'}
 ];
 var kcAnswers={};
@@ -880,7 +880,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

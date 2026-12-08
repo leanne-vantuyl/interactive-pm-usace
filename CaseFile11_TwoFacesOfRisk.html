@@ -838,28 +838,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'Under REF8007G, an "opportunity" is best described as:',
-   options:['A reward given to PDTs that avoid all threats','An item that does not need to be entered in the Risk Register','A risk with a positive impact, rated and managed the same way as a threat','A type of contingency funding'],
-   correct:2,
+   options:["A risk with a positive impact, rated and managed the same way as a threat","An item that does not need to be entered in the Risk Register","A reward given to PDTs that avoid all threats","A type of contingency funding"],
+   correct:0,
    explain:'REF8007G treats uncertainty in both directions \u2014 a threat is a risk with negative impact, an opportunity is a risk with positive impact. Both get identified, rated by Probability \u00d7 Impact, assigned an owner, and given a response.'},
   {tag:'Doctrine',text:'Coordinating with a dependent work package\u2019s team to increase the likelihood that a schedule gain is actually realized is an example of which opportunity response?',
-   options:['Accept','Share','Enhance','Exploit'],
-   correct:2,
+   options:["Accept","Enhance","Share","Exploit"],
+   correct:1,
    explain:'Enhance means taking action to increase the probability or size of a positive outcome \u2014 here, confirming with the electrical lead that prioritizing this week works, before counting on the early HVAC start.'},
   {tag:'Judgment',text:'A team notices good news (an early delivery) but decides not to change any plans, reasoning "if a related task happens to finish early too, great \u2014 but we will not coordinate anything." This is closest to which response, and what is its main risk?',
-   options:['Enhance \u2014 risk that coordination becomes unnecessary','Share \u2014 risk of involving too many parties','Exploit \u2014 risk of moving too aggressively','Accept \u2014 risk that the opportunity depends on something that has no particular reason to happen on its own, and may simply expire unused'],
+   options:["Enhance — risk that coordination becomes unnecessary","Share — risk of involving too many parties","Exploit — risk of moving too aggressively","Accept — risk that the opportunity depends on something that has no particular reason to happen on its own, and may simply expire unused"],
    correct:3,
    explain:'Passive Accept is a legitimate response for some opportunities \u2014 but if realizing the opportunity depends on another team\u2019s schedule changing, and nothing prompts that change, the opportunity can simply close unused, the same way an untracked threat can simply occur unaddressed.'},
   {tag:'Judgment',text:'A PM redirects a crew to capture a schedule opportunity without checking existing commitments, creating a conflict on a different work package. What does this outcome illustrate?',
-   options:['A success, since the original opportunity was captured','A normal and unavoidable part of Exploit responses','A mirror image of an untracked threat \u2014 the gain on one work package created an untracked problem on another','Evidence that opportunities should never be pursued'],
-   correct:2,
+   options:["A mirror image of an untracked threat — the gain on one work package created an untracked problem on another","A normal and unavoidable part of Exploit responses","A success, since the original opportunity was captured","Evidence that opportunities should never be pursued"],
+   correct:0,
    explain:'Exploit attempted without coordination can capture the opportunity while creating a new, untracked problem elsewhere \u2014 the same dynamic as Case File 08\u2019s "risk nobody tracked," just running in the opposite direction.'},
   {tag:'Doctrine',text:'Documenting a captured opportunity in the Risk Register, and asking "any opportunities?" during regular risk reviews, primarily helps because:',
-   options:['It guarantees future opportunities will occur','It turns a one-time good outcome into a standing habit of looking for opportunities, the same way a near-miss review turns a close call into a habit of looking for threats','It is required paperwork with no practical effect','It replaces the need to rate opportunities by Probability \u00d7 Impact'],
+   options:["It guarantees future opportunities will occur","It turns a one-time good outcome into a standing habit of looking for opportunities, the same way a near-miss review turns a close call into a habit of looking for threats","It is required paperwork with no practical effect","It replaces the need to rate opportunities by Probability × Impact"],
    correct:1,
    explain:'A Risk Register that only ever contains threats reflects \u2014 and reinforces \u2014 a threats-only mindset. Documenting opportunities and asking about them explicitly builds the same kind of standing habit Case File 13\u2019s AAR and Case File 08\u2019s near-miss review built for threats.'},
   {tag:'People Skill',text:'When surfacing a captured opportunity to leadership, the most credible framing includes:',
-   options:['A confident assertion that the project will beat its baseline with no qualifications','The specific opportunity, what was done to capture it, and what the net schedule or cost effect is','A request for additional resources to capitalize on the opportunity before it closes','A comparison to similar projects where the same opportunity was missed'],
-   correct:1,
+   options:["A confident assertion that the project will beat its baseline with no qualifications","A comparison to similar projects where the same opportunity was missed","A request for additional resources to capitalize on the opportunity before it closes","The specific opportunity, what was done to capture it, and what the net schedule or cost effect is"],
+   correct:3,
    explain:'Credibility on opportunity reporting comes from specificity and transparency, not enthusiasm. Leadership needs to know what the opportunity was, what action the team took to capture it, and what the measurable effect is on the baseline. An unqualified assertion that the project will beat baseline -- without the supporting story -- is the optimism bias that EVM reporting is designed to surface and correct.'}
 ];
 var kcAnswers={};
@@ -877,7 +877,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

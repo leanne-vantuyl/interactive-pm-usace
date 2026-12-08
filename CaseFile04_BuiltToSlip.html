@@ -842,28 +842,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'Once a schedule is baselined under PROC2030, an unrealistic activity duration that goes unnoticed will most likely:',
-   options:['Be automatically corrected during PROC3000 execution authorization','Have no effect, since baselines are advisory only','Resurface later as an EVM schedule variance that requires explanation','Be flagged automatically by PROMIS before baseline'],
-   correct:2,
+   options:["Be automatically corrected during PROC3000 execution authorization","Resurface later as an EVM schedule variance that requires explanation","Have no effect, since baselines are advisory only","Be flagged automatically by PROMIS before baseline"],
+   correct:1,
    explain:'A PROC2030 baseline becomes the reference point for EVM throughout execution. An optimistic duration baked in at baseline does not disappear \u2014 it resurfaces as a variance that someone has to investigate and explain later, often with less context than was available at baseline time.'},
   {tag:'People Skill',text:'Asking a colleague "can you walk me through how this duration was developed?" works as a non-adversarial question primarily because:',
-   options:['It is phrased as a request for information, not a verdict on whether the number is right or wrong','It avoids the topic entirely until a better time','It transfers responsibility for the number to someone else','It signals that the asker already knows the correct number'],
+   options:["It is phrased as a request for information, not a verdict on whether the number is right or wrong","It avoids the topic entirely until a better time","It transfers responsibility for the number to someone else","It signals that the asker already knows the correct number"],
    correct:0,
    explain:'The question invites explanation rather than defense \u2014 it does not presuppose the number is wrong. This gives the other person room to either provide context you are missing, or notice a gap themselves, without the conversation becoming about who is right.'},
   {tag:'Judgment',text:'A PM notices a colleague\u2019s estimate looks too optimistic the night before a baseline meeting. Compared to quietly correcting the number before the meeting, asking the colleague about it first is generally better because:',
-   options:['Quiet corrections are always against PDBP policy','Asking is faster than making the correction yourself','The colleague retains ownership of their work and may catch additional issues you would not have known to look for','It guarantees the number will not need to change'],
-   correct:2,
+   options:["Quiet corrections are always against PDBP policy","The colleague retains ownership of their work and may catch additional issues you would not have known to look for","Asking is faster than making the correction yourself","It guarantees the number will not need to change"],
+   correct:1,
    explain:'A quiet unilateral fix \u2014 even if numerically correct \u2014 removes the other person\u2019s ownership and chance to self-correct, and can feel worse than an honest mistake when discovered. Asking first also surfaces context (like Priya\u2019s ductwork density insight) that a PM reviewing from outside the discipline would not have known to apply.'},
   {tag:'Judgment',text:'A colleague responds to a question about their estimate with "that is our standard template." What is the most appropriate follow-up?',
-   options:['Drop the topic, since the template is presumably validated','Ask whether the template\u2019s assumptions match the specifics of THIS project','State that the template must be wrong and should be overridden','Escalate to the colleague\u2019s supervisor for a ruling'],
+   options:["Drop the topic, since the template is presumably validated","Ask whether the template’s assumptions match the specifics of THIS project","State that the template must be wrong and should be overridden","Escalate to the colleague’s supervisor for a ruling"],
    correct:1,
    explain:'A template default is a starting point, not a verdict for this specific project. Asking whether the template\u2019s assumptions (e.g., a "typical" floor plate) match this project\u2019s actual conditions (e.g., higher ductwork density) keeps the conversation focused on the project, not on defending or attacking the template itself.'},
   {tag:'Doctrine',text:'When an activity duration is revised during schedule review, documenting the BASIS for the revision in the schedule narrative is important primarily because:',
-   options:['It satisfies a PROC4000 closeout requirement','It is required before the PDT Charter can be signed','It makes the baseline defensible later, when someone asks why the duration differs from a template or prior estimate','It allows the PM to bypass PDT review of the change'],
-   correct:2,
+   options:["It satisfies a PROC4000 closeout requirement","It is required before the PDT Charter can be signed","It allows the PM to bypass PDT review of the change","It makes the baseline defensible later, when someone asks why the duration differs from a template or prior estimate"],
+   correct:3,
    explain:'PROC2030 baselines are referenced throughout execution and in EVM variance reviews. A revised number without a documented reason is a fragile fix \u2014 it works until someone asks "why is this 16 days?" and nobody can reconstruct the reasoning. Documenting the basis at the time of revision preserves that reasoning for the life of the project.'},
   {tag:'Doctrine',text:'Under PROC2030, the purpose of documenting the BASIS for an activity duration (e.g., assumption, historical data, expert judgment) is to:',
-   options:['Satisfy a PROMIS data-entry requirement with no operational consequence','Enable future reviewers to evaluate whether the original assumption still holds','Prevent the schedule from being baselined until all durations are peer-reviewed','Shift accountability for the estimate from the PM to the estimator'],
-   correct:1,
+   options:["Satisfy a PROMIS data-entry requirement with no operational consequence","Shift accountability for the estimate from the PM to the estimator","Prevent the schedule from being baselined until all durations are peer-reviewed","Enable future reviewers to evaluate whether the original assumption still holds"],
+   correct:3,
    explain:'A duration without a documented basis is a number without a story. When conditions change -- a vendor changes, a season shifts, a resource is reallocated -- the basis is what tells the team whether the estimate still holds. Without it, the only option is to re-estimate from scratch, often under deadline pressure.'}
 ];
 var kcAnswers={};
@@ -881,7 +881,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

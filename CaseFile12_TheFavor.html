@@ -838,28 +838,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'People Skill',text:'In the Eisenhower Matrix, a request that is genuinely important but not urgent for the person receiving it is best handled by:',
-   options:['Dropping the current task to handle it immediately','Acknowledging it and scheduling time to address it properly, without displacing what is actually urgent right now','Ignoring it, since it is not urgent','Declining it outright'],
+   options:["Dropping the current task to handle it immediately","Acknowledging it and scheduling time to address it properly, without displacing what is actually urgent right now","Ignoring it, since it is not urgent","Declining it outright"],
    correct:1,
    explain:'Important-but-not-urgent items still deserve a response \u2014 just not at the cost of something that genuinely cannot wait. Acknowledging the request prevents it from being mistaken for "ignored," while deferring the substantive response protects the actually-urgent task.'},
   {tag:'Doctrine',text:'A Resource Provider asking a PM for input on a PDT member\u2019s performance, for a DPMAP appraisal, is:',
-   options:['A violation of PDT communication boundaries','Outside the PM\u2019s role entirely','Only appropriate if the PM and Resource Provider are not personally acquainted','A legitimate and valuable exchange, consistent with REF8006G communications expectations between PDTs and Resource Providers'],
-   correct:3,
+   options:["A violation of PDT communication boundaries","A legitimate and valuable exchange, consistent with REF8006G communications expectations between PDTs and Resource Providers","Only appropriate if the PM and Resource Provider are not personally acquainted","Outside the PM’s role entirely"],
+   correct:1,
    explain:'PM input on PDT member performance is a normal part of how Resource Providers and PDTs stay connected \u2014 not a special favor, and not something to avoid. The friendship in this case file does not make the request improper; it makes HOW the input is given worth thinking about.'},
   {tag:'Judgment',text:'When giving performance input about someone to a friend who is also that person\u2019s supervisor, "objective" input means:',
-   options:['Input that is more critical than usual, to avoid appearing biased','Input that is more positive than usual, since the friend asked nicely','Declining to give any input, to avoid any appearance of bias','The same complete and accurate input you would give regardless of who was asking or how well you know the people involved'],
-   correct:3,
+   options:["The same complete and accurate input you would give regardless of who was asking or how well you know the people involved","Input that is more positive than usual, since the friend asked nicely","Declining to give any input, to avoid any appearance of bias","Input that is more critical than usual, to avoid appearing biased"],
+   correct:0,
    explain:'Objectivity is not a direction (more positive or more critical) \u2014 it is independence from the relationship. The test is whether the input would be the same if a stranger had asked about a stranger.'},
   {tag:'Judgment',text:'A PM omits an accurate but initially-unflattering detail when describing a colleague\u2019s performance to that colleague\u2019s supervisor, who is also the PM\u2019s friend, in order to keep the input positive. The main risk with this approach is:',
-   options:['The supervisor will be upset that the input was too short','There is no risk, since the overall impression was still positive','If the omitted detail becomes known later, it can create the appearance that the friendship influenced what was shared \u2014 the exact concern objectivity is meant to address','It violates the Privacy Act'],
+   options:["The supervisor will be upset that the input was too short","There is no risk, since the overall impression was still positive","If the omitted detail becomes known later, it can create the appearance that the friendship influenced what was shared — the exact concern objectivity is meant to address","It violates the Privacy Act"],
    correct:2,
    explain:'Even a well-intentioned omission, if later discovered, can look like the friendship shaped what information was shared \u2014 creating the appearance-of-bias problem that giving complete, objective input is meant to avoid in the first place.'},
   {tag:'Judgment',text:'After one positive exchange of informal performance input between a PM and a Resource Provider, a PM decides to formalize a brief, written format for such input going forward. The main benefit of this change is:',
-   options:['It is required by REF8006G regardless of outcome','It ensures the same quality of input is available consistently, including for people the PM does not know well, rather than depending on friendship and a favorable moment','It makes future input less useful by adding process','It prevents Resource Providers from ever asking PMs for input again'],
-   correct:1,
+   options:["It is required by REF8006G regardless of outcome","It prevents Resource Providers from ever asking PMs for input again","It makes future input less useful by adding process","It ensures the same quality of input is available consistently, including for people the PM does not know well, rather than depending on friendship and a favorable moment"],
+   correct:3,
    explain:'A good outcome based on a particular friendship and a particular evening of reflection is not automatically repeatable. A small, consistent format makes that same quality of input available to anyone who asks \u2014 not just to friends, and not by chance.'},
   {tag:'Doctrine',text:'Under DPMAP, a PM providing informal performance input to a Resource Provider is:',
-   options:['Acting outside the DPMAP process, which only allows formally designated rating officials to provide input','Providing supplemental information the Resource Provider may use, but is not bound by','Creating a binding performance record that must be included in the employee\'s official rating','Required to submit the same input through the official DPMAP system within 30 days'],
-   correct:1,
+   options:["Acting outside the DPMAP process, which only allows formally designated rating officials to provide input","Creating a binding performance record that must be included in the employee's official rating","Providing supplemental information the Resource Provider may use, but is not bound by","Required to submit the same input through the official DPMAP system within 30 days"],
+   correct:2,
    explain:'Informal PM input is supplemental, not authoritative. The Resource Provider -- who is the formal rating official -- decides how to weigh it. That is why accuracy matters: vague or incomplete input wastes the Resource Provider\'s time and short-changes the employee. And it is why honesty matters: understating performance to avoid an awkward conversation is not kindness -- it skews the record the employee depends on.'}
 ];
 var kcAnswers={};
@@ -877,7 +877,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

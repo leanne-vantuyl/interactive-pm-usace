@@ -840,27 +840,27 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'People Skill',text:'When a meeting goes off-topic, the "parking lot" technique works best when:',
-   options:['The off-topic discussion is declared not relevant and dropped','The facilitator waits for the discussion to end naturally','The off-topic discussion continues for the remainder of the meeting','The topic\u2019s value is acknowledged AND it is given a specific, real place to be revisited'],
-   correct:3,
+   options:["The off-topic discussion is declared not relevant and dropped","The topic’s value is acknowledged AND it is given a specific, real place to be revisited","The off-topic discussion continues for the remainder of the meeting","The facilitator waits for the discussion to end naturally"],
+   correct:1,
    explain:'A parking lot only works if it does both things: acknowledges that the topic matters (so people do not feel dismissed) and gives it a real, specific place to go (so "parked" does not mean "never"). Either piece alone is less effective.'},
   {tag:'Judgment',text:'A meeting has lost significant time to an unplanned discussion. A time-sensitive agenda item and several informational items remain. What should the project manager do?',
-   options:['Divide the remaining time evenly among all remaining items','Give the time-sensitive item the time it needs, and defer informational items to next week','Skip the time-sensitive item and address it outside the meeting','End the meeting early and address everything via email'],
+   options:["Divide the remaining time evenly among all remaining items","Give the time-sensitive item the time it needs, and defer informational items to next week","Skip the time-sensitive item and address it outside the meeting","End the meeting early and address everything via email"],
    correct:1,
    explain:'Once time is lost, not all remaining items can get full treatment \u2014 the facilitator\u2019s job is to make sure items that genuinely cannot wait (a deadline-driven decision) are not squeezed by items that can wait a week without consequence.'},
   {tag:'Judgment',text:'A PDT meeting agenda item has a CCB threshold deadline the next day. If the meeting runs short on time, this item should generally be:',
-   options:['Prioritized for full discussion, since its deadline does not move with the meeting schedule','Deferred to next week along with other unfinished items','Handled the same as any other agenda item, regardless of order','Skipped, since CCB items are handled outside PDT meetings'],
-   correct:0,
+   options:["Handled the same as any other agenda item, regardless of order","Deferred to next week along with other unfinished items","Prioritized for full discussion, since its deadline does not move with the meeting schedule","Skipped, since CCB items are handled outside PDT meetings"],
+   correct:2,
    explain:'A deadline that exists independent of the meeting (like a CCB threshold) does not become later just because the meeting ran short. Deferring it effectively forces the decision to happen in a worse format (e.g., a rushed email) \u2014 it does not actually buy more time.'},
   {tag:'People Skill',text:'Compared to a general reminder to "stay on topic," flagging time-sensitive agenda items in advance is generally:',
-   options:['Equally effective, since both communicate the same intention','More effective, since it is simpler','Less effective, because it does not give people new information about what to prioritize if time runs short','Less effective, because agendas should never include deadline information'],
+   options:["Equally effective, since both communicate the same intention","More effective, since it is simpler","Less effective, because it does not give people new information about what to prioritize if time runs short","Less effective, because agendas should never include deadline information"],
    correct:2,
    explain:'"Stay on topic" does not tell anyone which topics matter most if time becomes scarce. Flagging time-sensitive items in advance gives the whole group the information needed to self-manage \u2014 e.g., to suggest parking a tangent themselves when a flagged item is at risk.'},
   {tag:'Judgment',text:'A facilitator interrupts an off-topic conversation with "that is not relevant, let us move on" and the group falls silent for a few minutes afterward. This response illustrates that:',
-   options:['The redirect was incorrect, since protecting the agenda is never appropriate','A redirect can protect the agenda while still leaving the topic\u2019s value unacknowledged, which can affect the group\u2019s engagement','The group should have continued the off-topic discussion instead','Silence after a redirect always indicates the redirect was too harsh'],
-   correct:1,
+   options:["The redirect was incorrect, since protecting the agenda is never appropriate","Silence after a redirect always indicates the redirect was too harsh","The group should have continued the off-topic discussion instead","A redirect can protect the agenda while still leaving the topic’s value unacknowledged, which can affect the group’s engagement"],
+   correct:3,
    explain:'Protecting the agenda was reasonable \u2014 the issue is that "not relevant" addressed only the agenda, not the people who were engaged in the topic. Acknowledging a topic\u2019s value while still redirecting (the parking lot approach) tends to protect both the agenda and the group\u2019s engagement.'},
   {tag:'Doctrine',text:'A “parking lot” is most effective as a meeting facilitation tool when:',
-   options:['The PM has authority to unilaterally reject agenda items as out of scope','Parked items are formally assigned an owner and a follow-up timeline before the meeting ends','The parking lot is kept visible on a screen or whiteboard throughout the meeting','Participants self-select items to park based on their own judgment of relevance'],
+   options:["The PM has authority to unilaterally reject agenda items as out of scope","Parked items are formally assigned an owner and a follow-up timeline before the meeting ends","The parking lot is kept visible on a screen or whiteboard throughout the meeting","Participants self-select items to park based on their own judgment of relevance"],
    correct:1,
    explain:'A parking lot without an owner and a timeline is a polite way to end a conversation without resolving it. The discipline that makes the tool effective is closing the loop before adjournment -- every parked item gets an owner and a date. Visibility (a screen or board) helps the room track it, but visibility without assignment produces a list, not accountability.'}
 ];
@@ -879,7 +879,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

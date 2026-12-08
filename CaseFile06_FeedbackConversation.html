@@ -844,28 +844,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'People Skill',text:'In the SBI feedback model, "Behavior" should describe:',
-   options:['The PM\u2019s opinion of the person\u2019s work ethic','The general timeframe in which issues have occurred','A specific, observable action or outcome \u2014 not a character judgment','The consequence of the action for the project'],
-   correct:2,
+   options:["The PM’s opinion of the person’s work ethic","A specific, observable action or outcome — not a character judgment","The general timeframe in which issues have occurred","The consequence of the action for the project"],
+   correct:1,
    explain:'Behavior in SBI is the observable "what happened" \u2014 e.g., "three actual-start dates were not updated" \u2014 not a judgment like "you were careless." Describing behavior, not character, is what keeps the conversation about the work rather than the person.'},
   {tag:'Judgment',text:'A PM notices a quality issue with one team member\u2019s recurring deliverable. Compared to a general reminder sent to the whole team, a private conversation with specific examples is generally more effective because:',
-   options:['It is faster to prepare','Group reminders are against PDBP policy','It avoids the need for documentation','The individual is more likely to recognize the issue as theirs and engage with it directly'],
-   correct:3,
+   options:["It is faster to prepare","Group reminders are against PDBP policy","The individual is more likely to recognize the issue as theirs and engage with it directly","It avoids the need for documentation"],
+   correct:2,
    explain:'A general reminder about a specific person\u2019s pattern often is not recognized by that person as being about them \u2014 and may be read by others as a vague criticism aimed at someone unknown. A private, specific conversation addresses the actual issue with the actual person.'},
   {tag:'Doctrine',text:'A team member\u2019s deliverable quality drops, and the underlying cause turns out to be an unresolved PROC1020 workload conflict from weeks earlier. This pattern illustrates that:',
-   options:['PROC1020 issues only affect the person who raised them','Quality issues are unrelated to workload and should be addressed separately','Unresolved workload conflicts can surface elsewhere as quality or reliability issues affecting the whole PDT','PROC1020 only applies during the Initiation phase'],
-   correct:2,
+   options:["PROC1020 issues only affect the person who raised them","Quality issues are unrelated to workload and should be addressed separately","PROC1020 only applies during the Initiation phase","Unresolved workload conflicts can surface elsewhere as quality or reliability issues affecting the whole PDT"],
+   correct:3,
    explain:'An unresolved workload conflict does not stay contained to the person experiencing it \u2014 it can surface as reliability problems in their deliverables, which then affect everyone downstream (in this case, Dana\u2019s cost projections). This is part of why PROC1020 escalation matters beyond the individual raising the concern.'},
   {tag:'Judgment',text:'During a feedback conversation, a team member reveals a real constraint (e.g., being overloaded) that may explain a performance issue. What is the best course of action for the project manager?',
-   options:['Defers any response until the constraint is fully resolved','Treats the constraint as fully excusing the performance issue going forward','Treats the constraint as irrelevant to the performance issue','Addresses both the constraint (through proper resolution) and the performance issue (through a near-term fix), without either excusing the other'],
+   options:["Defers any response until the constraint is fully resolved","Treats the constraint as fully excusing the performance issue going forward","Treats the constraint as irrelevant to the performance issue","Addresses both the constraint (through proper resolution) and the performance issue (through a near-term fix), without either excusing the other"],
    correct:3,
    explain:'Excusing the issue entirely leaves the deliverable unreliable; dismissing the constraint leaves it unresolved (again). Addressing both \u2014 a real fix for the constraint, and a near-term step to keep deliverables reliable in the meantime \u2014 is what actually resolves the situation.'},
   {tag:'People Skill',text:'Telling someone "your work has been sloppy, you need to be more careful" differs from SBI feedback primarily because it:',
-   options:['Is more likely to be accurate','Focuses on a character trait ("careless") rather than specific, observable behavior and impact','Is too long to be useful in a conversation','Does not require any preparation beforehand'],
-   correct:1,
+   options:["Is more likely to be accurate","Is too long to be useful in a conversation","Focuses on a character trait (\"careless\") rather than specific, observable behavior and impact","Does not require any preparation beforehand"],
+   correct:2,
    explain:'"Sloppy" and "careful" describe the person, not the work. SBI replaces this with specific observations ("these three dates were not updated") and concrete impact ("which meant X had to redo Y") \u2014 information the other person can actually respond to, rather than a label they are likely to defend against.'},
   {tag:'Doctrine',text:'In the SBI feedback model, the “Impact” component should describe:',
-   options:['The PM’s personal frustration with the pattern of behavior','The consequence of the observed behavior on the work, the team, or the outcome','The corrective action the team member should take going forward','The number of times the behavior was observed before the conversation was initiated'],
-   correct:1,
+   options:["The PM’s personal frustration with the pattern of behavior","The corrective action the team member should take going forward","The consequence of the observed behavior on the work, the team, or the outcome","The number of times the behavior was observed before the conversation was initiated"],
+   correct:2,
    explain:'Impact is not emotion and it is not prescription. It is the consequence -- what actually happened or is at risk because of the observed behavior. “When you submitted the draft two days late, the review cycle compressed and the sponsor received an incomplete document” is an impact. “I was frustrated” is not -- that is personal reaction, and it belongs outside the SBI frame.'}
 ];
 var kcAnswers={};
@@ -883,7 +883,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

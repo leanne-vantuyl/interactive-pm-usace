@@ -840,28 +840,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'Schedule Variance (SV) measured under PROC3000 can show a significant slip:',
-   options:['Only after the slip becomes visible during a site walk','Only at PROC4000 closeout','Weeks before the slip is visible on site, because EVM compares earned value against the resource-loaded baseline','Only if the PM manually flags a concern first'],
-   correct:2,
+   options:["Only after the slip becomes visible during a site walk","Weeks before the slip is visible on site, because EVM compares earned value against the resource-loaded baseline","Only at PROC4000 closeout","Only if the PM manually flags a concern first"],
+   correct:1,
    explain:'EVM compares planned, earned, and actual values against the PROC2030 baseline \u2014 a calculation, not a visual assessment. A real SV can exist and be reportable well before a site visit would show anything different, which is why portfolio-level reporting can surface issues before the PDT has discussed them.'},
   {tag:'People Skill',text:'A sponsor asks the PM about performance data that has not yet been reviewed. What should the project manager do first?',
-   options:['Reassure the sponsor that the data is likely not meaningful','Wait until the next scheduled report to respond','Forward the question to a team member with more technical expertise','Acknowledge the question, briefly note you will review and follow up, then actually review the data promptly'],
-   correct:3,
+   options:["Acknowledge the question, briefly note you will review and follow up, then actually review the data promptly","Wait until the next scheduled report to respond","Forward the question to a team member with more technical expertise","Reassure the sponsor that the data is likely not meaningful"],
+   correct:0,
    explain:'A brief "let me look into it, will follow up shortly" \u2014 followed by actually doing so promptly \u2014 buys exactly the time needed to respond with real information, without leaving the sponsor without acknowledgment.'},
   {tag:'People Skill',text:'The "acknowledge, explain, plan" sequence for delivering uncomfortable performance data is effective primarily because:',
-   options:['It allows the PM to avoid stating the size of the variance','It is shorter than alternative responses','It addresses what the sponsor actually needs: confirmation the issue is real, why it happened, and what happens next','It shifts responsibility to whichever party caused the delay'],
-   correct:2,
+   options:["It addresses what the sponsor actually needs: confirmation the issue is real, why it happened, and what happens next","It is shorter than alternative responses","It allows the PM to avoid stating the size of the variance","It shifts responsibility to whichever party caused the delay"],
+   correct:0,
    explain:'A sponsor receiving uncomfortable data typically has three implicit questions: is this real, why did it happen, and what are you doing about it. Acknowledge, explain, and plan answer each in turn \u2014 a response missing any one of the three tends to leave the sponsor with an open question.'},
   {tag:'Judgment',text:'A real schedule variance was discovered through a portfolio-level rollup rather than internal PDT review. What should the project manager do next?',
-   options:['Wait for the next monthly EVM report, since the formal cadence is unchanged','Discontinue portfolio-level reporting for this project','Establish a lighter, more frequent internal check on variance trends, in addition to the formal monthly cadence','Assign blame for the specific delay that caused the variance'],
+   options:["Wait for the next monthly EVM report, since the formal cadence is unchanged","Discontinue portfolio-level reporting for this project","Establish a lighter, more frequent internal check on variance trends, in addition to the formal monthly cadence","Assign blame for the specific delay that caused the variance"],
    correct:2,
    explain:'The formal monthly cadence is a reporting requirement, not the PDT\u2019s only option for monitoring. A lighter internal cadence creates the lead time to understand and contextualize variances before they reach a sponsor as a surprise \u2014 addressing the pattern, not just this instance.'},
   {tag:'Doctrine',text:'A PM is uncomfortable with how a real schedule variance will look in upcoming EVM reporting and considers adjusting how SPI is calculated to reduce visible swings. This would be best described as:',
-   options:['A normal part of EVM reporting judgment','Required under PROC3000 when variances exceed a threshold','A data integrity issue \u2014 EVM is meant to reflect actual performance, and adjusting calculations to manage perception undermines its purpose','Acceptable as long as the underlying schedule itself is not changed'],
-   correct:2,
+   options:["A data integrity issue — EVM is meant to reflect actual performance, and adjusting calculations to manage perception undermines its purpose","Required under PROC3000 when variances exceed a threshold","A normal part of EVM reporting judgment","Acceptable as long as the underlying schedule itself is not changed"],
+   correct:0,
    explain:'EVM\u2019s value depends on it accurately reflecting performance. Adjusting how it is calculated to make an uncomfortable result look better \u2014 even informally, even with good intentions \u2014 turns a communication challenge into a data integrity problem, which is a different and more serious category of issue.'},
   {tag:'Doctrine',text:'Under PROC3000, performance data should be reviewed by the PM:',
-   options:['Only when a sponsor or portfolio manager requests a status update','Quarterly, aligned with the federal fiscal year reporting cycle','On a regular internal schedule, before it surfaces in external reporting','Immediately after milestones are completed, and not between them'],
-   correct:2,
+   options:["Only when a sponsor or portfolio manager requests a status update","Quarterly, aligned with the federal fiscal year reporting cycle","Immediately after milestones are completed, and not between them","On a regular internal schedule, before it surfaces in external reporting"],
+   correct:3,
    explain:'EVM data should never surprise the PM in an external report. Reviewing performance on a regular internal schedule -- not just when someone asks -- gives the PM time to understand what the data shows, investigate anomalies, and prepare an honest explanation before the sponsor or portfolio sees the numbers. A PM who discovers a variance in the portfolio rollup has lost the initiative.'}
 ];
 var kcAnswers={};
@@ -879,7 +879,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

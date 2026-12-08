@@ -840,27 +840,27 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'The Stakeholder Requirements Register exists primarily to:',
-   options:['Track which stakeholders attended which meetings','Document only requirements that are approved for funding','Capture every stakeholder-expressed requirement, its source, and its disposition relative to scope','Replace the need for a Scope Statement'],
+   options:["Track which stakeholders attended which meetings","Document only requirements that are approved for funding","Capture every stakeholder-expressed requirement, its source, and its disposition relative to scope","Replace the need for a Scope Statement"],
    correct:2,
    explain:'The Stakeholder Requirements Register captures all expressed requirements \u2014 in scope, deferred, or out of scope \u2014 with source and disposition. It works together with the Scope Statement, and crucially captures items even when they are NOT immediately approved, so nothing is silently lost or silently added.'},
   {tag:'People Skill',text:'The "yes, and" reframe is most accurately described as:',
-   options:['A polite way of saying no without actually addressing the request','Agreeing to every request to preserve the relationship','Only appropriate when the request can be fully accommodated','Validating the idea while redirecting it to the correct process, giving the requester a real path forward'],
-   correct:3,
+   options:["A polite way of saying no without actually addressing the request","Validating the idea while redirecting it to the correct process, giving the requester a real path forward","Only appropriate when the request can be fully accommodated","Agreeing to every request to preserve the relationship"],
+   correct:1,
    explain:'"Yes, and" validates the idea (it is not dismissed), protects the project (it does not silently enter scope), and gives the requester something real (a documented path forward). It is not agreement, and it is not a brush-off \u2014 it is redirection with follow-through.'},
   {tag:'Judgment',text:'A sponsor makes three "small" requests during one walkthrough. The most important shift in the PM\u2019s response, compared to handling one request, is to:',
-   options:['Recognize the pattern and propose a structured way to address all of them together','Become noticeably more formal and less warm for the rest of the walkthrough','Tell the sponsor that three requests is too many for one walkthrough','Quietly decide which requests are reasonable and proceed with those'],
-   correct:0,
+   options:["Become noticeably more formal and less warm for the rest of the walkthrough","Recognize the pattern and propose a structured way to address all of them together","Tell the sponsor that three requests is too many for one walkthrough","Quietly decide which requests are reasonable and proceed with those"],
+   correct:1,
    explain:'A single small request and a pattern of requests call for different responses. Naming the pattern \u2014 and proposing a structured moment to address it \u2014 keeps the conversation calm and turns an open-ended stream of asks into a bounded, trackable set.'},
   {tag:'Judgment',text:'A PM tells a sponsor "let us capture that for review" but does not log it until four days later, from memory. The main risk this creates is:',
-   options:['The sponsor will forget they made the request','Nothing \u2014 as long as it gets logged eventually, timing does not matter','The PM and sponsor may recall details differently, undermining trust in "we will capture that"','PROC2070 will be automatically delayed'],
-   correct:2,
+   options:["The PM and sponsor may recall details differently, undermining trust in \"we will capture that\"","Nothing — as long as it gets logged eventually, timing does not matter","The sponsor will forget they made the request","PROC2070 will be automatically delayed"],
+   correct:0,
    explain:'A verbal "yes, and" is only as trustworthy as its follow-through. A delay invites memory drift \u2014 exactly the kind of small discrepancy that erodes confidence in "we will capture that" as a real commitment rather than a polite deflection.'},
   {tag:'Doctrine',text:'A PM informally incorporates a sponsor\u2019s "small" request into the design without logging it in the Requirements Register or discussing it with the PDT. If discovered later, this is most accurately described as:',
-   options:['A PROC2070 approval requirement that was simply completed early','An undocumented scope change \u2014 the same category of issue PROC3010 Change Management and CCB thresholds exist to catch','Not a concern as long as the change was a good idea','A normal and acceptable part of sponsor relationship management'],
-   correct:1,
+   options:["A PROC2070 approval requirement that was simply completed early","A normal and acceptable part of sponsor relationship management","Not a concern as long as the change was a good idea","An undocumented scope change — the same category of issue PROC3010 Change Management and CCB thresholds exist to catch"],
+   correct:3,
    explain:'Regardless of whether the change itself was reasonable, bypassing PROC2010 documentation creates an undocumented scope change \u2014 the exact pattern PROC3010 and CCB threshold tracking are designed to surface. "It was a good idea" does not substitute for "it was documented and decided" through the proper process.'},
   {tag:'Doctrine',text:'The Stakeholder Requirements Register and the Scope of Work are best described as:',
-   options:['Interchangeable documents -- both define what the project will deliver','Sequential: the Register captures requests, the Scope of Work formalizes only the approved ones','Parallel: both documents are maintained independently throughout design','The Register replaces the Scope of Work once design is complete'],
+   options:["Interchangeable documents -- both define what the project will deliver","Sequential: the Register captures requests, the Scope of Work formalizes only the approved ones","Parallel: both documents are maintained independently throughout design","The Register replaces the Scope of Work once design is complete"],
    correct:1,
    explain:'The Stakeholder Requirements Register is not the contract -- it is the intake log. Requests live there until they are formally evaluated and either incorporated into the approved Scope of Work or explicitly rejected. Bypassing that sequence by acting on informal requests is how scope creep starts.'}
 ];
@@ -879,7 +879,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

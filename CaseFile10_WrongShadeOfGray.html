@@ -838,28 +838,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'When delivered work does not match an approved submittal, PROC3010 calls for:',
-   options:['Quietly correcting it without involving the customer','Automatically requiring a full remake in all cases','Documenting the deviation, the decision made, and its basis, regardless of which option is chosen','Treating it as the contractor\u2019s internal matter only'],
+   options:["Quietly correcting it without involving the customer","Automatically requiring a full remake in all cases","Documenting the deviation, the decision made, and its basis, regardless of which option is chosen","Treating it as the contractor’s internal matter only"],
    correct:2,
    explain:'PROC3010 applies whether the deviation is corrected, accepted as-is, or something in between \u2014 what matters is that the deviation, the decision, and the reasoning behind it become part of the project record.'},
   {tag:'People Skill',text:'Presenting a real tradeoff honestly to the person most affected, and letting them choose between the real options, is an example of which conflict-handling style?',
-   options:['Avoiding','Accommodating','Competing','Collaborating'],
-   correct:3,
+   options:["Avoiding","Collaborating","Competing","Accommodating"],
+   correct:1,
    explain:'Collaborating does not require a hidden option where nobody loses anything \u2014 sometimes no such option exists. It means the person who has to live with the outcome has a genuine say in which real tradeoff gets chosen.'},
   {tag:'Judgment',text:'A PM tells an affected customer "do not worry, we will fix this at no cost" before learning what "fixing this" actually involves. The main risk with this approach is:',
-   options:['It violates PROC3010 directly','It commits to an outcome before the facts are known, which may need to be walked back once they are','The customer will not believe the reassurance','It is too informal for a USACE project'],
-   correct:1,
+   options:["It violates PROC3010 directly","The customer will not believe the reassurance","It commits to an outcome before the facts are known, which may need to be walked back once they are","It is too informal for a USACE project"],
+   correct:2,
    explain:'A confident reassurance feels good in the moment \u2014 but if the real cost of "fixing this" turns out to be worse than expected (e.g., 10 additional weeks), the PM now has to deliver that news on top of walking back the earlier reassurance, which is harder than the original conversation would have been.'},
   {tag:'Judgment',text:'A PM documents an as-built deviation (what was specified, what was delivered, the customer\u2019s informed decision) but does not examine why the deviation happened in the first place. The main limitation of this approach is:',
-   options:['The documentation itself is unnecessary','It assigns blame to the contractor unfairly','It violates copyright on the original submittal','The specific case is recorded, but whatever allowed the deviation to occur remains unaddressed for future submittals'],
-   correct:3,
+   options:["The documentation itself is unnecessary","The specific case is recorded, but whatever allowed the deviation to occur remains unaddressed for future submittals","It violates copyright on the original submittal","It assigns blame to the contractor unfairly"],
+   correct:1,
    explain:'Documenting the deviation protects the record for this specific case \u2014 but if the underlying gap (e.g., a color specified only by code, with no physical sample verification) is not addressed, the same kind of deviation can recur on the next submittal.'},
   {tag:'People Skill',text:'"Doing it right" (matching the approved specification exactly) and "what the customer needs most" are:',
-   options:['Mutually exclusive in all cases','Always the same thing, by definition','Not necessarily the same thing \u2014 both may be legitimate, but assuming they are identical without asking can lead to a well-intentioned decision landing poorly','Only relevant during the Closeout phase'],
+   options:["Mutually exclusive in all cases","Always the same thing, by definition","Not necessarily the same thing — both may be legitimate, but assuming they are identical without asking can lead to a well-intentioned decision landing poorly","Only relevant during the Closeout phase"],
    correct:2,
    explain:'Technical correctness and the customer\u2019s actual priority (in this case, occupancy date) can both be legitimate considerations \u2014 but they are not automatically the same thing. Assuming a "correct" fix is automatically what the customer wants, without asking, can turn good intentions into unwelcome news.'},
   {tag:'Doctrine',text:'Under PROC3010, when delivered work does not match the approved submittal, the PM’s first obligation is to:',
-   options:['Determine whether the customer is satisfied before deciding whether to document the deviation','Document the deviation in writing, regardless of whether the customer accepts it','Authorize a credit to the customer account to offset the cost of the deviation','Notify the contracting officer only if the deviation is visible to the end user'],
-   correct:1,
+   options:["Determine whether the customer is satisfied before deciding whether to document the deviation","Notify the contracting officer only if the deviation is visible to the end user","Authorize a credit to the customer account to offset the cost of the deviation","Document the deviation in writing, regardless of whether the customer accepts it"],
+   correct:3,
    explain:'Customer satisfaction does not determine whether a deviation needs to be documented -- the approved submittal does. A customer who accepts a deviation is still accepting a deviation, and the as-built record must reflect what was actually delivered. Undocumented deviations create liability, complicate future modifications, and undermine the project record that the next PM will rely on.'}
 ];
 var kcAnswers={};
@@ -877,7 +877,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

@@ -844,28 +844,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'Per PROC2020, the PDT Charter must reflect:',
-   options:['General role titles, to be filled in later','Only the PM and DPM by name','Named individuals confirmed by their functional chief, with decision authority documented','Whatever roster PROMIS auto-generates'],
-   correct:2,
+   options:["General role titles, to be filled in later","Only the PM and DPM by name","Whatever roster PROMIS auto-generates","Named individuals confirmed by their functional chief, with decision authority documented"],
+   correct:3,
    explain:'The PDT Charter must contain named individuals with documented decision authority \u2014 not placeholders or general titles. An outdated name (like the previous PM still listed) is exactly the kind of gap PROC2020 exists to catch.'},
   {tag:'Judgment',text:'You have just inherited an active project mid-stream. What should the project manager do first?',
-   options:['Review available documentation, then engage individually before changing anything','Immediately reorganize the team to match your preferred working style','Wait for the team to come to you with issues','Assume the previous PM\u2019s approach was wrong and start fresh'],
-   correct:0,
+   options:["Wait for the team to come to you with issues","Immediately reorganize the team to match your preferred working style","Review available documentation, then engage individually before changing anything","Assume the previous PM’s approach was wrong and start fresh"],
+   correct:2,
    explain:'Reviewing documentation first (PMP, Charter, PROMIS) gives you context \u2014 then individual engagement builds trust and surfaces honest information. Acting before understanding (or assuming the prior approach was wrong) tends to damage credibility on a team you did not build.'},
   {tag:'Doctrine',text:'A team member has not responded to your email for two days. Per PDBP escalation principles, your first step should typically be:',
-   options:['Escalate immediately to your DPM','Wait one more week before doing anything','CC the District Commander to add urgency','Direct outreach to understand the situation before escalating'],
-   correct:3,
+   options:["Direct outreach to understand the situation before escalating","Wait one more week before doing anything","CC the District Commander to add urgency","Escalate immediately to your DPM"],
+   correct:0,
    explain:'Formal escalation paths (PROC1020, PROC3010) exist for genuine conflicts \u2014 but direct, low-pressure outreach is the appropriate first step. Escalating before attempting direct contact can damage a new working relationship and often is not necessary once the real issue (e.g., workload) is understood.'},
   {tag:'Judgment',text:'A team member goes quiet in a meeting after the PM asks a direct question. What is the best course of action?',
-   options:['Call on them again, more directly, until they answer','Move on, and follow up with them privately afterward','Assume they have nothing to contribute and stop including them in discussions','Address it publicly in the next meeting'],
-   correct:1,
+   options:["Move on, and follow up with them privately afterward","Call on them again, more directly, until they answer","Assume they have nothing to contribute and stop including them in discussions","Address it publicly in the next meeting"],
+   correct:0,
    explain:'Private follow-up creates psychological safety for someone to share what is really going on \u2014 often a real issue (like an unresolved escalation) that they did not feel comfortable raising in the group. Public pressure tends to produce a vague answer and can deepen disengagement.'},
   {tag:'Doctrine',text:'Maria discovers Pat raised a resourcing conflict to the previous PM weeks ago with no resolution. This is most directly a signal related to:',
-   options:['PROC4000 Closeout Documentation','PROC2050 Acquisition Strategy','PROC1020 Workload Analysis and Escalation','PROC3020 After Action Review Timing'],
+   options:["PROC4000 Closeout Documentation","PROC2050 Acquisition Strategy","PROC1020 Workload Analysis and Escalation","PROC3020 After Action Review Timing"],
    correct:2,
    explain:'PROC1020 governs workload analysis and defines the escalation hierarchy for resource conflicts (Resource Provider \u2192 Branch Function Chief \u2192 Local Division \u2192 Regional Function Chief \u2192 MSC Commander). An unresolved resourcing conflict that went nowhere is exactly the kind of gap PROC1020 is designed to prevent.'},
   {tag:'Doctrine',text:'In a RACI matrix, which role is limited to exactly one person per decision?',
-   options:['Responsible \u2014 the person doing the work','Accountable \u2014 the person who owns the outcome','Consulted \u2014 the people whose input is sought','Informed \u2014 the people notified after the fact'],
-   correct:1,
+   options:["Responsible — the person doing the work","Informed — the people notified after the fact","Consulted — the people whose input is sought","Accountable — the person who owns the outcome"],
+   correct:3,
    explain:'Accountable is the one role that must be singular. Only one person can own the outcome for any given decision \u2014 if two people are Accountable, no one is. Responsible, Consulted, and Informed can each have multiple people. A charter that leaves Accountable ambiguous is the most common source of stalled decisions.'}
 ];
 var kcAnswers={};
@@ -883,7 +883,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 

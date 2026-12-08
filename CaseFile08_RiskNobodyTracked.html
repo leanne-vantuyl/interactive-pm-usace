@@ -840,28 +840,28 @@ function postCFResponse(kcAnswerBools,kcScore){
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
   {tag:'Doctrine',text:'Per REF8007G, a useful Risk Register entry includes:',
-   options:['A general description of the risk only','A description and an estimated likelihood','A description, owner, monitoring trigger, and response plan','A list of everyone who has mentioned the risk informally'],
-   correct:2,
+   options:["A description, owner, monitoring trigger, and response plan","A description and an estimated likelihood","A general description of the risk only","A list of everyone who has mentioned the risk informally"],
+   correct:0,
    explain:'A risk description alone does not create accountability for monitoring it. An owner, a specific trigger to watch for, and a response plan are what turn a Risk Register entry into something that actually gets acted on at the right time.'},
   {tag:'People Skill',text:'A team member casually mentions that a vendor "usually runs late" based on past experience. What should the project manager do first?',
-   options:['Note it mentally for later','Thank them and move on, since it is general background information','Assign someone to "keep an eye on it" informally','Check whether it is documented in the Risk Register, and add it if not, while the information and the person who knows it are both present'],
-   correct:3,
+   options:["Note it mentally for later","Check whether it is documented in the Risk Register, and add it if not, while the information and the person who knows it are both present","Assign someone to \"keep an eye on it\" informally","Thank them and move on, since it is general background information"],
+   correct:1,
    explain:'Checking immediately \u2014 while the source of the information is right there \u2014 is far more reliable than any approach that depends on someone remembering to follow up later. Informal knowledge has a way of staying informal unless it is routed somewhere formal in the moment.'},
   {tag:'Judgment',text:'A long-lead-time risk (e.g., equipment delivery) is identified during execution but judged "probably fine for now" since it is not yet relevant. This judgment is risky primarily because:',
-   options:['Long-lead-time risks need monitoring to start early, since by the time they become "relevant" there may be little time left to respond','Long-lead-time risks always resolve themselves','The Risk Register cannot accept entries during execution, only planning','PROC3000 automatically tracks all equipment deliveries'],
+   options:["Long-lead-time risks need monitoring to start early, since by the time they become \"relevant\" there may be little time left to respond","Long-lead-time risks always resolve themselves","The Risk Register cannot accept entries during execution, only planning","PROC3000 automatically tracks all equipment deliveries"],
    correct:0,
    explain:'The defining feature of a long-lead-time risk is that the gap between "this could become a problem" and "this IS a problem" is large \u2014 which is exactly when monitoring needs to start, not when the gap has closed and options have narrowed.'},
   {tag:'Judgment',text:'A risk that was discussed informally during planning but never entered the Risk Register materializes largely as predicted. After the immediate response, what is the most appropriate next action for the PDT?',
-   options:['Consider the matter closed, since the immediate impact was successfully managed','Hold a short, blame-free review of how the risk almost went untracked, and identify a small process change to catch similar gaps going forward','Formally document who was responsible for the original oversight','Add the risk to the register now that it has already occurred'],
-   correct:1,
+   options:["Hold a short, blame-free review of how the risk almost went untracked, and identify a small process change to catch similar gaps going forward","Consider the matter closed, since the immediate impact was successfully managed","Formally document who was responsible for the original oversight","Add the risk to the register now that it has already occurred"],
+   correct:0,
    explain:'A successful immediate response does not address the underlying gap \u2014 informal knowledge not reliably reaching the formal register. A short, non-blame review focused on the system (not individuals) can surface a small, durable fix, the way the case study\u2019s "two-minute check at each review" did.'},
   {tag:'Doctrine',text:'Risk information shared informally during planning discussions, but never entered into the formal Risk Register, is best described as:',
-   options:['Equivalent to being tracked, since the PDT is generally aware of it','Not useful, since it was not formalized','Real institutional knowledge that has not yet been connected to an owner, trigger, or response plan \u2014 and may be lost if not captured','Automatically captured by PROC2040 cost estimates'],
+   options:["Equivalent to being tracked, since the PDT is generally aware of it","Not useful, since it was not formalized","Real institutional knowledge that has not yet been connected to an owner, trigger, or response plan — and may be lost if not captured","Automatically captured by PROC2040 cost estimates"],
    correct:2,
    explain:'Informal knowledge is genuinely valuable \u2014 it often reflects real experience. The issue is not that it is untrue or unimportant, but that without a formal entry (owner, trigger, response plan), it has no mechanism to be acted on at the right time, and can be lost entirely if the person who knows it is unavailable.'},
   {tag:'People Skill',text:'When a team member casually mentions a risk in conversation but does not follow up in writing, the most effective PM response is:',
-   options:['Thank them and wait to see if they log it themselves','Log it yourself immediately and send the team member the entry to confirm accuracy','Remind the team in the next meeting that all risks must be submitted formally','Escalate the untracked risk to the DPM as a process compliance issue'],
-   correct:1,
+   options:["Log it yourself immediately and send the team member the entry to confirm accuracy","Thank them and wait to see if they log it themselves","Remind the team in the next meeting that all risks must be submitted formally","Escalate the untracked risk to the DPM as a process compliance issue"],
+   correct:0,
    explain:'Casual risk mentions are the most common source of Risk Register gaps -- someone flagged it, but it never made it in. The PM’s job is to close that loop, not wait. Log the entry immediately and confirm it with the team member -- that converts an informal mention into a documented, owned risk item. Reminders and escalations address the process; this step addresses the specific risk now.'}
 ];
 var kcAnswers={};
@@ -879,7 +879,7 @@ function buildKCOrder(){
   KC_QUESTIONS.forEach(function(q,qi){
     var idxs=[];
     for(var i=0;i<q.options.length;i++)idxs.push(i);
-    kcOrder[qi]=shuffleArray(idxs);
+    kcOrder[qi]=idxs; // fixed order so instructors can review A-D with the class
   });
 }
 
