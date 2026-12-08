@@ -257,8 +257,8 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
       <div id="pw-list" style="margin-bottom:16px;"><span style="font-size:.8rem;color:var(--gray-dk);">Loading&hellip;</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:4px;">
         <div>
-          <div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Cohort Code</div>
-          <input id="pw-cohort" placeholder="e.g. NOV2026" maxlength="20" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:140px;">
+          <div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Cohort</div>
+          <select id="pw-cohort" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:220px;background:#fff;"><option value="">Loading cohorts&hellip;</option></select>
         </div>
         <div>
           <div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Test</div>
@@ -736,7 +736,7 @@ function showTab(name) {
   const names = ['decisions','kc','prepost','groups','passwords','testresults','export'];
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
   names.forEach(n=>document.getElementById('tab-'+n).style.display=n===name?'':'none');
-  if (name === 'passwords' || name === 'export') loadCohortPasswords();
+  if (name === 'passwords' || name === 'export') { loadCohortPasswords(); loadPwCohortSelect(); }
   else if (name === 'testresults') renderTestResults();
   else if (currentCohort) renderAll();
 }
@@ -994,6 +994,36 @@ function updatePwPreview() {
   document.getElementById('pw-hash-preview').value = v ? hashSimple(v) : '';
 }
 
+// Cohort dropdown for the password form: list real cohorts, oldest-dated-class first.
+// USACE2700 is Leanne's own test cohort -- excluded here so it can't be picked by accident,
+// but it still appears in the main cohort selector above and keeps its own Supabase row.
+const PW_HIDDEN_COHORTS = ['USACE2700'];
+async function loadPwCohortSelect() {
+  const sel = document.getElementById('pw-cohort');
+  try {
+    const rows = await sbGet('cohorts', '?select=code,name&order=created_at.desc');
+    const visible = (rows || []).filter(c => c.code && !PW_HIDDEN_COHORTS.includes(String(c.code).toUpperCase()));
+    const MON = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+    function startOf(c) {
+      const m = /(\d{1,2})(?:\s*-\s*\d{1,2})?\s+([A-Za-z]+)\s+(\d{4})/.exec(c.name || '');
+      if (!m || MON[m[2].toLowerCase()] === undefined) return Infinity;
+      return new Date(+m[3], MON[m[2].toLowerCase()], +m[1]).getTime();
+    }
+    visible.sort((a, b) => { const d = startOf(a) - startOf(b); return d !== 0 ? d : String(a.code).localeCompare(String(b.code)); });
+    if (!visible.length) {
+      sel.innerHTML = '<option value="">No cohorts yet -- add one above</option>';
+      return;
+    }
+    sel.innerHTML = '<option value="">Select a cohort</option>' + visible.map(c => {
+      const code = String(c.code).toUpperCase();
+      const label = c.name && c.name.toUpperCase() !== code ? `${code} \u00b7 ${c.name}` : code;
+      return `<option value="${code}">${label}</option>`;
+    }).join('');
+  } catch (e) {
+    sel.innerHTML = '<option value="">Could not load cohorts</option>';
+  }
+}
+
 async function loadCohortPasswords() {
   const el = document.getElementById('pw-list');
   if (!el) return;
@@ -1034,7 +1064,7 @@ async function loadCohortPasswords() {
 }
 
 async function addCohortPassword() {
-  const cohort    = document.getElementById('pw-cohort').value.trim().toUpperCase().replace(/[^A-Z0-9\-_]/g,'');
+  const cohort    = document.getElementById('pw-cohort').value.trim().toUpperCase();
   const plain     = document.getElementById('pw-plain').value.trim().toUpperCase();
   const testType  = document.getElementById('pw-type').value;
   const errEl     = document.getElementById('pw-err');
@@ -1044,7 +1074,7 @@ async function addCohortPassword() {
   const hash = hashSimple(plain);
   try {
     await sbPost('cohort_passwords', { cohort_code: cohort, password_hash: hash, password_plain: plain, active: true, test_type: testType, notes: `Created ${new Date().toISOString().slice(0,10)}` });
-    document.getElementById('pw-cohort').value = '';
+    document.getElementById('pw-cohort').selectedIndex = 0;
     document.getElementById('pw-plain').value  = '';
     document.getElementById('pw-hash-preview').value = '';
     await loadCohortPasswords();
@@ -1403,7 +1433,7 @@ function trMissChart(rows,qs){
 }
 
 // ── BOOT ──────────────────────────────────────────────────────────────────────
-init().then(() => loadCohortPasswords()).catch(() => loadCohortPasswords());
+init().then(() => { loadCohortPasswords(); loadPwCohortSelect(); }).catch(() => { loadCohortPasswords(); loadPwCohortSelect(); });
 </script>
 <script src="group-slides.js"></script>
 </body>
