@@ -632,18 +632,19 @@ details.tb-folder[open]>summary::after{transform:rotate(90deg);}
 </div>
 </details>
 <details class="tb-folder" id="conflict">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9878;</span><span class="tb-folder-text"><span class="tb-folder-title">Conflict</span><span class="tb-folder-desc">Conflict video and the Thomas-Kilmann (TKI) conflict modes</span></span><span class="tb-count">2 items</span></summary>
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9878;</span><span class="tb-folder-text"><span class="tb-folder-title">Conflict</span><span class="tb-folder-desc">TKI conflict modes video and the five Thomas-Kilmann modes</span></span><span class="tb-count">2 items</span></summary>
 <div class="tb-folder-body">
 <div class="tb-context"><p><strong>Conflict on a PDT is normal, and often useful.</strong> What matters is whether the PM chooses a deliberate approach or defaults to habit. This folder collects the course resources on recognizing conflict styles and picking the right one for the situation.</p></div>
 <div class="tb-sub">Video</div>
 <details class="proc-card" id="conflict-video">
-<summary><span class="tb-type">VIDEO</span><span class="proc-card-title">Conflict Video</span></summary>
+<summary><span class="tb-type">MP4</span><span class="proc-card-title">Mastering the TKI Conflict Modes</span></summary>
 <div class="proc-card-body">
-<!-- TO ADD THE VIDEO: upload the file to the repo as conflict/Conflict_Video.mp4. It appears here automatically. -->
-<p class="tb-meta">Video &middot; Self-Hosted</p>
+<!-- Video file: conflict/TKI_Conflict_Modes.mp4 (shown automatically when present). -->
+<p class="tb-meta">Video &middot; 8 min</p>
+<p class="proc-card-desc">An overview of the five Thomas-Kilmann conflict modes and when each one fits.</p>
 <div id="conflict-video-wrap" style="display:none;">
-<video controls preload="none" class="tb-video" id="conflict-video-player"><source src="conflict/Conflict_Video.mp4" type="video/mp4">Your browser does not support video. <a href="conflict/Conflict_Video.mp4">Download the video</a>.</video>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="conflict/Conflict_Video.mp4" download="Conflict_Video.mp4">Download Video &darr;</a></div>
+<video controls preload="none" class="tb-video" id="conflict-video-player"><source src="conflict/TKI_Conflict_Modes.mp4" type="video/mp4">Your browser does not support video. <a href="conflict/TKI_Conflict_Modes.mp4">Download the video</a>.</video>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="conflict/TKI_Conflict_Modes.mp4" download="TKI_Conflict_Modes.mp4">Download Video &darr;</a></div>
 </div>
 <p class="proc-card-desc" id="conflict-video-pending">Video coming soon.</p>
 </div>
@@ -718,8 +719,8 @@ function setAllFolders(open){document.querySelectorAll('details.tb-folder').forE
 function openFromHash(){var h=decodeURIComponent((location.hash||'').slice(1)); if(h&&document.getElementById(h)){openFolder(h,true); setTimeout(function(){document.getElementById(h).scrollIntoView({block:'start'});},50);}}
 window.addEventListener('hashchange',openFromHash);
 openFromHash();
-// Show the Conflict video only once conflict/Conflict_Video.mp4 exists in the repo
-(function(){try{fetch('conflict/Conflict_Video.mp4',{method:'HEAD'}).then(function(r){if(r.ok){document.getElementById('conflict-video-wrap').style.display='block';document.getElementById('conflict-video-pending').style.display='none';}}).catch(function(){});}catch(e){}})();
+// Show the Conflict video only once conflict/TKI_Conflict_Modes.mp4 exists in the repo
+(function(){try{fetch('conflict/TKI_Conflict_Modes.mp4',{method:'HEAD'}).then(function(r){if(r.ok){document.getElementById('conflict-video-wrap').style.display='block';document.getElementById('conflict-video-pending').style.display='none';}}).catch(function(){});}catch(e){}})();
 </script>
 </body>
 </html>

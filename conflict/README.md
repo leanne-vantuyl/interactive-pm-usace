@@ -1,3 +1,3 @@
 # Conflict folder
 
-Upload the conflict video here as `Conflict_Video.mp4` (under 100 MB). The PM's Toolbelt Conflict folder shows it automatically.
+TKI_Conflict_Modes.mp4 is shown in the PM's Toolbelt Conflict folder. To replace it, upload a new file with the same name (under 100 MB).
