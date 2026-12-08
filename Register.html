@@ -243,6 +243,10 @@ function submitReg(){
     if(!themes[0]){showStatus('Please select at least your #1 CliftonStrengths theme, or N/A.','error');return;}
   }
 
+  var picked=themes.filter(function(t){return t&&t!=='N/A';}),dupe=null;
+  picked.forEach(function(t,i){if(!dupe&&picked.indexOf(t)!==i)dupe=t;});
+  if(dupe){showStatus('Each of your five themes should be different. You selected '+dupe+' more than once.','error');return;}
+
   themes=themes.filter(function(t){return t;});
   if(themes.length===0)themes=['N/A'];
 

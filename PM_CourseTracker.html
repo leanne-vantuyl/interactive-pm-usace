@@ -807,7 +807,13 @@ function getLearnersWithThemes() {
     }
   });
 
-  return Object.values(byName);
+  // Clean up for display: drop repeated themes, and label sessions that never registered.
+  const isId = n => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(n.trim());
+  return Object.values(byName).map(l => ({
+    ...l,
+    name: isId(l.name) ? 'Unregistered participant (' + l.name.trim().slice(-4).toUpperCase() + ')' : l.name,
+    themes: l.themes.filter((t,i,a) => a.indexOf(t) === i)
+  }));
 }
 
 function domainSet(themes) {
