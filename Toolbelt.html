@@ -313,6 +313,50 @@ body.light-mode .sbi-do{color:#2E6B2E;}body.light-mode .sbi-dont{color:#8B1A1A;}
 #sbi-preview{min-height:1em;}
 @media print{body.sbi-printing *{visibility:hidden!important}body.sbi-printing #sbi-print,body.sbi-printing #sbi-print *{visibility:visible!important}body.sbi-printing #sbi-print{position:absolute;left:0;top:0;width:100%;color:#000}}
 #sbi-print{display:none}body.sbi-printing #sbi-print{display:block}
+.ws-wrap{overflow-x:auto;margin:8px 0 4px;border:1px solid var(--border);}
+.ws-table{width:100%;border-collapse:collapse;font-size:0.8125rem;min-width:640px;}
+.tb-sheet[data-sheet="risk"] .ws-table{min-width:960px;}
+.ws-table input[type=number]{text-align:center;}
+.ws-table th{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-align:left;padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:bottom;}
+.ws-table td{padding:4px;border-bottom:1px solid var(--border);vertical-align:top;}
+.ws-table textarea,.ws-table input,.ws-table select{width:100%;box-sizing:border-box;font:inherit;font-size:0.8125rem;color:inherit;background:transparent;border:1px solid transparent;padding:5px 6px;resize:none;overflow:hidden;line-height:1.4;}
+.ws-table select option{color:#111;background:#fff;}
+.ws-table textarea:hover,.ws-table input:hover,.ws-table select:hover{border-color:var(--border);}
+.ws-table textarea:focus,.ws-table input:focus,.ws-table select:focus{outline:2px solid var(--gold-dim);}
+.ws-table .ws-head{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px dashed var(--border);padding:4px;}
+.ws-raci{text-align:center;font-weight:700;}
+.ws-calc{display:inline-block;font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.04em;padding:6px 4px;white-space:nowrap;}
+.ws-calc.ok{color:#5E9E5E}.ws-calc.mid{color:#C8A84B}.ws-calc.bad{color:#D07070}
+body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A5A00}body.light-mode .ws-calc.bad{color:#8B1A1A}
+.ws-x-col{width:28px;}
+.ws-x{background:transparent;border:none;color:var(--white-dim);font-size:1rem;cursor:pointer;padding:4px 6px;}
+.ws-x:hover{color:var(--white);}
+.ws-foot{font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.06em;color:var(--white-dim);min-height:1em;margin:4px 0;}
+.tb-steps{margin:8px 0 6px 18px;line-height:1.7;}
+.tb-steps li{margin-bottom:4px;}
+.tb-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0;}
+.tb-box{border:1px solid var(--border);padding:12px 14px;}
+.tb-box-h{font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.tb-box ul{margin:0 0 0 16px;padding:0;line-height:1.6;font-size:0.875rem;}
+.tb-say{border-left:3px solid var(--gold);padding:8px 14px;margin:8px 0;font-style:italic;line-height:1.6;}
+.pi-grid{display:grid;grid-template-columns:24px repeat(5,minmax(44px,64px));gap:4px;margin:10px 0 2px;font-family:'DM Mono',monospace;font-size:0.8125rem;text-align:center;}
+.pi-grid div{padding:12px 0;}
+.pi-grid .pi-ax{padding:12px 0;align-self:center;}
+.pi-ax{color:var(--white-dim);}
+.pi-h{background:rgba(192,80,80,.55);color:#fff;font-weight:700;}
+.pi-m{background:rgba(200,168,75,.5);color:#111;font-weight:700;}
+.pi-l{background:rgba(94,158,94,.45);color:#111;font-weight:700;}
+.pi-legend{display:flex;gap:14px;flex-wrap:wrap;font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.06em;margin-bottom:6px;}
+.pi-legend span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;}
+.pi-legend .lh::before{background:rgba(192,80,80,.75)}.pi-legend .lm::before{background:rgba(200,168,75,.75)}.pi-legend .ll::before{background:rgba(94,158,94,.7)}
+.raci-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0;}
+.raci-key div{border:1px solid var(--border);padding:10px 12px;font-size:0.8125rem;line-height:1.5;}
+.raci-key b{display:block;font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--gold);letter-spacing:.08em;margin-bottom:2px;}
+#tb-print{display:none}
+@media print{body.tb-printing *{visibility:hidden!important}body.tb-printing #tb-print,body.tb-printing #tb-print *{visibility:visible!important}body.tb-printing #tb-print{display:block;position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;font-family:Arial,sans-serif}
+#tb-print .tb-box,#tb-print .raci-key div,#tb-print .sbi-part{border:1px solid #888;padding:8px;margin-bottom:6px}
+#tb-print .tb-box-h,#tb-print b{color:#000}#tb-print .tb-say{border-left:3px solid #555;padding:4px 10px}
+#tb-print .pi-h{background:#e7a0a0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tb-print .pi-m{background:#f1dc94!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tb-print .pi-l{background:#b9dbb9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .tb-video{width:100%;display:block;background:#000;margin-bottom:10px;}
 .tb-audio{width:100%;display:block;margin-bottom:10px;}
 .tb-context{border-left:3px solid var(--gold-dim);padding:12px 16px;margin:6px 0 8px;background:rgba(200,168,75,.05);}
@@ -349,15 +393,19 @@ body.light-mode .sbi-do{color:#2E6B2E;}body.light-mode .sbi-dont{color:#8B1A1A;}
 <a class="ref-toplink" href="index.html">&larr; Course Home</a>
 <p class="eyebrow">Course Reference</p>
 <h1 class="title-main">The PM&#39;s Toolbelt</h1>
-<p class="lede">Everything a USACE PM reaches for, organized into folders: the PDBP lifecycle, the real systems PMs use day to day, the planning documents a PDT builds, and the people-side tools for strengths, conflict, and feedback. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
+<p class="lede">Everything a USACE PM reaches for, organized into folders: the PDBP lifecycle, the real systems PMs use day to day, the planning documents a PDT builds, worksheets for roles, meetings, risk, and closeout, and the people-side tools for strengths, conflict, and feedback. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
 <nav class="tb-grid" aria-label="Toolbelt folders">
 <a class="tb-tile" href="#pdbp-lifecycle" onclick="openFolder('pdbp-lifecycle');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10227;</span><span class="tb-tile-title">PDBP Lifecycle</span><span class="tb-tile-count">1 item</span></a>
 <a class="tb-tile" href="#systems" onclick="openFolder('systems');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9881;</span><span class="tb-tile-title">Systems of Record</span><span class="tb-tile-count">10 items</span></a>
 <a class="tb-tile" href="#pdt-charter" onclick="openFolder('pdt-charter');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9873;</span><span class="tb-tile-title">PDT Charter</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#roles-raci" onclick="openFolder('roles-raci');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9741;</span><span class="tb-tile-title">Roles &amp; RACI</span><span class="tb-tile-count">3 items</span></a>
 <a class="tb-tile" href="#pmp" onclick="openFolder('pmp');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;</span><span class="tb-tile-title">Project Management Plan</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#stakeholders" onclick="openFolder('stakeholders');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9737;</span><span class="tb-tile-title">Stakeholder Engagement</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#meetings" onclick="openFolder('meetings');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9201;</span><span class="tb-tile-title">Meetings</span><span class="tb-tile-count">5 items</span></a>
+<a class="tb-tile" href="#risk" onclick="openFolder('risk');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9888;</span><span class="tb-tile-title">Risk</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#contracting-funding" onclick="openFolder('contracting-funding');return false;"><span class="tb-tile-icon" aria-hidden="true">&#36;</span><span class="tb-tile-title">Contracting &amp; Funding</span><span class="tb-tile-count">2 items</span></a>
 <a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#closeout" onclick="openFolder('closeout');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10004;</span><span class="tb-tile-title">Closeout &amp; Lessons Learned</span><span class="tb-tile-count">3 items</span></a>
 <a class="tb-tile" href="#cliftonstrengths" onclick="openFolder('cliftonstrengths');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9733;</span><span class="tb-tile-title">CliftonStrengths</span><span class="tb-tile-count">11 items</span></a>
 <a class="tb-tile" href="#conflict" onclick="openFolder('conflict');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9878;</span><span class="tb-tile-title">Conflict</span><span class="tb-tile-count">3 items</span></a>
 
@@ -482,6 +530,57 @@ body.light-mode .sbi-do{color:#2E6B2E;}body.light-mode .sbi-dont{color:#8B1A1A;}
 </details>
 </div>
 </details>
+<details class="tb-folder" id="roles-raci">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9741;</span><span class="tb-folder-text"><span class="tb-folder-title">Roles &amp; RACI</span><span class="tb-folder-desc">RACI quick guide, matrix builder, and your first 30 days on an existing PDT</span></span><span class="tb-count">3 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>The PDT Charter (PROC2020) says who is on the team. RACI makes those roles concrete for one specific decision,</strong> which is often exactly where ambiguity hides. A RACI does not replace the Charter. For the Charter itself, see the <a href="#pdt-charter" onclick="openFolder('pdt-charter');return false;" style="color:var(--gold);text-decoration:underline;">PDT Charter folder</a>.</p></div>
+<div class="tb-sub">Job Aids</div>
+<details class="proc-card" id="raci-guide">
+<summary><span class="tb-type">RACI</span><span class="proc-card-title">RACI Quick Guide</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; PROC2020</p>
+<div class="raci-key">
+<div><b>R &middot; Responsible</b>Does the work.</div>
+<div><b>A &middot; Accountable</b>Owns the outcome. Often the PM. Exactly one per row.</div>
+<div><b>C &middot; Consulted</b>Input sought <em>before</em> the decision. Two-way.</div>
+<div><b>I &middot; Informed</b>Kept in the loop <em>after</em>. One-way.</div>
+</div>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Rules of Thumb</div><ul><li>One A per row. Two A&rsquo;s means no one is accountable.</li><li>At least one R. An A with no R means the work has no owner.</li><li>Use A/R when the same person owns and does the work.</li><li>Name a person, not an office. Placeholder names are not acceptable.</li></ul></div>
+<div class="tb-box"><div class="tb-box-h">Warning Signs</div><ul><li>A row full of C&rsquo;s: the decision will stall.</li><li>One person is R on everything: a workload conflict is coming.</li><li>A role on the Charter never shows up in a RACI: are they really on the team?</li><li>You cannot fill in a row: that is the ambiguity. Ask.</li></ul></div>
+</div>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('raci-guide')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="first-30-days">
+<summary><span class="tb-type">30D</span><span class="proc-card-title">Your First 30 Days on an Existing PDT</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Joining a Team That Already Exists</p>
+<p class="proc-card-desc">You are the newcomer, not the team. The fastest way to lose credibility is to start changing things before you understand why they are the way they are.</p>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Do</div><ul><li>Read the PDT Charter. Note gaps, vague titles, and outdated names.</li><li>Confirm who is actually doing each job, not just who is listed.</li><li>Ask before you assume: a process that looks broken may be a workaround for a constraint you do not know yet.</li><li>In your first meetings, notice who speaks freely, who waits to be asked, and who says nothing.</li></ul></div>
+<div class="tb-box"><div class="tb-box-h">Try Saying</div><div class="tb-say" style="margin-top:0">&ldquo;Help me understand how this works.&rdquo;</div><div class="tb-say">&ldquo;Who owns this decision today?&rdquo;</div><div class="tb-box-h" style="margin-top:10px">Avoid on Day One</div><div class="tb-say">&ldquo;This is wrong. Here is how we will fix it.&rdquo;</div></div>
+</div>
+<p class="tb-fine">Silence is information. It may mean disengagement, or that people have learned speaking up does not change anything.</p>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('first-30-days')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Worksheet</div>
+<details class="proc-card" id="raci-builder">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">RACI Matrix Builder</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">List the decisions or deliverables down the left. Rename the role columns to fit your PDT. The Check column flags rows that are missing an A, have more than one, or have no R.</p>
+<div class="tb-sheet" data-sheet="raci"></div>
+<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
+</div>
+</details>
+</div>
+</details>
+
 <details class="tb-folder" id="pmp">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#9776;</span><span class="tb-folder-text"><span class="tb-folder-title">Project Management Plan</span><span class="tb-folder-desc">PMP handout, PMP Builder, and annotated CW and MP example plans</span></span><span class="tb-count">4 items</span></summary>
 <div class="tb-folder-body">
@@ -541,6 +640,129 @@ body.light-mode .sbi-do{color:#2E6B2E;}body.light-mode .sbi-dont{color:#8B1A1A;}
 </details>
 </div>
 </details>
+<details class="tb-folder" id="meetings">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9201;</span><span class="tb-folder-text"><span class="tb-folder-title">Meetings</span><span class="tb-folder-desc">Meeting or email, protecting time-sensitive items, the parking lot, and decision logs</span></span><span class="tb-count">5 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Not all agenda items are equal.</strong> When a meeting runs long, the items that get cut should be the ones that can wait, not whichever ones happen to be last. The PM, as facilitator, needs to know going in which items are time-sensitive.</p></div>
+<div class="tb-sub">Job Aids</div>
+<details class="proc-card" id="meeting-or-email">
+<summary><span class="tb-type">?</span><span class="proc-card-title">Is This a Meeting, or Could It Be an Email?</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Ask Before the Meeting Starts</p>
+<ol class="tb-steps">
+<li><strong>Does it need a decision?</strong> If yes, it needs meeting time. Note the date the decision is needed by.</li>
+<li><strong>Does it need real discussion?</strong> Back-and-forth that would take ten emails is worth five minutes together.</li>
+<li><strong>Is it a status update with nothing attached?</strong> Send it as an email or a read-ahead.</li>
+<li><strong>Is it time-sensitive?</strong> Put it first, so it is protected if the meeting runs long.</li>
+</ol>
+<p class="tb-fine">Reserving meeting time for items that need discussion is itself a way of protecting the time-sensitive items.</p>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('meeting-or-email')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile09_MeetingGotAway.html"><span class="cf-num">CF09</span>The Meeting Got Away &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="parking-lot-guide">
+<summary><span class="tb-type">LOT</span><span class="proc-card-title">The Parking Lot and the Reframe</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Facilitation</p>
+<p class="proc-card-desc">When a conversation goes off-topic, even on something valuable, your job is not to call it unimportant. Acknowledge its value and give it a real place to go other than &ldquo;right now.&rdquo;</p>
+<div class="tb-box-h" style="margin-top:8px">To Park It</div>
+<div class="tb-say">&ldquo;This sounds like a really useful conversation. Can we park it and find 15 minutes after the meeting, or put it on next week&rsquo;s agenda?&rdquo;</div>
+<div class="tb-box-h" style="margin-top:12px">If They Double Down: Backtrack and Reframe</div>
+<div class="tb-say">&ldquo;You are right that this matters, and that is exactly why I want to give it real time rather than five minutes now.&rdquo;</div>
+<p class="tb-fine">A parking lot only works if parked items actually come back. One that nothing ever returns from teaches people their concerns do not matter.</p>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('parking-lot-guide')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile09_MeetingGotAway.html"><span class="cf-num">CF09</span>The Meeting Got Away &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Worksheets</div>
+<details class="proc-card" id="agenda-planner">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">Meeting Agenda Planner</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Mark each item&rsquo;s type and whether it is time-sensitive. The last column flags items that could be an email and items to protect. Sort to put time-sensitive items first.</p>
+<div class="tb-sheet" data-sheet="agenda"></div>
+<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile09_MeetingGotAway.html"><span class="cf-num">CF09</span>The Meeting Got Away &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="parking-lot-log">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">Parking Lot</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Capture off-topic items with an owner and a revisit date, so they actually come back.</p>
+<div class="tb-sheet" data-sheet="parking"></div>
+<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile09_MeetingGotAway.html"><span class="cf-num">CF09</span>The Meeting Got Away &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="decision-log">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">Decision Log</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Record what was decided, by whom, and why.</p>
+<div class="tb-sheet" data-sheet="decisions"></div>
+<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+</div>
+</details>
+</div>
+</details>
+<details class="tb-folder" id="risk">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9888;</span><span class="tb-folder-text"><span class="tb-folder-title">Risk</span><span class="tb-folder-desc">Probability &times; Impact, threat and opportunity responses, and a risk register worksheet</span></span><span class="tb-count">4 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Risks do not manage themselves.</strong> A Risk Register built during planning and never revisited provides almost none of its value. REF8007G calls for each significant risk to have an <strong>owner</strong>, a <strong>monitoring trigger</strong>, and a <strong>response plan</strong>, reviewed periodically. In Civil Works, the official record is the <a href="#err" onclick="openFolder('systems');setTimeout(function(){var e=document.getElementById('err');if(e){e.open=true;e.scrollIntoView({behavior:'smooth'});}},150);return false;" style="color:var(--gold);text-decoration:underline;">Enterprise Risk Register</a>.</p></div>
+<div class="tb-sub">Job Aids</div>
+<details class="proc-card" id="risk-rating">
+<summary><span class="tb-type">P&times;I</span><span class="proc-card-title">Rating a Risk: Probability &times; Impact</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; REF8007G</p>
+<p class="proc-card-desc">Rate Probability (how likely) and Impact (how significant if it happens), each 1 to 5. Multiply for a score from 1 to 25. Rating lets the PDT compare risks and decide where attention goes first.</p>
+<div class="pi-legend"><span class="lh">High 17&ndash;25</span><span class="lm">Medium 9&ndash;16</span><span class="ll">Low 8 or below</span></div>
+<div style="display:flex;gap:8px;align-items:center;"><div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.1em;color:var(--white-dim);">IMPACT</div><div class="pi-grid" role="img" aria-label="5 by 5 probability times impact grid. Scores 17 to 25 are High, 9 to 16 Medium, 8 or below Low."><div class="pi-ax">5</div><div class="pi-l">5</div><div class="pi-m">10</div><div class="pi-m">15</div><div class="pi-h">20</div><div class="pi-h">25</div><div class="pi-ax">4</div><div class="pi-l">4</div><div class="pi-l">8</div><div class="pi-m">12</div><div class="pi-m">16</div><div class="pi-h">20</div><div class="pi-ax">3</div><div class="pi-l">3</div><div class="pi-l">6</div><div class="pi-m">9</div><div class="pi-m">12</div><div class="pi-m">15</div><div class="pi-ax">2</div><div class="pi-l">2</div><div class="pi-l">4</div><div class="pi-l">6</div><div class="pi-l">8</div><div class="pi-m">10</div><div class="pi-ax">1</div><div class="pi-l">1</div><div class="pi-l">2</div><div class="pi-l">3</div><div class="pi-l">4</div><div class="pi-l">5</div><div></div><div class="pi-ax">1</div><div class="pi-ax">2</div><div class="pi-ax">3</div><div class="pi-ax">4</div><div class="pi-ax">5</div></div></div>
+<div style="font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.1em;color:var(--white-dim);width:388px;max-width:100%;text-align:center;padding-left:52px;box-sizing:border-box;">PROBABILITY</div>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('risk-rating')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile08_RiskNobodyTracked.html"><span class="cf-num">CF08</span>The Risk Nobody Tracked &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="risk-responses">
+<summary><span class="tb-type">RESP</span><span class="proc-card-title">Risk Responses: Threats and Opportunities</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; REF8007G</p>
+<p class="proc-card-desc">A risk is anything uncertain that could affect the project, and uncertainty cuts both ways. Opportunities get the same treatment as threats: identified, rated, owned, and given a response.</p>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Threats (Negative)</div><ul><li><strong>Avoid:</strong> change the plan so the risk cannot occur.</li><li><strong>Transfer:</strong> shift it to a party better able to carry it.</li><li><strong>Mitigate:</strong> reduce its probability or impact.</li><li><strong>Accept:</strong> acknowledge it and take no action unless it occurs.</li></ul></div>
+<div class="tb-box"><div class="tb-box-h">Opportunities (Positive)</div><ul><li><strong>Exploit:</strong> act to make sure it happens.</li><li><strong>Share:</strong> partner with someone better positioned to capture it.</li><li><strong>Enhance:</strong> increase its probability or the size of the benefit.</li><li><strong>Accept:</strong> take the upside if it happens, without pursuing it.</li></ul></div>
+</div>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('risk-responses')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile08_RiskNobodyTracked.html"><span class="cf-num">CF08</span>The Risk Nobody Tracked &rarr;</a><a class="proc-cf-link" href="CaseFile11_TwoFacesOfRisk.html"><span class="cf-num">CF11</span>Two Faces of Risk &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="risk-signals">
+<summary><span class="tb-type">SIG</span><span class="proc-card-title">Treating Offhand Comments as Signals</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; People Skill</p>
+<p class="proc-card-desc">&ldquo;That vendor is usually late,&rdquo; said in passing, can sound like color commentary. Often it is real institutional knowledge that never makes it into the register until the risk materializes.</p>
+<div class="tb-say">&ldquo;Is that in the Risk Register? If not, let&rsquo;s add it.&rdquo;</div>
+<p class="proc-card-desc" style="margin-top:10px">Point the same attention at good news. &ldquo;That arrived earlier than expected&rdquo; is also a signal. Ask: does this open a door?</p>
+<div class="tb-say">&ldquo;That&rsquo;s earlier than we planned. Is there an opportunity here we should capture?&rdquo;</div>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('risk-signals')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile08_RiskNobodyTracked.html"><span class="cf-num">CF08</span>The Risk Nobody Tracked &rarr;</a><a class="proc-cf-link" href="CaseFile11_TwoFacesOfRisk.html"><span class="cf-num">CF11</span>Two Faces of Risk &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Worksheet</div>
+<details class="proc-card" id="risk-register">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">Risk Register Worksheet</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Practice Template &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Score and Rating calculate as you type. The Response list changes with the Type: threat responses or opportunity responses. Sort to put the highest scores first. Use this for practice and PDT discussion. The Enterprise Risk Register remains the official record.</p>
+<div class="tb-sheet" data-sheet="risk"></div>
+<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile08_RiskNobodyTracked.html"><span class="cf-num">CF08</span>The Risk Nobody Tracked &rarr;</a><a class="proc-cf-link" href="CaseFile11_TwoFacesOfRisk.html"><span class="cf-num">CF11</span>Two Faces of Risk &rarr;</a></div>
+</div>
+</details>
+</div>
+</details>
+
+
 <details class="tb-folder" id="contracting-funding">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#36;</span><span class="tb-folder-text"><span class="tb-folder-title">Contracting &amp; Funding</span><span class="tb-folder-desc">Working with the KO, color of money, and appropriations</span></span><span class="tb-count">2 items</span></summary>
 <div class="tb-folder-body">
@@ -586,6 +808,57 @@ body.light-mode .sbi-do{color:#2E6B2E;}body.light-mode .sbi-dont{color:#8B1A1A;}
 </details>
 </div>
 </details>
+<details class="tb-folder" id="closeout">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#10004;</span><span class="tb-folder-text"><span class="tb-folder-title">Closeout &amp; Lessons Learned</span><span class="tb-folder-desc">After Action Reviews and writing lessons the next PDT can use</span></span><span class="tb-count">3 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>PROC4000 closeout includes capturing lessons learned,</strong> and the After Action Review is the structured way to do it while the PDT is still together and memories are fresh. The goal is a record the next PDT can learn from, not a record of who did what.</p></div>
+<div class="tb-sub">Job Aids</div>
+<details class="proc-card" id="aar-guide">
+<summary><span class="tb-type">AAR</span><span class="proc-card-title">Running an After Action Review</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; PROC4000</p>
+<p class="proc-card-desc">Structure matters as much as content. Starting with &ldquo;what went wrong&rdquo; sets a defensive tone before anyone can name what worked. Ask in this order:</p>
+<ol class="tb-steps">
+<li><strong>What went well?</strong> So it can be repeated.</li>
+<li><strong>What did not go well?</strong> So it can be improved.</li>
+<li><strong>What would we do differently?</strong> The recommendation for the next PDT.</li>
+</ol>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Before</div><ul><li>Schedule it before the PDT disperses.</li><li>Walk the project by phase: Initiation, Planning, Execution, Closeout.</li><li>Set the ground rule: we discuss the process, not the person.</li></ul></div>
+<div class="tb-box"><div class="tb-box-h">After</div><ul><li>Write each lesson so a stranger could act on it.</li><li>Record it in the lessons learned system your program uses.</li><li>Share the recommendations with whoever leads the next project.</li></ul></div>
+</div>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('aar-guide')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="process-not-person">
+<summary><span class="tb-type">P&ne;P</span><span class="proc-card-title">Honest Without Being Personal</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Writing the Lesson</p>
+<p class="proc-card-desc">Real things happen on every project. Capturing them honestly does not require naming who was &ldquo;responsible.&rdquo;</p>
+<div class="tb-box-h" style="margin-top:6px">Person-Focused (Avoid)</div>
+<div class="tb-say">&ldquo;The scheduler didn&rsquo;t flag the workload problem, and it hurt the deliverables.&rdquo;</div>
+<div class="tb-box-h" style="margin-top:12px">Process-Focused (Use)</div>
+<div class="tb-say">&ldquo;A workload conflict identified early was not formally escalated, which later affected deliverable quality. The PDT addressed it once surfaced and recommends formal escalation at first mention going forward.&rdquo;</div>
+<p class="tb-fine">Test: would the next PDT know what to do differently after reading it?</p>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('process-not-person')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Worksheet</div>
+<details class="proc-card" id="lessons-learned">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">Lessons Learned Worksheet</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Capture lessons by phase and category. Sort into AAR order: went well, did not go well, do differently.</p>
+<div class="tb-sheet" data-sheet="lessons"></div>
+<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
+</div>
+</details>
+</div>
+</details>
+
 <details class="tb-folder" id="cliftonstrengths">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#9733;</span><span class="tb-folder-text"><span class="tb-folder-title">CliftonStrengths</span><span class="tb-folder-desc">Debrief handout, Gallup video, audio, team deck, and 7 worksheets</span></span><span class="tb-count">11 items</span></summary>
 <div class="tb-folder-body">
@@ -889,5 +1162,6 @@ openFromHash();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();
 })();
 </script>
+<script src="toolbelt-tools.js"></script>
 </body>
 </html>
