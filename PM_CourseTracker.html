@@ -127,6 +127,11 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
 .member-theme-pill.d-EX{background:#F8EEEE;border-color:#D0A0A0;}
 .group-diversity-bar{padding:6px 12px;background:#FAFAF8;font-size:.72rem;color:#888;display:flex;gap:6px;align-items:center;border-top:1px solid #EEE;}
 .div-label{font-weight:600;color:#555;}
+.member-lead{font-weight:400;font-size:.68rem;color:#777;margin-left:6px;white-space:nowrap;}
+.member-lead .domain-dot{width:8px;height:8px;margin-right:4px;vertical-align:0;}
+.group-slide-row{display:flex;gap:6px;padding:8px 12px;border-top:1px solid #EEE;background:#fff;}
+.gs-btn{font-size:.7rem;padding:4px 10px;border:1px solid var(--dark,#1B2A3A);background:var(--dark,#1B2A3A);color:#fff;border-radius:3px;cursor:pointer;}
+.gs-btn.gs-ghost{background:#fff;color:var(--dark,#1B2A3A);}
 .groups-no-data{text-align:center;padding:30px;color:var(--gray-dk);font-size:.85rem;}
 .groups-no-data p{margin-top:8px;line-height:1.6;}
 /* TEST RESULTS TAB */
@@ -232,6 +237,10 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
       </select>
       <button class="btn-navy" onclick="shuffleGroups()" style="font-size:.75rem;padding:6px 14px;">&#8635; Re-shuffle</button>
       <button class="btn-gold" onclick="copyGroupsText()" style="font-size:.75rem;padding:6px 14px;">&#128203; Copy for Email</button>
+      <span style="flex-basis:100%;height:0"></span>
+      <span style="font-size:.8rem;color:var(--gray-dk);">Slides for your deck:</span>
+      <button class="btn-navy" onclick="gsCopyOverview(this)" style="font-size:.75rem;padding:6px 14px;" title="Copy an overview of all groups, then paste into PowerPoint">Copy Overview Slide</button>
+      <button class="btn-gold" onclick="gsDownloadAll(this)" style="font-size:.75rem;padding:6px 14px;" title="Overview plus one slide per group, as PNG images in a .zip">Download All Slides (.zip)</button>
     </div>
     <div id="groups-content"><div class="loading">Select a cohort to load data.</div></div>
   </div>
@@ -737,6 +746,29 @@ const DOMAIN_MAP = {
 const DOMAIN_LABEL = {ST:'Strategic Thinking',RB:'Relationship Building',IN:'Influencing',EX:'Executing'};
 
 let currentGroupAssignment = null; // cached so re-render doesn't re-shuffle
+window.gsData = () => ({ groups: currentGroupAssignment, map: DOMAIN_MAP, cohort: currentCohort });
+
+// Saved group assignment per cohort + group size, so a page reload does not reshuffle
+// groups after instructors have announced them or pulled slides.
+function groupsKey(size){ return 'pm-groups-' + (currentCohort||'') + '-' + size; }
+function saveGroups(size){
+  try { localStorage.setItem(groupsKey(size), JSON.stringify(currentGroupAssignment.map(g => g.map(m => m.name.trim().toLowerCase())))); } catch(e){}
+}
+function restoreGroups(learners, size){
+  let saved; try { saved = JSON.parse(localStorage.getItem(groupsKey(size))||'null'); } catch(e){ saved = null; }
+  if (!Array.isArray(saved) || !saved.length) return null;
+  const byName = {}; learners.forEach(l => byName[l.name.trim().toLowerCase()] = l);
+  const used = new Set();
+  const groups = saved.map(g => g.map(n => { const l = byName[n]; if (l && !used.has(n)) { used.add(n); return l; } return null; }).filter(Boolean));
+  if (!groups.some(g => g.length)) return null;
+  // New registrants since the save: add each to the group that gains the most diversity.
+  learners.filter(l => !used.has(l.name.trim().toLowerCase())).forEach(l => {
+    let best = 0, bestScore = -1;
+    groups.forEach((g,i) => { const gain = diversityScore([...g,l]) - diversityScore(g); if (gain > bestScore || (gain === bestScore && g.length < groups[best].length)) { best = i; bestScore = gain; } });
+    groups[best].push(l);
+  });
+  return groups.filter(g => g.length);
+}
 
 function getLearnersWithThemes() {
   // Pull from REGISTRATION rows first; fall back to CF responses for learners with no reg row
@@ -814,6 +846,8 @@ function buildGroups(learners, targetSize) {
 }
 
 function shuffleGroups() {
+  if (!confirm('Re-shuffle creates new groups and replaces the saved groups for this cohort. Continue?')) return;
+  try { localStorage.removeItem(groupsKey(parseInt(document.getElementById('group-size').value) || 5)); } catch(e){}
   currentGroupAssignment = null; // force rebuild
   renderGroups();
 }
@@ -829,7 +863,8 @@ function renderGroups() {
 
   const targetSize = parseInt(document.getElementById('group-size').value) || 5;
   if (!currentGroupAssignment) {
-    currentGroupAssignment = buildGroups(learners, targetSize);
+    currentGroupAssignment = restoreGroups(learners, targetSize) || buildGroups(learners, targetSize);
+    saveGroups(targetSize);
   }
 
   let html = '<div class="groups-grid">';
@@ -853,9 +888,10 @@ function renderGroups() {
             return `<span class="member-theme-pill d-${d}">${t}</span>`;
           }).join('')
         : '<span style="color:#aaa;font-size:.72rem;">No themes on file</span>';
+      const ld = window.gsLeadDomain ? gsLeadDomain(m) : null;
       html += `<div class="group-member">
         <div>
-          <div class="member-name">${escHtml(m.name)}</div>
+          <div class="member-name">${escHtml(m.name)}${ld ? ` <span class="member-lead"><span class="domain-dot d-${ld}"></span>Leads with ${DOMAIN_LABEL[ld]}</span>` : ''}</div>
           <div class="member-themes">${pillsHtml}</div>
         </div>
       </div>`;
@@ -866,12 +902,13 @@ function renderGroups() {
     html += `<div class="group-diversity-bar">
       <span class="div-label">${divScore}/4 domains:</span>
       <span>${divText||'None on file'}</span>
-    </div>`;
+    </div>
+    <div class="group-slide-row"><button class="gs-btn" onclick="gsCopyGroup(${gi},this)" title="Copy this group's slide, then paste into PowerPoint">Copy Slide</button><button class="gs-btn gs-ghost" onclick="gsDownloadGroup(${gi})">Download PNG</button></div>`;
     html += '</div>';
   });
 
   html += '</div>';
-  html += `<p style="font-size:.72rem;color:#999;margin-top:12px;">Groups built to maximize CliftonStrengths domain diversity. Click Re-shuffle for a different arrangement. ${learners.length} participants, ${currentGroupAssignment.length} groups.</p>`;
+  html += `<p style="font-size:.72rem;color:#999;margin-top:12px;">Groups are built to maximize CliftonStrengths domain diversity and saved for this cohort, so reloading keeps the same groups. Re-shuffle creates new ones. Copy Slide pastes a 16:9 image straight into PowerPoint. ${learners.length} participants, ${currentGroupAssignment.length} groups.</p>`;
   container.innerHTML = html;
 }
 
@@ -1357,5 +1394,6 @@ function trMissChart(rows,qs){
 // ── BOOT ──────────────────────────────────────────────────────────────────────
 init().then(() => loadCohortPasswords()).catch(() => loadCohortPasswords());
 </script>
+<script src="group-slides.js"></script>
 </body>
 </html>
