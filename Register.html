@@ -107,12 +107,13 @@ footer{margin-top:auto;padding:16px 28px;border-top:1px solid var(--border);disp
       <button class="path-btn" id="btn-selfpaced" onclick="setPath('selfpaced')">Self-Paced Learner</button>
     </div>
 
-    <div id="note-prospect" class="path-note">Your instructor will provide a cohort code. Enter it below so your responses are linked to your class section and your instructor can build learning groups before Day 1. <strong>Your Gallup CliftonStrengths results are required</strong> -- you must have completed the assessment before registering. If you have not yet taken the assessment, contact your instructor.</div>
+    <div id="note-prospect" class="path-note">Your instructor will provide a cohort code. Select it below so your responses are linked to your class section and your instructor can build learning groups before Day 1. <strong>Your Gallup CliftonStrengths results are required</strong> -- you must have completed the assessment before registering. If you have not yet taken the assessment, contact your instructor.</div>
     <div id="note-selfpaced" class="path-note" style="display:none;">No cohort code needed. Complete the course at your own pace as a refresher or independent study. CliftonStrengths results are optional on this pathway -- select N/A if you do not have them.</div>
 
     <div class="field-group" id="cohort-field">
       <label class="field-label">Cohort Code <span class="required-mark">*</span></label>
-      <input class="text-input" id="cohort-input" type="text" maxlength="30" placeholder="e.g. USACE2700" autocomplete="off" spellcheck="false"/>
+      <select class="theme-select" id="cohort-input" style="width:100%"><option value="">Loading cohorts&hellip;</option></select>
+      <div id="cohort-help" class="path-note" style="display:none;margin-top:8px;"></div>
     </div>
 
     <div class="field-group">
@@ -223,7 +224,7 @@ function submitReg(){
   var t1=document.getElementById('theme-1').value;
 
   if(!name){showStatus('Please enter your name.','error');return;}
-  if(currentPath==='prospect'&&!cohortCode){showStatus('Please enter your cohort code.','error');return;}
+  if(currentPath==='prospect'&&!cohortCode){showStatus('Please select your cohort.','error');return;}
 
   var themes=[];
   for(var i=1;i<=5;i++){
@@ -294,13 +295,37 @@ function toggleTheme(){
 
 buildThemeGrid('prospect');
 
+// Cohort dropdown: list the cohorts set up in Supabase
+function loadCohortList(){
+  var sel=document.getElementById('cohort-input'),help=document.getElementById('cohort-help');
+  function fallback(msg){
+    var inp=document.createElement('input');inp.className='text-input';inp.id='cohort-input';inp.type='text';inp.maxLength=30;
+    inp.placeholder='e.g. USACE2700';inp.autocomplete='off';inp.spellcheck=false;if(window.__savedCohort)inp.value=window.__savedCohort;
+    sel.replaceWith(inp);help.textContent=msg;help.style.display='block';
+  }
+  fetch(SB_URL+'/rest/v1/cohorts?select=code,name&order=created_at.desc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(rows){
+      rows=(rows||[]).filter(function(c){return c.code;});
+      if(!rows.length){fallback('No cohorts are listed yet. Type the cohort code your instructor gave you.');return;}
+      var h='<option value="">Select your cohort</option>';
+      rows.forEach(function(c){var code=String(c.code).toUpperCase().replace(/</g,'&lt;'),nm=c.name?String(c.name).replace(/</g,'&lt;'):'';
+        h+='<option value="'+code+'">'+code+(nm&&nm.toUpperCase()!==code?' · '+nm:'')+'</option>';});
+      sel.innerHTML=h;
+      var saved=window.__savedCohort;
+      if(saved){if(!rows.some(function(c){return String(c.code).toUpperCase()===saved;})){var o=document.createElement('option');o.value=saved;o.textContent=saved;sel.appendChild(o);}sel.value=saved;}
+      help.textContent='Do not see your cohort? Check with your instructor before registering.';help.style.display='block';
+    })
+    .catch(function(){fallback('The cohort list could not be loaded. Type the cohort code your instructor gave you.');});
+}
+
 // Pre-fill if already registered
 (function(){
   var p=getProfile();
   if(p&&p.name){
     document.getElementById('name-input').value=p.name;
     if(p.cohortCode&&p.cohortCode!=='SELF-PACED'){
-      document.getElementById('cohort-input').value=p.cohortCode;
+      window.__savedCohort=p.cohortCode;
       setPath('prospect'); // also rebuilds grid
     } else if(p.cohortCode==='SELF-PACED'){
       setPath('selfpaced'); // also rebuilds grid
@@ -314,6 +339,7 @@ buildThemeGrid('prospect');
   }
   try{if(localStorage.getItem('pm-course-theme')==='dark'){document.body.classList.remove('light-mode');document.getElementById('theme-toggle').innerHTML='&#9788; Light';}}catch(e){}
 })();
+loadCohortList();
 </script>
 </body>
 </html>
