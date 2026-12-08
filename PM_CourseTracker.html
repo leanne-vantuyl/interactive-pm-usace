@@ -254,6 +254,12 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
     <div class="section-hdr">COHORT PASSWORDS</div>
     <div class="export-card">
       <p>Each cohort needs separate passwords for the pre-test and post-test. Add them below, then share each one with participants at the right time. Deactivating a password prevents new submissions but does not affect data already collected.</p>
+      <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">View Passwords For</div>
+          <select id="pw-filter" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:260px;background:#fff;" onchange="renderPwTable()"><option value="">Loading cohorts&hellip;</option></select>
+        </div>
+      </div>
       <div id="pw-list" style="margin-bottom:16px;"><span style="font-size:.8rem;color:var(--gray-dk);">Loading&hellip;</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:4px;">
         <div>
@@ -736,7 +742,7 @@ function showTab(name) {
   const names = ['decisions','kc','prepost','groups','passwords','testresults','export'];
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
   names.forEach(n=>document.getElementById('tab-'+n).style.display=n===name?'':'none');
-  if (name === 'passwords' || name === 'export') { loadCohortPasswords(); loadPwCohortSelect(); }
+  if (name === 'passwords' || name === 'export') { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); }
   else if (name === 'testresults') renderTestResults();
   else if (currentCohort) renderAll();
 }
@@ -998,27 +1004,53 @@ function updatePwPreview() {
 // USACE2700 is Leanne's own test cohort -- excluded here so it can't be picked by accident,
 // but it still appears in the main cohort selector above and keeps its own Supabase row.
 const PW_HIDDEN_COHORTS = ['USACE2700'];
+const MON = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+function pwStartOf(c) {
+  const m = /(\d{1,2})(?:\s*-\s*\d{1,2})?\s+([A-Za-z]+)\s+(\d{4})/.exec(c.name || '');
+  if (!m || MON[m[2].toLowerCase()] === undefined) return Infinity;
+  return new Date(+m[3], MON[m[2].toLowerCase()], +m[1]).getTime();
+}
+function pwCohortLabel(c) {
+  const code = String(c.code).toUpperCase();
+  const label = c.name && c.name.toUpperCase() !== code ? `${code} \u00b7 ${c.name}` : code;
+  return { code, label };
+}
+
+let PW_COHORTS = [];   // cached cohorts table rows, for both selects below
+let PW_ROWS = [];      // cached cohort_passwords rows, re-filtered without refetching
+
 async function loadPwCohortSelect() {
   const sel = document.getElementById('pw-cohort');
   try {
-    const rows = await sbGet('cohorts', '?select=code,name&order=created_at.desc');
-    const visible = (rows || []).filter(c => c.code && !PW_HIDDEN_COHORTS.includes(String(c.code).toUpperCase()));
-    const MON = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
-    function startOf(c) {
-      const m = /(\d{1,2})(?:\s*-\s*\d{1,2})?\s+([A-Za-z]+)\s+(\d{4})/.exec(c.name || '');
-      if (!m || MON[m[2].toLowerCase()] === undefined) return Infinity;
-      return new Date(+m[3], MON[m[2].toLowerCase()], +m[1]).getTime();
-    }
-    visible.sort((a, b) => { const d = startOf(a) - startOf(b); return d !== 0 ? d : String(a.code).localeCompare(String(b.code)); });
+    if (!PW_COHORTS.length) PW_COHORTS = await sbGet('cohorts', '?select=code,name&order=created_at.desc');
+    const visible = (PW_COHORTS || []).filter(c => c.code && !PW_HIDDEN_COHORTS.includes(String(c.code).toUpperCase()));
+    visible.sort((a, b) => { const d = pwStartOf(a) - pwStartOf(b); return d !== 0 ? d : String(a.code).localeCompare(String(b.code)); });
     if (!visible.length) {
       sel.innerHTML = '<option value="">No cohorts yet -- add one above</option>';
       return;
     }
     sel.innerHTML = '<option value="">Select a cohort</option>' + visible.map(c => {
-      const code = String(c.code).toUpperCase();
-      const label = c.name && c.name.toUpperCase() !== code ? `${code} \u00b7 ${c.name}` : code;
+      const { code, label } = pwCohortLabel(c);
       return `<option value="${code}">${label}</option>`;
     }).join('');
+  } catch (e) {
+    sel.innerHTML = '<option value="">Could not load cohorts</option>';
+  }
+}
+
+// Filter dropdown above the password table. Unlike the add-form cohort picker,
+// this one includes USACE2700 -- it's a read view, not an assignment list, and
+// Leanne still needs to find her own test passwords here.
+async function loadPwFilterSelect() {
+  const sel = document.getElementById('pw-filter');
+  try {
+    if (!PW_COHORTS.length) PW_COHORTS = await sbGet('cohorts', '?select=code,name&order=created_at.desc');
+    const all = (PW_COHORTS || []).filter(c => c.code).slice();
+    all.sort((a, b) => { const d = pwStartOf(a) - pwStartOf(b); return d !== 0 ? d : String(a.code).localeCompare(String(b.code)); });
+    sel.innerHTML = '<option value="">Select a cohort&hellip;</option>' + all.map(c => {
+      const { code, label } = pwCohortLabel(c);
+      return `<option value="${code}">${label}</option>`;
+    }).join('') + '<option value="__ALL__">All cohorts (full list)</option>';
   } catch (e) {
     sel.innerHTML = '<option value="">Could not load cohorts</option>';
   }
@@ -1028,39 +1060,65 @@ async function loadCohortPasswords() {
   const el = document.getElementById('pw-list');
   if (!el) return;
   try {
-    const rows = await sbGet('cohort_passwords', '?select=id,cohort_code,test_type,password_hash,password_plain,active,notes,created_at&order=created_at.desc');
-    if (!rows.length) {
-      el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">No passwords set yet. Add one below.</p>';
-      return;
-    }
-    let html = '<table class="pw-table"><thead><tr>'
-      + '<th>Cohort Code</th><th>Test</th><th>Password</th><th>Status</th><th>Notes</th><th>Created</th><th></th>'
-      + '</tr></thead><tbody>';
-    rows.forEach(r => {
-      const inactive = !r.active;
-      const created = r.created_at ? r.created_at.slice(0,10) : '';
-      const testLabel = r.test_type === 'post'
-        ? '<span style="color:#5A4010;font-size:.75rem;font-weight:700;">POST</span>'
-        : '<span style="color:#1A4A10;font-size:.75rem;font-weight:700;">PRE</span>';
-      html += `<tr class="${inactive?'inactive':''}">
-        <td style="font-weight:700;font-family:Cambria,serif;letter-spacing:.06em;">${r.cohort_code}</td>
-        <td>${testLabel}</td>
-        <td style="font-family:monospace;font-size:.85rem;font-weight:700;">${r.password_plain ? r.password_plain : '<span style="color:var(--gray-dk);font-weight:400;font-style:italic;">set before password display was added</span>'}</td>
-        <td>${inactive
-          ? '<span style="color:var(--red);font-size:.75rem;font-weight:700;">INACTIVE</span>'
-          : '<span style="color:var(--green);font-size:.75rem;font-weight:700;">ACTIVE</span>'}</td>
-        <td style="color:var(--gray-dk);font-size:.8rem;">${r.notes||''}</td>
-        <td style="color:var(--gray-dk);font-size:.78rem;">${created}</td>
-        <td>${inactive
-          ? `<button class="btn-sm btn-react" onclick="setPwActive(${r.id},true)">Reactivate</button>`
-          : `<button class="btn-sm btn-deact" onclick="setPwActive(${r.id},false)">Deactivate</button>`}</td>
-      </tr>`;
-    });
-    html += '</tbody></table>';
-    el.innerHTML = html;
+    PW_ROWS = await sbGet('cohort_passwords', '?select=id,cohort_code,test_type,password_hash,password_plain,active,notes,created_at&order=created_at.desc');
+    renderPwTable();
   } catch(e) {
     el.innerHTML = '<p style="font-size:.8rem;color:var(--red);">Could not load passwords. The cohort_passwords table may not exist yet -- run the setup SQL first.</p>';
   }
+}
+
+function renderPwTable() {
+  const el = document.getElementById('pw-list');
+  if (!el) return;
+  if (!PW_ROWS.length) {
+    el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">No passwords set yet. Add one below.</p>';
+    return;
+  }
+  const filterEl = document.getElementById('pw-filter');
+  const filter = filterEl ? filterEl.value : '';
+  if (!filter) {
+    el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">Select a cohort above to see its pre-test and post-test passwords.</p>';
+    return;
+  }
+  const rows = filter === '__ALL__' ? PW_ROWS : PW_ROWS.filter(r => String(r.cohort_code).toUpperCase() === filter);
+  if (!rows.length) {
+    el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">No passwords set yet for this cohort. Add one below.</p>';
+    return;
+  }
+  // Within one cohort: PRE before POST, active before inactive, most recent first within each.
+  if (filter !== '__ALL__') {
+    rows.sort((a, b) => {
+      if (a.test_type !== b.test_type) return a.test_type === 'post' ? 1 : -1;
+      if (!!a.active !== !!b.active) return a.active ? -1 : 1;
+      return (b.created_at||'').localeCompare(a.created_at||'');
+    });
+  }
+  let html = '<table class="pw-table"><thead><tr>'
+    + (filter === '__ALL__' ? '<th>Cohort Code</th>' : '')
+    + '<th>Test</th><th>Password</th><th>Status</th><th>Notes</th><th>Created</th><th></th>'
+    + '</tr></thead><tbody>';
+  rows.forEach(r => {
+    const inactive = !r.active;
+    const created = r.created_at ? r.created_at.slice(0,10) : '';
+    const testLabel = r.test_type === 'post'
+      ? '<span style="color:#5A4010;font-size:.75rem;font-weight:700;">POST</span>'
+      : '<span style="color:#1A4A10;font-size:.75rem;font-weight:700;">PRE</span>';
+    html += `<tr class="${inactive?'inactive':''}">
+      ${filter === '__ALL__' ? `<td style="font-weight:700;font-family:Cambria,serif;letter-spacing:.06em;">${r.cohort_code}</td>` : ''}
+      <td>${testLabel}</td>
+      <td style="font-family:monospace;font-size:.85rem;font-weight:700;">${r.password_plain ? r.password_plain : '<span style="color:var(--gray-dk);font-weight:400;font-style:italic;">set before password display was added</span>'}</td>
+      <td>${inactive
+        ? '<span style="color:var(--red);font-size:.75rem;font-weight:700;">INACTIVE</span>'
+        : '<span style="color:var(--green);font-size:.75rem;font-weight:700;">ACTIVE</span>'}</td>
+      <td style="color:var(--gray-dk);font-size:.8rem;">${r.notes||''}</td>
+      <td style="color:var(--gray-dk);font-size:.78rem;">${created}</td>
+      <td>${inactive
+        ? `<button class="btn-sm btn-react" onclick="setPwActive(${r.id},true)">Reactivate</button>`
+        : `<button class="btn-sm btn-deact" onclick="setPwActive(${r.id},false)">Deactivate</button>`}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
 }
 
 async function addCohortPassword() {
@@ -1077,6 +1135,8 @@ async function addCohortPassword() {
     document.getElementById('pw-cohort').selectedIndex = 0;
     document.getElementById('pw-plain').value  = '';
     document.getElementById('pw-hash-preview').value = '';
+    const filterEl = document.getElementById('pw-filter');
+    if (filterEl && !filterEl.value) filterEl.value = cohort;  // jump straight to what was just added
     await loadCohortPasswords();
   } catch(e) {
     errEl.textContent = 'Could not save password: ' + e.message;
@@ -1433,7 +1493,7 @@ function trMissChart(rows,qs){
 }
 
 // ── BOOT ──────────────────────────────────────────────────────────────────────
-init().then(() => { loadCohortPasswords(); loadPwCohortSelect(); }).catch(() => { loadCohortPasswords(); loadPwCohortSelect(); });
+init().then(() => { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); }).catch(() => { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); });
 </script>
 <script src="group-slides.js"></script>
 </body>
