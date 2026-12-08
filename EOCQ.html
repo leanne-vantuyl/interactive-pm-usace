@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End-of-Course Questionnaire | Interactive PM in USACE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C8A84B;--gold-light:#E2C97E;--gold-dim:#8B7235;--army-dark:#1A1F14;--army-mid:#252D1C;--army-green:#3D5229;--white:#F5F2EB;--white-dim:#C8C4B8;--accent:#7BA05B;--danger:#C0392B;--warn:#D4A017;--border:rgba(200,168,75,0.2);--border-strong:rgba(200,168,75,0.5);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{background:var(--army-dark);color:var(--white);font-family:'Inter',sans-serif;font-weight:400;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(61,82,41,0.3) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(37,45,28,0.4) 0%,transparent 60%);pointer-events:none;z-index:0;}
+body.light-mode::before{display:none !important;}
+body.light-mode{background:#FFFFFF !important;color:#111111;--army-dark:#FFFFFF;--army-mid:#E8E4D9;--white:#111111;--white-dim:#222222;--gold:#5A4010;--gold-light:#3A2A08;--gold-dim:#5A4010;--border:rgba(90,64,16,0.4);--border-strong:rgba(90,64,16,0.7);--accent:#1A4A10;--warn:#8B3A00;--danger:#7A1A1A;}
+header{border-bottom:1px solid var(--border);padding:14px 0;position:sticky;top:0;background:rgba(26,31,20,0.97);backdrop-filter:blur(12px);z-index:200;}
+body.light-mode header{background:#FFFFFF;border-bottom:2px solid #5A4010;}
+.header-inner{max-width:860px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo-block{display:flex;align-items:center;gap:12px;}
+.logo-seal{width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:0.625rem;color:var(--gold);flex-shrink:0;}
+body.light-mode .logo-seal{border-color:#5A4010;color:#5A4010;}
+.logo-primary{font-family:'DM Serif Display',serif;font-size:0.875rem;color:var(--white);}
+.logo-sub{font-size:0.5625rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+.theme-toggle{background:transparent;border:1px solid var(--border);color:var(--white-dim);font-family:'DM Mono',monospace;font-size:0.5625rem;padding:6px 11px;cursor:pointer;}
+body.light-mode .theme-toggle{background:#E8E4D9;border:2px solid #5A4010;color:#111111;font-weight:700;}
+.case-quicknav{background:rgba(26,31,20,0.97);border-bottom:1px solid var(--border);position:sticky;top:57px;z-index:190;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;}
+.case-quicknav-inner{display:flex;align-items:center;gap:4px;padding:7px 24px;max-width:1100px;margin:0 auto;}
+.cqn-link{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.05em;color:var(--white-dim);border:1px solid var(--border);padding:5px 9px;text-decoration:none;flex-shrink:0;transition:all .15s;}
+.cqn-link:hover{border-color:var(--gold-dim);color:var(--white);}
+.cqn-link.current{background:var(--gold);color:var(--army-dark);border-color:var(--gold);font-weight:700;}
+.cqn-sep{color:var(--border-strong);padding:0 2px;}
+body.light-mode .case-quicknav{background:#FFFFFF;border-bottom:2px solid #5A4010;}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+#gate-screen{max-width:480px;margin:0 auto;}
+.gate-card{background:var(--army-mid);border:1px solid var(--border-strong);padding:36px 32px;margin-top:40px;}
+.gate-eyebrow{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+.gate-title{font-family:'DM Serif Display',serif;font-size:1.75rem;color:var(--white);margin-bottom:12px;}
+.gate-sub{font-size:0.875rem;color:var(--white-dim);line-height:1.6;margin-bottom:28px;}
+.gate-label{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.12em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:8px;display:block;}
+.gate-input{width:100%;background:rgba(26,31,20,.5);border:1px solid var(--border);color:var(--white);font-family:'Inter',sans-serif;font-size:0.875rem;padding:12px 15px;outline:none;margin-bottom:10px;}
+.gate-input:focus{border-color:var(--gold-dim);}
+.gate-btn{width:100%;background:var(--gold);color:var(--army-dark);font-family:'DM Mono',monospace;font-size:0.6875rem;letter-spacing:.1em;font-weight:700;padding:14px;border:none;cursor:pointer;text-transform:uppercase;margin-top:10px;}
+.gate-btn:hover{background:var(--gold-light);}
+.gate-err{font-family:'DM Mono',monospace;font-size:0.5625rem;color:var(--danger);letter-spacing:.05em;margin-top:8px;min-height:16px;}
+body.light-mode .gate-card{background:#E8E4D9;border-color:#5A4010;}
+body.light-mode .gate-input{background:#fff;border:1px solid #5A4010;color:#111;}
+.section-header{margin-bottom:28px;}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:0.5625rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,4vw,2.25rem);color:var(--white);line-height:1.2;margin-bottom:10px;}
+.section-sub{font-size:0.875rem;color:var(--white-dim);line-height:1.6;}
+.scale-legend{display:flex;flex-wrap:wrap;gap:4px 18px;background:rgba(200,168,75,.06);border:1px solid var(--border);padding:12px 16px;margin:18px 0 32px;font-family:'DM Mono',monospace;font-size:0.6875rem;color:var(--white-dim);}
+.scale-legend b{color:var(--gold);}
+.subsection-title{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--gold-light);margin:36px 0 6px;padding-top:20px;border-top:1px solid var(--border);}
+.subsection-title:first-of-type{border-top:none;padding-top:0;margin-top:0;}
+.subsection-sub{font-size:0.8125rem;color:var(--white-dim);line-height:1.6;margin-bottom:18px;}
+.likert-item{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.likert-num{font-family:'DM Mono',monospace;font-size:0.5rem;color:var(--gold-dim);letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase;}
+.likert-text{font-size:0.9375rem;line-height:1.55;color:var(--white);margin-bottom:12px;}
+.scale-row{display:flex;gap:8px;}
+.scale-btn{flex:1;max-width:64px;background:rgba(26,31,20,.4);border:1px solid var(--border);color:var(--white-dim);font-family:'DM Mono',monospace;font-size:0.9375rem;font-weight:700;padding:11px 0;cursor:pointer;transition:all .15s;}
+.scale-btn:hover{border-color:var(--gold-dim);color:var(--white);}
+.scale-btn.selected{border-color:var(--gold);background:var(--gold);color:var(--army-dark);}
+body.light-mode .scale-btn{background:#fff;border-color:rgba(90,64,16,0.3);color:#111;}
+body.light-mode .scale-btn.selected{background:#5A4010;border-color:#5A4010;color:#fff;}
+.text-item{margin-bottom:22px;}
+.text-label{font-size:0.9375rem;line-height:1.55;color:var(--white);margin-bottom:10px;}
+.text-label .req{color:var(--danger);}
+.text-hint{font-family:'DM Mono',monospace;font-size:0.6875rem;color:var(--gold-dim);margin-bottom:8px;}
+.text-input,textarea.text-input{width:100%;background:rgba(26,31,20,.4);border:1px solid var(--border);color:var(--white);font-family:'Inter',sans-serif;font-size:0.875rem;padding:12px 15px;outline:none;}
+.text-input:focus{border-color:var(--gold-dim);}
+textarea.text-input{min-height:90px;resize:vertical;}
+body.light-mode .text-input{background:#fff;border:1px solid rgba(90,64,16,0.3);color:#111;}
+.submit-row{margin-top:36px;}
+.submit-err{font-family:'DM Mono',monospace;font-size:0.6875rem;color:var(--danger);margin-bottom:14px;min-height:16px;}
+.submit-btn{width:100%;background:var(--gold);color:var(--army-dark);font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:.1em;font-weight:700;padding:16px;border:none;cursor:pointer;text-transform:uppercase;}
+.submit-btn:hover{background:var(--gold-light);}
+#complete-screen{display:none;text-align:center;padding:60px 0;}
+.complete-icon{font-size:3rem;margin-bottom:24px;}
+.complete-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--gold);margin-bottom:12px;}
+.complete-sub{font-size:0.9375rem;color:var(--white-dim);line-height:1.6;max-width:480px;margin:0 auto 32px;}
+.complete-link{display:inline-block;font-family:'DM Mono',monospace;font-size:0.6875rem;letter-spacing:.1em;padding:13px 28px;background:var(--gold);color:var(--army-dark);text-decoration:none;font-weight:700;text-transform:uppercase;}
+.complete-link:hover{background:var(--gold-light);}
+</style>
+</head>
+<body class="light-mode">
+
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-seal">PM</div>
+      <div>
+        <div class="logo-primary">Interactive PM in USACE</div>
+        <div class="logo-sub">End-of-Course Questionnaire &middot; PROSPECT 355</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">&#9790; Dark</button>
+    </div>
+  </div>
+</header>
+
+<nav class="case-quicknav"><div class="case-quicknav-inner"><a href="index.html" class="cqn-link">Home</a><span class="cqn-sep">&middot;</span><a href="PreTest.html" class="cqn-link">Pre-Test</a><a href="PostTest.html" class="cqn-link">Post-Test</a><a href="EOCQ.html" class="cqn-link current">EOCQ</a></div></nav>
+
+<main>
+  <!-- GATE SCREEN -->
+  <div id="gate-screen">
+    <div class="gate-card">
+      <div class="gate-eyebrow">PROSPECT 355 &middot; End-of-Course Questionnaire</div>
+      <div class="gate-title">Course Feedback</div>
+      <div class="gate-sub">This questionnaire is anonymous &mdash; your name is not collected or tied to your answers. Your responses help USACE improve this course. Your instructor will provide the password.</div>
+      <label class="gate-label" for="gate-password">Cohort Password</label>
+      <input class="gate-input" type="password" id="gate-password" placeholder="Enter password from your instructor" autocomplete="off" onkeydown="if(event.key==='Enter')unlockForm()">
+      <div class="gate-err" id="gate-err"></div>
+      <button class="gate-btn" onclick="unlockForm()">Begin Questionnaire</button>
+    </div>
+  </div>
+
+  <!-- FORM SCREEN -->
+  <div id="form-screen" style="display:none;">
+    <div class="section-header">
+      <div class="section-eyebrow">End-of-Course Questionnaire &middot; PROSPECT 355</div>
+      <div class="section-title">Course Feedback</div>
+      <div class="section-sub">Please consider the entire course as you complete this questionnaire. This is anonymous &mdash; your answers are not tied to your name.</div>
+    </div>
+    <div class="scale-legend">
+      <span><b>1</b> = strongly disagree</span><span><b>2</b> = disagree</span><span><b>3</b> = undecided</span><span><b>4</b> = agree</span><span><b>5</b> = strongly agree</span>
+    </div>
+
+<div class="subsection-title">Course &amp; Instructor</div>
+<div class="likert-item" id="wrap-q02">
+<div class="likert-num">Q1 of 19</div>
+<div class="likert-text">The instructor(s) actively encouraged my input and questions during the course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q02" data-val="1" onclick="selectScale('q02',1,this)">1</button><button type="button" class="scale-btn" data-field="q02" data-val="2" onclick="selectScale('q02',2,this)">2</button><button type="button" class="scale-btn" data-field="q02" data-val="3" onclick="selectScale('q02',3,this)">3</button><button type="button" class="scale-btn" data-field="q02" data-val="4" onclick="selectScale('q02',4,this)">4</button><button type="button" class="scale-btn" data-field="q02" data-val="5" onclick="selectScale('q02',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q03">
+<div class="likert-num">Q2 of 19</div>
+<div class="likert-text">There were positive interactions between the instructor(s) and the students.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q03" data-val="1" onclick="selectScale('q03',1,this)">1</button><button type="button" class="scale-btn" data-field="q03" data-val="2" onclick="selectScale('q03',2,this)">2</button><button type="button" class="scale-btn" data-field="q03" data-val="3" onclick="selectScale('q03',3,this)">3</button><button type="button" class="scale-btn" data-field="q03" data-val="4" onclick="selectScale('q03',4,this)">4</button><button type="button" class="scale-btn" data-field="q03" data-val="5" onclick="selectScale('q03',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q04">
+<div class="likert-num">Q3 of 19</div>
+<div class="likert-text">The instructor(s) related the course content to my job.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q04" data-val="1" onclick="selectScale('q04',1,this)">1</button><button type="button" class="scale-btn" data-field="q04" data-val="2" onclick="selectScale('q04',2,this)">2</button><button type="button" class="scale-btn" data-field="q04" data-val="3" onclick="selectScale('q04',3,this)">3</button><button type="button" class="scale-btn" data-field="q04" data-val="4" onclick="selectScale('q04',4,this)">4</button><button type="button" class="scale-btn" data-field="q04" data-val="5" onclick="selectScale('q04',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q05">
+<div class="likert-num">Q4 of 19</div>
+<div class="likert-text">The instructor(s) encouraged critical thinking and application of advanced concepts.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q05" data-val="1" onclick="selectScale('q05',1,this)">1</button><button type="button" class="scale-btn" data-field="q05" data-val="2" onclick="selectScale('q05',2,this)">2</button><button type="button" class="scale-btn" data-field="q05" data-val="3" onclick="selectScale('q05',3,this)">3</button><button type="button" class="scale-btn" data-field="q05" data-val="4" onclick="selectScale('q05',4,this)">4</button><button type="button" class="scale-btn" data-field="q05" data-val="5" onclick="selectScale('q05',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q06">
+<div class="likert-num">Q5 of 19</div>
+<div class="likert-text">I had meaningful interactions with the instructor(s) in this course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q06" data-val="1" onclick="selectScale('q06',1,this)">1</button><button type="button" class="scale-btn" data-field="q06" data-val="2" onclick="selectScale('q06',2,this)">2</button><button type="button" class="scale-btn" data-field="q06" data-val="3" onclick="selectScale('q06',3,this)">3</button><button type="button" class="scale-btn" data-field="q06" data-val="4" onclick="selectScale('q06',4,this)">4</button><button type="button" class="scale-btn" data-field="q06" data-val="5" onclick="selectScale('q06',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q07">
+<div class="likert-num">Q6 of 19</div>
+<div class="likert-text">The course&rsquo;s learning objectives were easy to understand.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q07" data-val="1" onclick="selectScale('q07',1,this)">1</button><button type="button" class="scale-btn" data-field="q07" data-val="2" onclick="selectScale('q07',2,this)">2</button><button type="button" class="scale-btn" data-field="q07" data-val="3" onclick="selectScale('q07',3,this)">3</button><button type="button" class="scale-btn" data-field="q07" data-val="4" onclick="selectScale('q07',4,this)">4</button><button type="button" class="scale-btn" data-field="q07" data-val="5" onclick="selectScale('q07',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q08">
+<div class="likert-num">Q7 of 19</div>
+<div class="likert-text">The course materials enabled me to meet the learning objectives.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q08" data-val="1" onclick="selectScale('q08',1,this)">1</button><button type="button" class="scale-btn" data-field="q08" data-val="2" onclick="selectScale('q08',2,this)">2</button><button type="button" class="scale-btn" data-field="q08" data-val="3" onclick="selectScale('q08',3,this)">3</button><button type="button" class="scale-btn" data-field="q08" data-val="4" onclick="selectScale('q08',4,this)">4</button><button type="button" class="scale-btn" data-field="q08" data-val="5" onclick="selectScale('q08',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q09">
+<div class="likert-num">Q8 of 19</div>
+<div class="likert-text">Recent developments in the field were discussed and/or presented in the course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q09" data-val="1" onclick="selectScale('q09',1,this)">1</button><button type="button" class="scale-btn" data-field="q09" data-val="2" onclick="selectScale('q09',2,this)">2</button><button type="button" class="scale-btn" data-field="q09" data-val="3" onclick="selectScale('q09',3,this)">3</button><button type="button" class="scale-btn" data-field="q09" data-val="4" onclick="selectScale('q09',4,this)">4</button><button type="button" class="scale-btn" data-field="q09" data-val="5" onclick="selectScale('q09',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q10">
+<div class="likert-num">Q9 of 19</div>
+<div class="likert-text">I will be able to improve the work that I do because of what I learned in this course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q10" data-val="1" onclick="selectScale('q10',1,this)">1</button><button type="button" class="scale-btn" data-field="q10" data-val="2" onclick="selectScale('q10',2,this)">2</button><button type="button" class="scale-btn" data-field="q10" data-val="3" onclick="selectScale('q10',3,this)">3</button><button type="button" class="scale-btn" data-field="q10" data-val="4" onclick="selectScale('q10',4,this)">4</button><button type="button" class="scale-btn" data-field="q10" data-val="5" onclick="selectScale('q10',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q11">
+<div class="likert-num">Q10 of 19</div>
+<div class="likert-text">Course activities kept me engaged during this course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q11" data-val="1" onclick="selectScale('q11',1,this)">1</button><button type="button" class="scale-btn" data-field="q11" data-val="2" onclick="selectScale('q11',2,this)">2</button><button type="button" class="scale-btn" data-field="q11" data-val="3" onclick="selectScale('q11',3,this)">3</button><button type="button" class="scale-btn" data-field="q11" data-val="4" onclick="selectScale('q11',4,this)">4</button><button type="button" class="scale-btn" data-field="q11" data-val="5" onclick="selectScale('q11',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q12">
+<div class="likert-num">Q11 of 19</div>
+<div class="likert-text">I had meaningful interactions with my fellow students in this course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q12" data-val="1" onclick="selectScale('q12',1,this)">1</button><button type="button" class="scale-btn" data-field="q12" data-val="2" onclick="selectScale('q12',2,this)">2</button><button type="button" class="scale-btn" data-field="q12" data-val="3" onclick="selectScale('q12',3,this)">3</button><button type="button" class="scale-btn" data-field="q12" data-val="4" onclick="selectScale('q12',4,this)">4</button><button type="button" class="scale-btn" data-field="q12" data-val="5" onclick="selectScale('q12',5,this)">5</button></div>
+</div>
+<div class="subsection-title">Assessments</div>
+<div class="likert-item" id="wrap-q13">
+<div class="likert-num">Q12 of 19</div>
+<div class="likert-text">Assessments (e.g., exams, quizzes, checks on learning, short answer, etc.) allowed me to adequately demonstrate what I had learned.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q13" data-val="1" onclick="selectScale('q13',1,this)">1</button><button type="button" class="scale-btn" data-field="q13" data-val="2" onclick="selectScale('q13',2,this)">2</button><button type="button" class="scale-btn" data-field="q13" data-val="3" onclick="selectScale('q13',3,this)">3</button><button type="button" class="scale-btn" data-field="q13" data-val="4" onclick="selectScale('q13',4,this)">4</button><button type="button" class="scale-btn" data-field="q13" data-val="5" onclick="selectScale('q13',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q14">
+<div class="likert-num">Q13 of 19</div>
+<div class="likert-text">Assessments were based on job related scenarios and practices.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q14" data-val="1" onclick="selectScale('q14',1,this)">1</button><button type="button" class="scale-btn" data-field="q14" data-val="2" onclick="selectScale('q14',2,this)">2</button><button type="button" class="scale-btn" data-field="q14" data-val="3" onclick="selectScale('q14',3,this)">3</button><button type="button" class="scale-btn" data-field="q14" data-val="4" onclick="selectScale('q14',4,this)">4</button><button type="button" class="scale-btn" data-field="q14" data-val="5" onclick="selectScale('q14',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q15">
+<div class="likert-num">Q14 of 19</div>
+<div class="likert-text">Assessment questions were easy to understand.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q15" data-val="1" onclick="selectScale('q15',1,this)">1</button><button type="button" class="scale-btn" data-field="q15" data-val="2" onclick="selectScale('q15',2,this)">2</button><button type="button" class="scale-btn" data-field="q15" data-val="3" onclick="selectScale('q15',3,this)">3</button><button type="button" class="scale-btn" data-field="q15" data-val="4" onclick="selectScale('q15',4,this)">4</button><button type="button" class="scale-btn" data-field="q15" data-val="5" onclick="selectScale('q15',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q16">
+<div class="likert-num">Q15 of 19</div>
+<div class="likert-text">Adequate time was allowed for assessments.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q16" data-val="1" onclick="selectScale('q16',1,this)">1</button><button type="button" class="scale-btn" data-field="q16" data-val="2" onclick="selectScale('q16',2,this)">2</button><button type="button" class="scale-btn" data-field="q16" data-val="3" onclick="selectScale('q16',3,this)">3</button><button type="button" class="scale-btn" data-field="q16" data-val="4" onclick="selectScale('q16',4,this)">4</button><button type="button" class="scale-btn" data-field="q16" data-val="5" onclick="selectScale('q16',5,this)">5</button></div>
+</div>
+<div class="subsection-title">Technology &amp; Course Design</div>
+<div class="likert-item" id="wrap-q17">
+<div class="likert-num">Q16 of 19</div>
+<div class="likert-text">I was able to get help/support for use of course technologies when needed.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q17" data-val="1" onclick="selectScale('q17',1,this)">1</button><button type="button" class="scale-btn" data-field="q17" data-val="2" onclick="selectScale('q17',2,this)">2</button><button type="button" class="scale-btn" data-field="q17" data-val="3" onclick="selectScale('q17',3,this)">3</button><button type="button" class="scale-btn" data-field="q17" data-val="4" onclick="selectScale('q17',4,this)">4</button><button type="button" class="scale-btn" data-field="q17" data-val="5" onclick="selectScale('q17',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q18">
+<div class="likert-num">Q17 of 19</div>
+<div class="likert-text">I was able to easily find online course materials when needed.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q18" data-val="1" onclick="selectScale('q18',1,this)">1</button><button type="button" class="scale-btn" data-field="q18" data-val="2" onclick="selectScale('q18',2,this)">2</button><button type="button" class="scale-btn" data-field="q18" data-val="3" onclick="selectScale('q18',3,this)">3</button><button type="button" class="scale-btn" data-field="q18" data-val="4" onclick="selectScale('q18',4,this)">4</button><button type="button" class="scale-btn" data-field="q18" data-val="5" onclick="selectScale('q18',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q19">
+<div class="likert-num">Q18 of 19</div>
+<div class="likert-text">The overall design of the course was made clear to me at the start of the course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q19" data-val="1" onclick="selectScale('q19',1,this)">1</button><button type="button" class="scale-btn" data-field="q19" data-val="2" onclick="selectScale('q19',2,this)">2</button><button type="button" class="scale-btn" data-field="q19" data-val="3" onclick="selectScale('q19',3,this)">3</button><button type="button" class="scale-btn" data-field="q19" data-val="4" onclick="selectScale('q19',4,this)">4</button><button type="button" class="scale-btn" data-field="q19" data-val="5" onclick="selectScale('q19',5,this)">5</button></div>
+</div>
+<div class="likert-item" id="wrap-q20">
+<div class="likert-num">Q19 of 19</div>
+<div class="likert-text">Course technologies facilitated my interactions with others and materials in this course.</div>
+<div class="scale-row"><button type="button" class="scale-btn" data-field="q20" data-val="1" onclick="selectScale('q20',1,this)">1</button><button type="button" class="scale-btn" data-field="q20" data-val="2" onclick="selectScale('q20',2,this)">2</button><button type="button" class="scale-btn" data-field="q20" data-val="3" onclick="selectScale('q20',3,this)">3</button><button type="button" class="scale-btn" data-field="q20" data-val="4" onclick="selectScale('q20',4,this)">4</button><button type="button" class="scale-btn" data-field="q20" data-val="5" onclick="selectScale('q20',5,this)">5</button></div>
+</div>
+
+    <div class="subsection-title">Open Response</div>
+    <div class="text-item">
+      <div class="text-label">What could we improve upon the next time this course is offered? <span class="req">*</span></div>
+      <textarea class="text-input" id="improve_suggestion" placeholder="Your thoughts..."></textarea>
+    </div>
+    <div class="text-item">
+      <div class="text-label">What was done well, or what did you like most, about this course? <span class="req">*</span></div>
+      <textarea class="text-input" id="liked_most" placeholder="Your thoughts..."></textarea>
+    </div>
+
+    <div class="subsection-title">A Few Questions About You</div>
+    <div class="subsection-sub">This information helps USACE track training effectiveness across career fields. It is not used to identify you individually.</div>
+    <div class="text-item">
+      <div class="text-label">Please enter your current career program &amp; job series. <span class="req">*</span></div>
+      <div class="text-hint">This should be a two-digit number followed by a four-digit number for series. (ex. for CP 32 job series 1750, enter 321750)</div>
+      <input class="text-input" type="text" id="career_program_series" placeholder="e.g. 321750">
+    </div>
+    <div class="text-item">
+      <div class="text-label">Please enter your current position title. <span class="req">*</span></div>
+      <input class="text-input" type="text" id="position_title" placeholder="e.g. Program Manager">
+    </div>
+    <div class="text-item">
+      <div class="text-label">Please enter the two or three-letter abbreviation for your pay schedule. <span class="req">*</span></div>
+      <div class="text-hint">For example, enter GS if you are on the General Schedule.</div>
+      <input class="text-input" type="text" id="pay_schedule" placeholder="e.g. GS">
+    </div>
+    <div class="text-item">
+      <div class="text-label">Please choose your level on your current pay schedule. <span class="req">*</span></div>
+      <input class="text-input" type="text" id="pay_level" placeholder="e.g. 13">
+    </div>
+    <div class="text-item">
+      <div class="text-label">How many years have you worked at your current position and level? <span class="req">*</span></div>
+      <input class="text-input" type="text" id="years_at_level" placeholder="e.g. 2">
+    </div>
+
+    <div class="submit-row">
+      <div class="submit-err" id="submit-err"></div>
+      <button class="submit-btn" onclick="submitForm()">Submit Questionnaire</button>
+    </div>
+  </div>
+
+  <!-- COMPLETE SCREEN -->
+  <div id="complete-screen">
+    <div class="complete-icon">&#10003;</div>
+    <div class="complete-title">Thank You</div>
+    <div class="complete-sub">Your feedback has been recorded. It helps USACE improve this course for future PMs.</div>
+    <a href="index.html" class="complete-link">Return to Course Home &rarr;</a>
+  </div>
+</main>
+
+<script>
+var SB_URL='https://uvzgrrypvjuxmzytdyvs.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2emdycnlwdmp1eG16eXRkeXZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0ODkyNTMsImV4cCI6MjEwNTA2NTI1M30.ZJfHa3Vs0tYQP7bTrYAbtCtiQlDp5JdA2UhpGZ3c2FQ';
+
+function toggleTheme(){
+  var b=document.body;
+  b.classList.toggle('light-mode');
+  var btn=document.getElementById('theme-toggle');
+  btn.textContent=b.classList.contains('light-mode')?'\u2600 Light':'\u263E Dark';
+  try{localStorage.setItem('theme',b.classList.contains('light-mode')?'light':'dark');}catch(e){}
+}
+(function(){
+  try{var t=localStorage.getItem('theme');if(t==='light'){document.body.classList.add('light-mode');var btn=document.getElementById('theme-toggle');if(btn)btn.textContent='\u2600 Light';}}catch(e){}
+})();
+
+function genUUID(){return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c=='x'?r:(r&0x3|0x8)).toString(16);});}
+function hashSimple(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h)+s.charCodeAt(i);}return(h>>>0).toString(16);}
+
+var cohortCode='';
+var sessionId='';
+var scaleAnswers={};
+
+function unlockForm(){
+  var pwEl=document.getElementById('gate-password');
+  var errEl=document.getElementById('gate-err');
+  var pw=pwEl.value.trim();
+  errEl.textContent='';
+  if(!pw){errEl.textContent='Please enter the cohort password.';pwEl.focus();return;}
+  verifyPassword(pw.toUpperCase(), function(valid, cohort){
+    if(valid){
+      cohortCode=cohort;
+      sessionId=genUUID();
+      document.getElementById('gate-screen').style.display='none';
+      document.getElementById('form-screen').style.display='block';
+      window.scrollTo(0,0);
+    } else {
+      errEl.textContent='Incorrect password. Check with your instructor.';
+      pwEl.value='';pwEl.focus();
+    }
+  });
+}
+
+function verifyPassword(pw, cb){
+  fetch(SB_URL+'/rest/v1/cohort_passwords?select=cohort_code,password_hash,password_plain,active&active=eq.true&test_type=eq.eocq',{
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+  }).then(function(r){return r.json();}).then(function(rows){
+    if(!rows||!rows.length){cb(true,pw);return;}
+    var matched=null;
+    rows.forEach(function(row){
+      if(row.password_plain&&pw===String(row.password_plain).toUpperCase()){matched=row;}
+      else if(row.password_hash&&hashSimple(pw)===row.password_hash){matched=row;}
+      else if(row.password_hash===pw){matched=row;}
+    });
+    if(matched){cb(true,matched.cohort_code);}else{cb(false,null);}
+  }).catch(function(){
+    if(/^[A-Z0-9]{3,10}$/.test(pw)){cb(true,pw);}else{cb(false,null);}
+  });
+}
+
+function selectScale(field,val,btn){
+  scaleAnswers[field]=val;
+  var wrap=document.getElementById('wrap-'+field);
+  wrap.querySelectorAll('.scale-btn').forEach(function(b){b.classList.remove('selected');});
+  btn.classList.add('selected');
+}
+
+var LIKERT_FIELDS = ['q02', 'q03', 'q04', 'q05', 'q06', 'q07', 'q08', 'q09', 'q10', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20'];
+
+function submitForm(){
+  var errEl=document.getElementById('submit-err');
+  errEl.textContent='';
+  var missing=[];
+  LIKERT_FIELDS.forEach(function(f){if(scaleAnswers[f]===undefined)missing.push(f);});
+  if(missing.length){
+    errEl.textContent='Please answer all '+LIKERT_FIELDS.length+' scale questions before submitting.';
+    document.getElementById('wrap-'+missing[0]).scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  var improve=document.getElementById('improve_suggestion').value.trim();
+  var liked=document.getElementById('liked_most').value.trim();
+  var careerSeries=document.getElementById('career_program_series').value.trim();
+  var posTitle=document.getElementById('position_title').value.trim();
+  var paySched=document.getElementById('pay_schedule').value.trim();
+  var payLevel=document.getElementById('pay_level').value.trim();
+  var years=document.getElementById('years_at_level').value.trim();
+  if(!improve||!liked||!careerSeries||!posTitle||!paySched||!payLevel||!years){
+    errEl.textContent='Please complete all required fields before submitting.';
+    return;
+  }
+
+  var payload={
+    cohort_code:cohortCode,
+    session_id:sessionId,
+    improve_suggestion:improve,
+    liked_most:liked,
+    career_program_series:careerSeries,
+    position_title:posTitle,
+    pay_schedule:paySched,
+    pay_level:payLevel,
+    years_at_level:years,
+    submitted_at:new Date().toISOString()
+  };
+  LIKERT_FIELDS.forEach(function(f){payload[f]=scaleAnswers[f];});
+
+  fetch(SB_URL+'/rest/v1/eocq_responses',{
+    method:'POST',
+    headers:{
+      'apikey':SB_KEY,
+      'Authorization':'Bearer '+SB_KEY,
+      'Content-Type':'application/json',
+      'Prefer':'return=minimal'
+    },
+    body:JSON.stringify(payload)
+  }).catch(function(){});
+
+  document.getElementById('form-screen').style.display='none';
+  document.getElementById('complete-screen').style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
