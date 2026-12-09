@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scheduling Reference | PROSPECT 355</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #B8972A;
+      --gold-light: #F5EDD4;
+      --army-dark: #1B2B1E;
+      --army-mid: #2E4A34;
+      --army-pale: #F2F5F0;
+      --ink: #1A1A1A;
+      --ink-2: #3D3D3D;
+      --ink-3: #6B6B6B;
+      --border: #D8D8D8;
+      --bg: #FFFFFF;
+      --surface: #F7F7F5;
+      --tag-bg: #EEF0ED;
+      --ref-navy: #1B3A6B;
+      --ref-green: #1B5C2A;
+      --ref-cw: #1B5C7A;
+      --ref-mp: #5B2D8E;
+      --ref-orange: #8B4000;
+      --alert-bg: #FEF9EC;
+      --alert-border: #B8972A;
+      --warn-bg: #FDF2F2;
+      --warn-border: #C0392B;
+      --font-scale: 1;
+    }
+    [data-theme="dark"] {
+      --gold: #D4AA3A;
+      --gold-light: #3A2F10;
+      --army-dark: #E8EDE8;
+      --army-mid: #A8C4A8;
+      --army-pale: #1A1E1A;
+      --ink: #EAEAEA;
+      --ink-2: #C4C4C4;
+      --ink-3: #8A8A8A;
+      --border: #3A3A3A;
+      --bg: #121212;
+      --surface: #1E1E1C;
+      --tag-bg: #2A2E2A;
+      --ref-navy: #7AAAD4;
+      --ref-green: #7AC47A;
+      --ref-cw: #7AC4D4;
+      --ref-mp: #B47AE4;
+      --ref-orange: #D4884A;
+      --alert-bg: #2A2410;
+      --alert-border: #D4AA3A;
+      --warn-bg: #2A1A1A;
+      --warn-border: #E07070;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ---- topbar ---- */
+    .topbar {
+      background: var(--army-dark);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 1rem;
+    }
+    .topbar-left { display: flex; align-items: center; gap: .75rem; }
+    .topbar-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .topbar-sep { color: rgba(255,255,255,.25); font-size: 1.1rem; }
+    .topbar-title { font-size: .85rem; color: rgba(255,255,255,.8); }
+    .topbar-right { display: flex; align-items: center; gap: .5rem; }
+    .ctrl-btn {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.8);
+      border-radius: 4px;
+      padding: .3rem .65rem;
+      font-size: .75rem;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,.15); }
+    .back-link {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      padding: .3rem .65rem;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 4px;
+      transition: color .15s;
+    }
+    .back-link:hover { color: #fff; }
+
+    /* ---- page layout ---- */
+    .page-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem max(1rem, env(safe-area-inset-left, 0px)) 4rem max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* ---- page header ---- */
+    .page-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .4rem;
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--army-dark);
+      line-height: 1.2;
+      margin-bottom: .6rem;
+    }
+    [data-theme="dark"] .page-title { color: var(--gold); }
+    .page-lede {
+      font-size: .925rem;
+      color: var(--ink-2);
+      max-width: 680px;
+      line-height: 1.65;
+    }
+
+    /* ---- section headers ---- */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .4rem;
+      margin: 2rem 0 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--army-dark);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .section-title { color: var(--gold); }
+    .section-body {
+      font-size: .9rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    /* ---- reference tables ---- */
+    .ref-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .875rem;
+      min-width: 540px;
+    }
+    .ref-table th {
+      background: var(--surface);
+      text-align: left;
+      padding: .55rem .8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 2px solid var(--border);
+    }
+    .ref-table td {
+      padding: .6rem .8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .ref-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      width: 22%;
+      white-space: nowrap;
+    }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tr.section-row td {
+      background: var(--surface);
+      font-family: 'DM Mono', monospace;
+      font-size: .66rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: .35rem .8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ---- alert / note boxes ---- */
+    .alert-box {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-left: 4px solid var(--alert-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .alert-box strong { color: var(--ink); }
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .warn-box strong { color: var(--ink); }
+
+    /* ---- two-col layout ---- */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+    }
+    .col-card-hdr {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .6rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .col-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .col-card li {
+      font-size: .85rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+      padding: .3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+    }
+    .col-card li:last-child { border-bottom: none; }
+    .col-card li::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: .35rem;
+    }
+
+    /* ---- divider ---- */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* ---- PROC chain strip ---- */
+    .proc-chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1.25rem;
+    }
+    .proc-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: .4rem .7rem;
+      font-size: .76rem;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: .1rem;
+      flex: 1 1 140px;
+    }
+    .proc-step.active {
+      background: var(--army-dark);
+      border-color: var(--army-dark);
+    }
+    [data-theme="dark"] .proc-step.active { background: var(--army-mid); border-color: var(--army-mid); }
+    .proc-step.active .proc-name { color: #fff; }
+    .proc-step.active .proc-code { color: rgba(255,255,255,.6); }
+    .proc-name { font-weight: 600; color: var(--ink); }
+    .proc-code {
+      font-family: 'DM Mono', monospace;
+      font-size: .66rem;
+      letter-spacing: .05em;
+      color: var(--ink-3);
+    }
+
+    /* ---- float / status pills ---- */
+    .pill {
+      display: inline-block;
+      padding: .12rem .55rem;
+      border-radius: 999px;
+      font-family: 'DM Mono', monospace;
+      font-size: .66rem;
+      letter-spacing: .04em;
+      font-weight: 600;
+    }
+    .pill-crit { background: rgba(192,57,43,0.12); color: var(--warn-border); }
+    .pill-near { background: rgba(184,151,42,0.18); color: var(--gold); }
+    [data-theme="dark"] .pill-near { color: #D4AA3A; }
+    .pill-ok { background: rgba(27,92,42,0.12); color: var(--ref-green); }
+
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.5rem; }
+      .proc-chain { gap: .3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">PROSPECT 355</span>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-title">Scheduling Reference</span>
+  </div>
+  <div class="topbar-right">
+    <a class="back-link" href="Toolbelt.html#systems">&#8592; Toolbelt</a>
+    <button class="ctrl-btn" onclick="toggleTheme()">&#9680; Theme</button>
+    <button class="ctrl-btn" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="eyebrow">PROSPECT 355 &middot; Reference</div>
+    <h1 class="page-title">Scheduling</h1>
+    <p class="page-lede">What a schedule is and is not, how the PDBP builds one in PROMIS, how to plan realistic durations by discipline, and how baselines, monthly statusing, and schedule health checks actually work. The PM owns the schedule; every PDT member has a role in keeping it true.</p>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: WHAT A SCHEDULE IS (AND IS NOT)                    -->
+  <!-- ============================================================ -->
+  <div class="section-label">Section 1</div>
+  <h2 class="section-title">What a Schedule Is (and Is Not)</h2>
+  <p class="section-body">A schedule is a listing of a project's milestones, activities, and deliverables, usually with intended start and finish dates. It is resource loaded with budget estimates and/or funded activities. The PM is responsible for managing the schedule, but all PDT members have a role in keeping it accurate.</p>
+
+  <div class="alert-box"><strong>A schedule is not a calendar.</strong> A calendar shows dates. A schedule shows logic &mdash; the sequence of work and the dependencies between activities. A Gantt chart (a horizontal bar chart where bar length equals duration, with arrows showing dependencies) is a planning and tracking tool. It does not tell you why something slipped, who is responsible, or whether the durations are realistic &mdash; those judgments belong to the PM.</div>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Term</th>
+          <th>What it means</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Data Date</td>
+          <td>The point in time when the status of the project is recorded, set within Primavera before the forward and backward passes run.</td>
+        </tr>
+        <tr>
+          <td>WBS</td>
+          <td>Work Breakdown Structure &mdash; a deliverable-oriented hierarchical decomposition of the work. Visually defines scope into manageable chunks.</td>
+        </tr>
+        <tr>
+          <td>Work Package</td>
+          <td>The work defined at the lowest level of the WBS for which cost and duration are estimated and managed &mdash; includes the activities, costs, and milestones to deliver a product or service.</td>
+        </tr>
+        <tr>
+          <td>Activity</td>
+          <td>A component of work performed during the project. Breaks scope into discrete elements and communicates the order and sequence of work.</td>
+        </tr>
+        <tr>
+          <td>LOE</td>
+          <td>Level of Effort &mdash; an activity that does not produce a definitive product and is measured by the passing of time, rather than a deliverable.</td>
+        </tr>
+        <tr>
+          <td>Milestone</td>
+          <td>A significant point or event in time. Milestones have a 0-day duration.</td>
+        </tr>
+        <tr>
+          <td>Critical Path</td>
+          <td>The longest sequence of dependent activities in the schedule. It determines the project end date.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: THE CRITICAL PATH, FLOAT & SCHEDULE HEALTH         -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 2</div>
+  <h2 class="section-title">Critical Path, Float &amp; Schedule Health</h2>
+  <p class="section-body">Any delay on a critical path activity delays the project end date by the same amount. Float is what separates a critical path activity from one that has room to slip.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr><th>Activity type</th><th>Float</th><th>What it means</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pill pill-crit">Critical path</span></td><td>Zero float</td><td>Any delay on this activity delays the project.</td></tr>
+        <tr><td><span class="pill pill-near">Near-critical</span></td><td>Often 10 days or fewer</td><td>Becomes a critical path activity if it slips slightly.</td></tr>
+        <tr><td><span class="pill pill-ok">Non-critical</span></td><td>Has float</td><td>Can slip without affecting the project end date, up to the amount of its float.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-body">A project schedule, when well-constructed and maintained, is an indispensable tool to aid the PM and PDT in managing and directing project work. The <strong>DCMA 14-Point Schedule Assessment</strong> is the standard health check: a qualitative assessment that still draws on the team's experience and judgment, not a pass/fail formula.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr><th>Metric</th><th>Threshold</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Logic</td><td>95% of tasks should have predecessors and successors.</td></tr>
+        <tr><td>2. Leads</td><td>0% of tasks should have leads.</td></tr>
+        <tr><td>3. Lags</td><td>DCMA sets a 5% limit for the use of lags in a schedule.</td></tr>
+        <tr><td>4. FS Relationships</td><td>At least 90% of all activity relationships should be Finish-Start (FS) type.</td></tr>
+        <tr><td>5. Hard Constraints</td><td>The number of hard constraints should be minimal (&le;5%).</td></tr>
+        <tr><td>6. High Float</td><td>&le;5% of activities should have total float greater than 44 working days.</td></tr>
+        <tr><td>7. Negative Float</td><td>0% of tasks should have negative float.</td></tr>
+        <tr><td>8. High Durations</td><td>&le;5% of activity durations should be greater than 44 working days (2 months).</td></tr>
+        <tr><td>9. Invalid Dates</td><td>0% of tasks should have invalid dates.</td></tr>
+        <tr><td>10. Resources</td><td>100% of tasks should have resources assigned.</td></tr>
+        <tr><td>11. Missed Tasks</td><td>DCMA's threshold for missed tasks is 5%.</td></tr>
+        <tr><td>12. Critical Path Test</td><td>The schedule should have a valid critical path.</td></tr>
+        <tr><td>13. Critical Path Length Index (CPLI)</td><td>Should be 1.0 or more.</td></tr>
+        <tr><td>14. Baseline Execution Index (BEI)</td><td>Should be 1.0 or more.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: SYSTEMS OF RECORD                                  -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 3</div>
+  <h2 class="section-title">Systems of Record</h2>
+  <p class="section-body">Primavera / P6 is the enterprise project portfolio management software &mdash; P6 is the Oracle product name; within USACE it runs as PROMIS, the Project Management Automated Information System. P2 is the USACE Project Management System that sits alongside it. The vocabulary overlaps because the systems are linked, not interchangeable.</p>
+
+  <div class="alert-box"><strong>All schedules MUST be entered into Primavera.</strong> It is designated as USACE's Project Management Scheduling tool, and the schedule must be developed and maintained in PROMIS for the life of the project. PROMIS has existing templates for use &mdash; but every project is different, so a template is a starting point, not a finished schedule.</div>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Program</th><th>Guidance reference</th></tr></thead>
+      <tbody>
+        <tr><td>Civil Works</td><td>REF 8010G</td></tr>
+        <tr><td>Military Programs</td><td>REF 8011G</td></tr>
+        <tr><td>Environmental</td><td>REF 8012G</td></tr>
+        <tr><td>IIS</td><td>REF 8017G</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: SCHEDULE DEVELOPMENT (PROC2030)                    -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 4</div>
+  <h2 class="section-title">Schedule Development &mdash; PROC2030</h2>
+  <p class="section-body">PROC2030 outlines the development of project activities and the schedule in PROMIS, following review and validation of the WBS: the initial schedule, schedule statuses, and updates consistent with the approved baseline and any approved changes.</p>
+
+  <div class="proc-chain">
+    <div class="proc-step"><span class="proc-name">Project Scope Definition</span><span class="proc-code">PROC2010</span></div>
+    <div class="proc-step"><span class="proc-name">PMP/PgMP Development</span><span class="proc-code">PROC2000</span></div>
+    <div class="proc-step"><span class="proc-name">Team Establishment</span><span class="proc-code">PROC2020</span></div>
+    <div class="proc-step active"><span class="proc-name">Schedule Development</span><span class="proc-code">PROC2030</span></div>
+    <div class="proc-step"><span class="proc-name">Resource Estimate Development</span><span class="proc-code">PROC2040</span></div>
+    <div class="proc-step"><span class="proc-name">Acquisition Planning</span><span class="proc-code">PROC2050</span></div>
+    <div class="proc-step"><span class="proc-name">Workload Analysis &amp; Resource Leveling</span><span class="proc-code">PROC1020</span></div>
+    <div class="proc-step"><span class="proc-name">PMP/PgMP Approval</span><span class="proc-code">PROC2070</span></div>
+    <div class="proc-step"><span class="proc-name">Lessons Learned</span><span class="proc-code">PROC3020</span></div>
+  </div>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Role</th><th>Responsibilities</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Project Manager</td>
+          <td>Develops the initial schedule and ensures subsequent maintenance with input from the PDT. Ensures activities are structured so P2/CEFMS relationships allow accurate financial reporting and effective earned value management. Ensures the activity list clearly defines scope, permits identifying the expertise required, and supports estimating manpower and funding.</td>
+        </tr>
+        <tr>
+          <td>Project Delivery Team</td>
+          <td>Provides activity information in sufficient detail to support execution, workload analysis, and resource leveling. Provides schedule input, review, and concurrence alongside the PM. Analyzes the resource plan and reports quarterly to help reallocate resources to current schedule needs. (Who performs this varies by district and program: Program Analyst, Scheduler, or PM.)</td>
+        </tr>
+        <tr>
+          <td>Scheduler</td>
+          <td>Develops the project schedule in PROMIS under direction from the PM/PDT. Ensures activities and attributes are entered correctly based on PM/PDT input. Collects execution data routinely and enters it into PROMIS. Provides scope/schedule/budget reports to the PM as required. QA/QCs the schedule for conformance with HQ/MSC/District guidance.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert-box">Schedule development needs to occur <strong>immediately after the Project Kickoff Meeting</strong> &mdash; not after design is already underway.</div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: RESOURCING THE SCHEDULE                            -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 5</div>
+  <h2 class="section-title">Resourcing the Schedule</h2>
+  <p class="section-body">Labor and other resources load onto schedule activities through an Org Code, not by individual name. Reading one is a four-part code:</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Org Code example</th><th colspan="4">S0 &nbsp;L&nbsp; 61 &nbsp;00</th></tr></thead>
+      <tbody>
+        <tr><td>Position 1</td><td colspan="4">S0 &mdash; District</td></tr>
+        <tr><td>Position 2</td><td colspan="4">L &mdash; Division</td></tr>
+        <tr><td>Position 3</td><td colspan="4">61 &mdash; Branch</td></tr>
+        <tr><td>Position 4</td><td colspan="4">00 &mdash; Section</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-hdr">Labor</div>
+      <ul>
+        <li>Broken down by org code, not by individual &mdash; Org = S0XXXXX</li>
+        <li>Individual labor codes can be created in CEFMS if needed to track by employee</li>
+        <li>Should be grouped by activity with all sections required to meet the deliverable</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-card-hdr">Non-Labor / Non-Contract</div>
+      <ul>
+        <li>Travel, GSAVEH, and other non-contract, non-labor resources tied to the activity</li>
+        <li>Typically resourced at the exec level (S200000) so every section can use it</li>
+        <li>Can be resourced under the same activity as labor if part of the same effort</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-body">Most project resources fall under three standard activities: <strong>PM Oversight</strong> (PM/PA/Scheduler labor, travel, and anything running the life of the project), <strong>Contracting Support</strong> (CT labor and whatever it takes to get the contract awarded, e.g. AE or Specs section), and the <strong>Contract/Grant</strong> activity itself (only the A/E, grant, or other contractual resource).</p>
+
+  <div class="alert-box">A <strong>contract</strong> resourced on the schedule needs: Resource Type (AESVCS or OTHCONSVCS), Dollar Amount, Role ID (the org managing/executing the contract, not the contracting org code), Contract Type (most USACE contracts are J &mdash; Firm Fixed Price), Contracting Method, Set-Aside Decision, Period of Performance, and the VCE PAN once assigned.</div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: PLANNING DURATIONS BY DISCIPLINE                   -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 6</div>
+  <h2 class="section-title">Planning Durations by Discipline</h2>
+  <p class="section-body">Realistic durations come from the discipline doing the work, not a template default. These ranges vary with complexity &mdash; use them to sanity-check an estimate, not to replace one.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Phase</th><th>Typical range</th></tr></thead>
+      <tbody>
+        <tr class="section-row"><td colspan="2">Engineering / Design</td></tr>
+        <tr><td>Develop, TORN, issue, award AE SOW</td><td>Overall 1&ndash;3 months (SOW 1&ndash;2 weeks; negotiation/award 2&ndash;4 weeks)</td></tr>
+        <tr><td>Charrette</td><td>2&ndash;5 days; report 5&ndash;20 days</td></tr>
+        <tr><td>Design, overall</td><td>9&ndash;18 months, with 35/65/95% review cycles each running 30&ndash;90 days plus a 14&ndash;30 day review meeting</td></tr>
+        <tr><td>Final backcheck / BCOES</td><td>14&ndash;30 days each</td></tr>
+        <tr class="section-row"><td colspan="2">Construction</td></tr>
+        <tr><td>Construction duration</td><td>Built by qualified scheduling staff &mdash; not set in a vacuum, and not something other disciplines can shortcut by assuming a convenient review time</td></tr>
+        <tr><td>Original Contract Completion vs. BOD</td><td>Typically 90 days, varies by project</td></tr>
+        <tr><td>Award to NTP</td><td>Include this gap explicitly in the schedule</td></tr>
+        <tr class="section-row"><td colspan="2">Environmental</td></tr>
+        <tr><td>Categorical Exclusion</td><td>Generally the shortest NEPA duration</td></tr>
+        <tr><td>Environmental Assessment</td><td>Less than a year</td></tr>
+        <tr><td>Environmental Impact Statement</td><td>Less than two years</td></tr>
+        <tr><td>ESA Section 7 Consultation</td><td>6 months to a year; concurrent with the NEPA document</td></tr>
+        <tr><td>Clean Water Act (404 / 401)</td><td>404 concurrent with NEPA; 401 usually 3&ndash;6 months, near the end of the NEPA process (varies by state)</td></tr>
+        <tr><td>NHPA Section 106</td><td>3 months to a year, concurrent with NEPA</td></tr>
+        <tr><td>Tribal Coordination</td><td>Ongoing throughout &mdash; early, mid, and after</td></tr>
+        <tr class="section-row"><td colspan="2">Real Estate</td></tr>
+        <tr><td>Key factors</td><td>Predecessor completion (NEPA, authorization, work limits); project scale; contractor/staffing availability; ownership type (railroad, corporation, public entity); relocation impacts; utility relocations; eminent domain proceedings</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn-box"><strong>Do not assume that time lost in planning, design, or coordination can be made up from the real estate schedule.</strong> It cannot.</div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: BASELINES                                          -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 7</div>
+  <h2 class="section-title">Baselines</h2>
+  <p class="section-body">A baseline is a copy of the approved project plan (scope, schedule, and budget) at a point in time, used to compare the current plan to the approved one. Only one baseline per project can be designated <em>the</em> project baseline. Of the three user baselines, the Primary compares both cost and dates; Secondary and Tertiary compare dates only.</p>
+
+  <div class="alert-box"><strong>Naming convention:</strong> <code>[p2number]PMB_ddMMMyyyy_ProjectName</code> &mdash; for example, <code>[497091]PMB_03JAN2027_CAP 097571 Johnson Multipurpose Athletic Field</code>.</div>
+
+  <p class="section-body">The <strong>Performance Measurement Baseline (PMB)</strong> is the governing concept. Key policy points:</p>
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-hdr">Schedule Requirements</div>
+      <ul>
+        <li>Risk-informed schedule development begins with the PM and PDT, including internal resource providers and external partners</li>
+        <li>Every schedule must have a clearly defined critical path leading to key milestones</li>
+        <li>Use the Expected Finish date field to status activities &mdash; considered best practice</li>
+        <li>Hard constraints are non-compliant with this policy except in last-resort, case-by-case situations</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-card-hdr">When to Re-baseline</div>
+      <ul>
+        <li>Initial Design Start (IDS, ML060) milestone begins</li>
+        <li>35% Concept Design Complete (CDC, ML110) finishes</li>
+        <li>Project goes On Hold (Code 4) or Deferred (Code 5), or funding resumes</li>
+        <li>Notice to Proceed is issued and the contractor provides a schedule</li>
+        <li>Scope deviates significantly from the current baseline</li>
+        <li>The stakeholder requests it, or USACE re-baselines for an uncontrollable or discretionary change</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-body">Re-baseline approval climbs the chain &mdash; District, Division, or HQ &mdash; based on project sensitivity: political sensitivity, high visibility (e.g., an Administration priority), a value of $100M or greater, or any weapons-systems platform that depends on the facility for delivery all raise the approval level, per ER 1140-1-211.</p>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 8: MONTHLY UPDATES & STATUSING (PROC3000)             -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 8</div>
+  <h2 class="section-title">Monthly Schedule Updates &amp; Statusing &mdash; PROC3000</h2>
+  <p class="section-body">PROC3000 governs how projects are executed and monitored against the approved PMP. Statusing &mdash; updating the project when work is completed or started &mdash; can happen anytime, but it must happen at least once a month, preferably on the 1st or at the end of the accounting period.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Statusing includes</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Turnaround reports</td><td>A marked-up PDF or Excel copy the PDT uses to communicate changes to the PM/Scheduler</td></tr>
+        <tr><td>Live review</td><td>A Teams meeting with the scheduler to walk through changes &mdash; the preferred method</td></tr>
+        <tr><td>Actual dates</td><td>Entering actual start and/or finish dates for started or completed activities</td></tr>
+        <tr><td>Remaining duration</td><td>Entering physical % complete or another measure, reducing remaining duration on in-progress or not-started activities</td></tr>
+        <tr><td>Resource budgets</td><td>Adjusting resource budgets up or down as needed</td></tr>
+        <tr><td>Actual costs</td><td>Bringing in actual costs from CEFMS</td></tr>
+        <tr><td>Status reports</td><td>Running EVM reports, data quality reports, and other status reports</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert-box"><strong>The monthly cycle, in order:</strong> import actual costs on the 1st business day &rarr; move the data date in Primavera to on/after the import date &rarr; run Workflow to update the certified budget &rarr; run the Work Item Budget Interface (WIBI) &rarr; schedule the project (F9 in Primavera) to update logic and redistribute budget &rarr; run local QC reports and correct any errors &rarr; complete all of this by the end of the 2nd business day &rarr; run HQUSACE/MSC/local reports on or after the 3rd working day, which also uploads results to FKPI-19.</div>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>If you need to...</th><th>You'll need</th></tr></thead>
+      <tbody>
+        <tr><td>Update monthly status</td><td>P2 number, Activity ID, dates (start/finish/actual), updated LOE remaining duration, and any changes to constraints, logic, units, or costs</td></tr>
+        <tr><td>Add a new activity to an existing WBS</td><td>P2 number, WBS node, duration, resource (labor/travel/GSAVEH), Role ID/Task Org, dollar amount</td></tr>
+        <tr><td>Add a resource to an existing activity</td><td>P2 number, Activity ID, resource, dollar amount</td></tr>
+        <tr><td>Add a new WBS/Phase</td><td>P2 number, template node to copy from, WBS node title, durations, activities/districts involved, resource, Role ID/Task Org, dollar amount</td></tr>
+        <tr><td>Adjust an existing budget</td><td>P2 number, Activity ID, existing resource code, dollar amount to increase or decrease by</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 9: PERFORMANCE METRICS                                -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 9</div>
+  <h2 class="section-title">Performance Metrics</h2>
+  <p class="section-body">Schedule compliance and performance surface through a small set of recurring metrics, reported up to HQ and ultimately to the Deputy Commanding General.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Metric</th><th>What it measures</th></tr></thead>
+      <tbody>
+        <tr><td>FKPI-19</td><td>All active projects shall be updated in Primavera monthly. Results are measured via the Enterprise Data Warehouse (EDW) and reported monthly as the Project Status Metric.</td></tr>
+        <tr><td>MP19</td><td>Schedule performance: number of on-time key milestones scheduled after the most recent PMB, divided by the total number of key milestones after that PMB. Typical key milestones: design-start, ready-to-advertise, construction-contract-award, beneficial-occupancy-date.</td></tr>
+        <tr><td>Dashboards</td><td>MPBI (Military Programs, Power BI/Power Apps), the CW RPM Dashboard (Civil Works), and Power BI more broadly surface these metrics for leadership review.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert-box">Once established, a PMB is held constant and only updated through a disciplined Change Management process (PROC3010) &mdash; not informally adjusted because a milestone is about to be missed.</div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 10: CLOSEOUT (PROC4000)                               -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 10</div>
+  <h2 class="section-title">Closeout &mdash; PROC4000</h2>
+  <p class="section-body">PROC4000 covers closeout of phases/products and full project or program completion, after the contract's final payment is processed or the report is approved by HQ.</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-hdr">What Happens</div>
+      <ul>
+        <li>All work items are closed in CEFMS</li>
+        <li>Project asset costs collected over the project's life are assigned to the property items</li>
+        <li>Contract files are closed</li>
+        <li>The AAR / Lessons Learned is posted to the project</li>
+        <li>The project is closed in Primavera (closeout runs on Thursdays)</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-card-hdr">Closeout Checklist</div>
+      <ul>
+        <li>All activities and WBS bands closed in Primavera</li>
+        <li>Interface errors resolved</li>
+        <li>Project status set to Pending Close; name updated to include "Closed"</li>
+        <li>Project Closeout Report checked for open work items</li>
+        <li>WBS set to Inactive; actuals removed and schedule updated</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert-box">The Scheduler is responsible for updating the PROMIS schedule to reflect completion of activities, coordinating with the Construction Office on RMS where applicable. If a fund account is not Fiscally Complete, the project will not close &mdash; check the Project Closeout Status Summary before assuming it's ready.</div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 11: GLOSSARY                                          -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 11</div>
+  <h2 class="section-title">Glossary</h2>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <tbody>
+        <tr><td>Active Projects</td><td>Projects with an "Approved" or "Pending Budget Approval" workflow status in PROMIS. Training or "what if" projects should instead be set to "Inactive."</td></tr>
+        <tr><td>Actual Start / Finish</td><td>The date an activity or milestone actually started or finished. Cannot be a future date.</td></tr>
+        <tr><td>Baseline Type</td><td>The category assigned to a baseline once created (e.g., Initial Approved PMB, Performance Measurement Baseline), describing how it's used for reporting.</td></tr>
+        <tr><td>Change Management Plan</td><td>Defines the process for managing change on a project and the use of contingency, as it relates to scope, cost, schedule, and quality.</td></tr>
+        <tr><td>Change Management Process</td><td>How proposed changes are evaluated, agreed upon, documented, and implemented. Approved changes adjust baseline performance measures.</td></tr>
+        <tr><td>Discretionary Changes</td><td>Changes not absolutely required for a functionally complete project &mdash; most user-requested changes, design-approach changes, or waivable criteria changes.</td></tr>
+        <tr><td>Mandatory Changes</td><td>Unavoidable changes required to complete the project within authorized scope &mdash; usually from realized risk (differing site conditions, rework, estimating errors, prolonged real estate acquisition).</td></tr>
+        <tr><td>Enterprise Data Warehouse (EDW)</td><td>The repository for USACE PROMIS and CEFMS project data, refreshed nightly. Most HQUSACE analyses and reports derive from it.</td></tr>
+        <tr><td>Predecessor / Successor</td><td>A predecessor must complete or begin before a dependent task can start; a successor follows another activity according to that dependency.</td></tr>
+        <tr><td>Remaining Duration</td><td>Time between the data date and the activity's completion date &mdash; must be updated each statusing cycle for incomplete activities.</td></tr>
+        <tr><td>Rescheduled Date</td><td>The date a PDT member ran the forward/backward pass to recalculate project durations &mdash; a deliberate update action, not an automatic one.</td></tr>
+        <tr><td>Primavera</td><td>The scheduling software underlying PROMIS (also called P2 or P6) &mdash; the USACE tool for creating and managing schedules, budgets, and both milestone and financial baselines.</td></tr>
+        <tr><td>CEFMS</td><td>Corps of Engineers Financial Management System.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 12: QUICK REFERENCE                                   -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 12</div>
+  <h2 class="section-title">Quick Reference</h2>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>If you need to know...</th>
+          <th>Look at...</th>
+          <th>Ask...</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Can this activity slip without delaying the project?</td>
+          <td>Its float on the critical path report</td>
+          <td>Scheduler: "What's the float on this activity?"</td>
+        </tr>
+        <tr>
+          <td>Is this schedule actually healthy?</td>
+          <td>DCMA 14-point metrics (logic, constraints, float, CPLI, BEI)</td>
+          <td>Scheduler or district scheduling lead for a current assessment</td>
+        </tr>
+        <tr>
+          <td>Why did a milestone slip count against the project's metrics?</td>
+          <td>MP19 &mdash; measured against the most recent PMB, not the original plan</td>
+          <td>DPM or Scheduler: "What's our MP19 against the current PMB?"</td>
+        </tr>
+        <tr>
+          <td>Do we need to re-baseline?</td>
+          <td>The re-baseline triggers in Section 7 and the Change Management process (PROC3010)</td>
+          <td>Scheduler: "Does this meet a re-baseline trigger, and what approval level does it need?"</td>
+        </tr>
+        <tr>
+          <td>Where can I learn more than this page covers?</td>
+          <td>Scheduling Basics for Projects (PROSPECT #143); PRMS101, P200, PRMS210, PVPM100</td>
+          <td>Your district training office, or HQ PROMIS training resources</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+  function toggleTheme() {
+    var html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('prospect355-theme', html.getAttribute('data-theme')); } catch(e) {}
+  }
+  function cycleFont() {
+    var root = document.documentElement;
+    var current = parseFloat(getComputedStyle(root).getPropertyValue('--font-scale')) || 1;
+    var next = current >= 1.2 ? 0.9 : current + 0.1;
+    root.style.setProperty('--font-scale', next.toFixed(1));
+    try { localStorage.setItem('prospect355-font', next.toFixed(1)); } catch(e) {}
+  }
+  (function() {
+    try {
+      var t = localStorage.getItem('prospect355-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var f = localStorage.getItem('prospect355-font');
+      if (f) document.documentElement.style.setProperty('--font-scale', f);
+    } catch(e) {}
+  })();
+</script>
+</body>
+</html>
