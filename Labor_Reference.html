@@ -435,6 +435,171 @@
       margin: 2rem 0;
     }
 
+    /* ---- sample report mock ---- */
+    .sample-flag {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 4px 4px 0 0;
+      padding: .5rem .9rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--warn-border);
+      text-align: center;
+      font-weight: 600;
+    }
+    .cefms-mock {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .cefms-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: .9rem 1.1rem .8rem;
+      border-bottom: 2px solid var(--army-dark);
+      background: var(--surface);
+    }
+    .cefms-sys {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      color: var(--ink-3);
+      margin-bottom: .25rem;
+    }
+    .cefms-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: var(--army-dark);
+    }
+    [data-theme="dark"] .cefms-title { color: var(--gold); }
+    .cefms-meta {
+      font-size: .75rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+      text-align: right;
+    }
+    .cefms-meta .asof {
+      font-family: 'DM Mono', monospace;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .fund-summary {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .fund-stat {
+      background: var(--bg);
+      padding: .7rem .6rem;
+      text-align: center;
+    }
+    .fund-stat.highlight { background: var(--alert-bg); }
+    .fund-stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .3rem;
+      line-height: 1.3;
+    }
+    .fund-stat-value {
+      font-family: 'DM Mono', monospace;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .labor-table-wrap { padding: .9rem 1.1rem 1rem; }
+    .labor-table-hdr {
+      font-family: 'DM Mono', monospace;
+      font-size: .66rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .5rem;
+    }
+    .labor-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .8rem;
+    }
+    .labor-table th {
+      text-align: left;
+      padding: .4rem .55rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 2px solid var(--border);
+    }
+    .labor-table td {
+      padding: .45rem .55rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    .labor-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .labor-table tr:last-child td { border-bottom: none; }
+    .labor-table tr.total-row td {
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+    }
+    .status-pill {
+      display: inline-block;
+      padding: .1rem .5rem;
+      border-radius: 999px;
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-pill.costed { background: rgba(27,92,42,0.12); color: var(--ref-green); }
+    .status-pill.accrued { background: rgba(184,151,42,0.18); color: var(--gold) }
+    [data-theme="dark"] .status-pill.accrued { color: #D4AA3A; }
+    .annot-list {
+      border-top: 1px dashed var(--border);
+      padding: .9rem 1.1rem 1rem;
+    }
+    .annot-item {
+      display: flex;
+      gap: .6rem;
+      font-size: .82rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: .55rem;
+    }
+    .annot-item:last-child { margin-bottom: 0; }
+    .annot-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--army-dark);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: .1rem;
+    }
+    [data-theme="dark"] .annot-num { background: var(--gold); color: var(--army-dark); }
+
     @media (max-width: 640px) {
       .lifecycle-flow { grid-template-columns: 1fr 1fr; }
       .status-flow { flex-direction: column; }
@@ -443,6 +608,9 @@
       .sf-arrow { display: none; }
       .two-col { grid-template-columns: 1fr; }
       .page-title { font-size: 1.5rem; }
+      .fund-summary { grid-template-columns: 1fr 1fr; }
+      .cefms-meta { text-align: left; }
+      .labor-table { font-size: .72rem; }
     }
   </style>
 </head>
@@ -722,11 +890,48 @@
   <h2 class="section-title">Sample Report Walkthrough</h2>
   <p class="section-body">The annotated example below shows a representative labor and obligations report. Use it to practice identifying the key fields before class.</p>
 
-  <div class="report-placeholder">
-    <div class="rp-icon">&#128196;</div>
-    <div class="rp-label">Annotated Report Example</div>
-    <div class="rp-desc">A sanitized sample report will be placed here. When you receive it, work through the fields using Section 3 as your guide. Identify the unobligated balance, the as-of date, and whether any accruals are noted.</div>
+  <div class="sample-flag">&#9888; Sample Data &mdash; Not an Actual CEFMS or P2 Report &mdash; For Training Use Only</div>
+  <div class="cefms-mock">
+    <div class="cefms-hdr">
+      <div>
+        <div class="cefms-sys">CEFMS II &middot; RIVERSIDE DISTRICT</div>
+        <div class="cefms-title">Labor &amp; Obligations Detail Report</div>
+        <div class="cefms-sys" style="margin-top:.3rem;">148521 &middot; Building 4521 Renovation, O&amp;M &mdash; PM: Maria Chen</div>
+      </div>
+      <div class="cefms-meta">
+        Pay Period Ending: 28-FEB-2026<br>
+        Report Run: 03-MAR-2026 0912<br>
+        <span class="asof">As of: 28-FEB-2026</span>
+      </div>
+    </div>
+    <div class="fund-summary">
+      <div class="fund-stat"><div class="fund-stat-label">Authorized</div><div class="fund-stat-value">$28,750,000</div></div>
+      <div class="fund-stat"><div class="fund-stat-label">Allotted</div><div class="fund-stat-value">$27,500,000</div></div>
+      <div class="fund-stat"><div class="fund-stat-label">Obligated to Date</div><div class="fund-stat-value">$19,430,612</div></div>
+      <div class="fund-stat highlight"><div class="fund-stat-label">Unobligated Balance</div><div class="fund-stat-value">$8,069,388</div></div>
+      <div class="fund-stat"><div class="fund-stat-label">Remaining to Cost</div><div class="fund-stat-value">$4,530,612</div></div>
+    </div>
+    <div class="labor-table-wrap">
+      <div class="labor-table-hdr">Direct Labor Detail &mdash; Pay Period 28-FEB-2026</div>
+      <table class="labor-table">
+        <tr><th>Employee / Role</th><th>WBS Element</th><th>Hours</th><th>Direct Labor Cost</th><th>Status</th></tr>
+        <tr><td>Maria Chen &mdash; Project Manager</td><td>01-PM</td><td>80.0</td><td>$6,840.00</td><td><span class="status-pill costed">Costed</span></td></tr>
+        <tr><td>Priya Anand &mdash; Mechanical Engineer</td><td>03-MECH</td><td>80.0</td><td>$6,120.00</td><td><span class="status-pill costed">Costed</span></td></tr>
+        <tr><td>Dana &mdash; Cost Engineer</td><td>00-PM</td><td>40.0</td><td>$3,050.00</td><td><span class="status-pill costed">Costed</span></td></tr>
+        <tr><td>Marcus &mdash; Scheduler</td><td>02-SKED</td><td>80.0</td><td>$5,920.00</td><td><span class="status-pill costed">Costed</span></td></tr>
+        <tr><td>Pat &mdash; Scheduling Support</td><td>02-SKED</td><td>80.0</td><td>$4,760.00</td><td><span class="status-pill accrued">Accrued Est.</span></td></tr>
+        <tr><td>Overhead / Indirect</td><td>&mdash;</td><td>&mdash;</td><td>$8,540.80</td><td><span class="status-pill costed">Costed</span></td></tr>
+        <tr class="total-row"><td>Total, This Pay Period</td><td></td><td>360.0</td><td>$35,230.80</td><td></td></tr>
+      </table>
+    </div>
+    <div class="annot-list">
+      <div class="annot-item"><span class="annot-num">1</span><span><strong>As-of date:</strong> 28-FEB-2026. Anything worked after this date has not posted yet -- do not treat this report as current through today.</span></div>
+      <div class="annot-item"><span class="annot-num">2</span><span><strong>Unobligated balance:</strong> $8,069,388 -- Allotted ($27,500,000) minus Obligated to Date ($19,430,612). This is the number to check before committing to new work, not Authorized.</span></div>
+      <div class="annot-item"><span class="annot-num">3</span><span><strong>Accrued line:</strong> the Scheduling Support row is flagged Accrued Est., not Costed. Finance entered an estimate because this employee's timesheet had not posted by the report run date -- it will be reversed and replaced once the actual timesheet posts.</span></div>
+      <div class="annot-item"><span class="annot-num">4</span><span><strong>Overhead:</strong> applied here at 32% of direct labor ($26,690.00 &times; 0.32 = $8,540.80). The rate is set by Finance annually and is the same for every project in the district, not just this one.</span></div>
+    </div>
   </div>
+  <p class="section-body" style="font-size:.82rem;">All names, amounts, and dates above are fictional, built from <a href="Module00_Orientation.html" style="color:var(--ref-navy);">Maria Chen's Building 4521 Renovation</a> (Case Files 1&ndash;13), for practicing the field vocabulary in Section 3. A real CEFMS or P2 report carries Controlled Unclassified Information (CUI) and should never be reproduced in a training deck, handout, or slide -- redact or recreate it as a mockup like this one instead.</p>
 
   <div class="alert-box">
     <strong>Three questions to ask every time you open a cost report:</strong> (1) What is the as-of date, and how stale is this data? (2) What is my unobligated balance -- and is it enough to cover planned awards or actions? (3) Are there accruals in the costed figures that have not yet been confirmed by actual timesheet postings?
