@@ -837,8 +837,18 @@
         </tr>
         <tr>
           <td>Unobligated Balance</td>
-          <td>Allotted minus Obligated. What you have left to obligate.</td>
-          <td>This is the number that determines whether you can award new work</td>
+          <td>Allotted minus Obligated. What has not yet become a legal obligation.</td>
+          <td>Does not net out Committed amounts -- a healthy unobligated balance can still be mostly spoken for. Check Available Amount, not this line, before promising new work</td>
+        </tr>
+        <tr>
+          <td>Committed / Commitments</td>
+          <td>Funds reserved against a planned action -- a PR&amp;C, a draft task order -- before it becomes a binding legal obligation. A subset of Allotted, separate from Obligated.</td>
+          <td>Shows up as a distinct "Commitments" line on P2/CEFMS reports. Not yet binding, but it already reduces what is truly available</td>
+        </tr>
+        <tr>
+          <td>Available Amount</td>
+          <td>Allotted minus Committed minus Obligated. What you can still commit or obligate to new work without exceeding your authority.</td>
+          <td>This is the number that determines whether you can award new work, not Unobligated Balance alone</td>
         </tr>
         <tr class="section-row"><td colspan="3">Cost fields</td></tr>
         <tr>
@@ -926,7 +936,7 @@
     </div>
     <div class="annot-list">
       <div class="annot-item"><span class="annot-num">1</span><span><strong>As-of date:</strong> 28-FEB-2026. Anything worked after this date has not posted yet -- do not treat this report as current through today.</span></div>
-      <div class="annot-item"><span class="annot-num">2</span><span><strong>Unobligated balance:</strong> $8,069,388 -- Allotted ($27,500,000) minus Obligated to Date ($19,430,612). This is the number to check before committing to new work, not Authorized.</span></div>
+      <div class="annot-item"><span class="annot-num">2</span><span><strong>Unobligated balance:</strong> $8,069,388 -- Allotted ($27,500,000) minus Obligated to Date ($19,430,612). Not Authorized, and not the same as Available Amount: this figure has not been netted against anything already Committed (reserved for pending actions not yet obligated). Check Available Amount, not this line, before promising new work.</span></div>
       <div class="annot-item"><span class="annot-num">3</span><span><strong>Accrued line:</strong> the Scheduling Support row is flagged Accrued Est., not Costed. Finance entered an estimate because this employee's timesheet had not posted by the report run date -- it will be reversed and replaced once the actual timesheet posts.</span></div>
       <div class="annot-item"><span class="annot-num">4</span><span><strong>Overhead:</strong> applied here at 32% of direct labor ($26,690.00 &times; 0.32 = $8,540.80). The rate is set by Finance annually and is the same for every project in the district, not just this one.</span></div>
     </div>
@@ -993,8 +1003,13 @@
       <tbody>
         <tr>
           <td>Can I award new work?</td>
-          <td>Unobligated balance</td>
-          <td>Finance or your resource manager</td>
+          <td>Available Amount -- not Unobligated Balance alone</td>
+          <td>Finance or your resource manager: "What's committed but not yet obligated against this?"</td>
+        </tr>
+        <tr>
+          <td>What does "funds available" actually mean?</td>
+          <td>Available Amount field: Allotted minus Committed minus Obligated</td>
+          <td>Your resource manager, if the report you're reading doesn't break out Committed separately from Obligated</td>
         </tr>
         <tr>
           <td>Have recent timesheets posted?</td>
