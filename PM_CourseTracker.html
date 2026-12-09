@@ -196,7 +196,7 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
   <div class="tab" onclick="showTab('prepost')">Pre / Post Test</div>
   <div class="tab" onclick="showTab('passwords')">Passwords</div>
   <div class="tab" onclick="showTab('testresults')">Test Results</div>
-  <div class="tab" onclick="showTab('eocq')">EOCQ</div>
+  <div class="tab" onclick="showTab('eocq')">EOCQ (Legacy)</div>
   <div class="tab" onclick="showTab('export')">Export &amp; Setup</div>
 </div>
 
@@ -272,7 +272,7 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
           <select id="pw-type" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:110px;background:#fff;">
             <option value="pre">Pre-Test</option>
             <option value="post">Post-Test</option>
-            <option value="eocq">EOCQ</option>
+            <option value="eocq">EOCQ (legacy)</option>
           </select>
         </div>
         <div>
@@ -295,7 +295,10 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
   </div>
 
   <div id="tab-eocq" style="display:none">
-    <div class="section-hdr">END-OF-COURSE QUESTIONNAIRE</div>
+    <div class="section-hdr">END-OF-COURSE QUESTIONNAIRE (LEGACY ARCHIVE)</div>
+    <div class="export-card" style="margin-bottom:16px;">
+      <p><strong>This pipeline is retired.</strong> Course feedback now runs through the official Training Center FY27 EOCQ form, not this site. Data below is a read-only archive of cohorts who used the in-house questionnaire before the switch -- nothing new will land here. Live results for current cohorts are viewed directly in the official form's instructor/results page (ask Leanne or Brenda for that link).</p>
+    </div>
     <div id="eocq-content"><div class="loading">Select a cohort to load data.</div></div>
   </div>
 
