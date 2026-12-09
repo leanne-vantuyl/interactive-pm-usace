@@ -1009,9 +1009,9 @@ function updatePwPreview() {
 }
 
 // Cohort dropdown for the password form: list real cohorts, oldest-dated-class first.
-// USACE2700 is Leanne's own test cohort -- excluded here so it can't be picked by accident,
-// but it still appears in the main cohort selector above and keeps its own Supabase row.
-const PW_HIDDEN_COHORTS = ['USACE2700'];
+// USACE2700 is Leanne's own test cohort. It is included here (not hidden) since it is
+// actively used to test new features -- e.g. the EOCQ and Post-Test passwords below.
+const PW_HIDDEN_COHORTS = [];
 const MON = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
 function pwStartOf(c) {
   const m = /(\d{1,2})(?:\s*-\s*\d{1,2})?\s+([A-Za-z]+)\s+(\d{4})/.exec(c.name || '');
