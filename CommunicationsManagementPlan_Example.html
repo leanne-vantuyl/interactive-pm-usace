@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communications Management Plan &mdash; PMBOK-Style Example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8A84B;--gold-light:#E2C97E;--gold-dim:#8B7235;
+  --army-dark:#1A1F14;--army-mid:#252D1C;--army-green:#3D5229;
+  --white:#F5F2EB;--white-dim:#C8C4B8;
+  --accent:#7BA05B;--danger:#C0392B;--warn:#D4A017;
+  --border:rgba(200,168,75,0.2);--border-strong:rgba(200,168,75,0.5);
+  --cm-navy:#1B3A6B;--cm-navy-light:#3a64a8;
+  --body-bg:var(--army-dark);--body-surface:var(--army-mid);
+  --text-main:var(--white);--text-dim:var(--white-dim);
+  --tbl-even:rgba(27,58,107,0.15);--tbl-odd:rgba(27,58,107,0.05);
+  --font-scale:1;
+}
+[data-theme="light"]{
+  --body-bg:#F0EDE5;--body-surface:#FDFAF4;
+  --text-main:#1A1F14;--text-dim:#4A4A40;
+  --border:rgba(139,114,53,0.25);--border-strong:rgba(139,114,53,0.5);
+  --tbl-even:#EEF3FA;--tbl-odd:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-serif;font-size:calc(15px * var(--font-scale));line-height:1.65;min-height:100vh;}
+
+.topbar{position:sticky;top:0;z-index:100;background:var(--army-dark);border-bottom:1px solid var(--border);padding:0 1.5rem;height:52px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo-seal{font-size:1.4rem}
+.logo-primary{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--gold);letter-spacing:.03em}
+.logo-sub{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--white-dim);letter-spacing:.08em;text-transform:uppercase}
+.topbar-controls{display:flex;align-items:center;gap:.5rem}
+.back-link{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--gold-dim);text-decoration:none;padding:.3rem .6rem;border:1px solid var(--border);border-radius:4px;transition:color .15s,border-color .15s;}
+.back-link:hover{color:var(--gold);border-color:var(--border-strong)}
+.theme-toggle,.font-toggle{background:none;border:1px solid var(--border);border-radius:4px;color:var(--text-dim);cursor:pointer;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.05em;padding:.3rem .55rem;transition:all .15s;}
+.theme-toggle:hover,.font-toggle:hover{color:var(--gold);border-color:var(--border-strong)}
+
+.page-wrap{max-width:900px;margin:0 auto;padding:2.5rem 1rem 5rem}
+
+/* COVER BLOCK */
+.cover{border:2px solid var(--cm-navy);border-radius:8px;padding:2rem 2rem 1.5rem;margin-bottom:2rem;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--cm-navy);}
+.cover-program{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cm-navy-light);margin-bottom:.5rem;}
+.cover-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--gold);line-height:1.2;margin-bottom:.5rem;}
+.cover-subtitle{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:var(--white-dim);margin-bottom:1.5rem;}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem;font-size:.83rem;}
+.cover-field{display:flex;flex-direction:column;gap:.2rem;padding:.4rem 0;border-bottom:1px solid var(--border);}
+.cover-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);}
+.cover-value{color:var(--text-main);font-weight:500;}
+.cover-badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.25rem;background:rgba(27,58,107,0.2);border:1px solid rgba(27,58,107,0.4);border-radius:4px;padding:.35rem .75rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--cm-navy-light);}
+
+/* INTRO / DIFF BANNER */
+.diff-banner{background:rgba(200,168,75,0.07);border:1px solid rgba(200,168,75,0.25);border-radius:6px;padding:.9rem 1.1rem;margin-bottom:2.5rem;font-size:.84rem;color:var(--text-dim);line-height:1.7;}
+.diff-banner strong{color:var(--gold-light);display:block;margin-bottom:.4rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;}
+
+/* TOC */
+.toc{margin-bottom:2.5rem;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:6px;background:var(--body-surface);}
+.toc-title{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.75rem;}
+.toc-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.3rem;}
+.toc-list a{font-size:.83rem;color:var(--text-dim);text-decoration:none;display:flex;align-items:baseline;gap:.5rem;}
+.toc-list a:hover{color:var(--gold)}
+.toc-num{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--gold-dim);flex-shrink:0;}
+
+/* SECTIONS */
+.pmp-section{margin-bottom:3rem;scroll-margin-top:64px;}
+.section-hdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--cm-navy);}
+.section-num{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--cm-navy-light);background:rgba(27,58,107,0.15);border:1px solid rgba(27,58,107,0.3);border-radius:3px;padding:.2rem .5rem;white-space:nowrap;}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--gold);}
+
+.subsection{margin:1.25rem 0;}
+.sub-title{font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;color:var(--gold-light);margin-bottom:.5rem;letter-spacing:.01em;}
+.pmp-p{font-size:.88rem;color:var(--text-main);line-height:1.75;margin-bottom:.65rem;}
+.pmp-ul{margin:.4rem 0 .75rem 1.25rem;}
+.pmp-ul li{font-size:.88rem;color:var(--text-main);line-height:1.65;margin-bottom:.35rem;}
+
+/* TABLES */
+.pmp-table{width:100%;border-collapse:collapse;margin:.75rem 0 1.25rem;font-size:.82rem;}
+.pmp-table th{background:var(--cm-navy);color:#fff;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;padding:.5rem .65rem;text-align:left;}
+.pmp-table tr:nth-child(odd) td{background:var(--tbl-even);}
+.pmp-table tr:nth-child(even) td{background:var(--tbl-odd);}
+.pmp-table td{padding:.55rem .65rem;vertical-align:top;line-height:1.55;border-bottom:1px solid var(--border);}
+.pmp-table td:first-child{font-weight:600;color:var(--gold-light);}
+
+/* CALLOUT */
+.callout{margin:1rem 0;padding:.75rem 1rem;border-left:3px solid var(--cm-navy-light);background:rgba(27,58,107,0.08);border-radius:0 4px 4px 0;font-size:.84rem;color:var(--text-dim);line-height:1.65;}
+.callout strong{color:var(--gold-light);}
+
+/* GLOSSARY */
+.gloss-grid{display:grid;grid-template-columns:1fr;gap:.6rem;margin:.75rem 0 1rem;}
+.gloss-item{display:grid;grid-template-columns:170px 1fr;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem;}
+.gloss-term{font-family:'DM Mono',monospace;font-weight:600;color:var(--gold-light);}
+.gloss-def{color:var(--text-dim);line-height:1.6;}
+
+/* ESCALATION */
+.escal-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:1rem 0;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.escal-step{flex:1;min-width:150px;padding:.8rem .9rem;position:relative;}
+.escal-step:nth-child(odd){background:var(--body-surface);}
+.escal-step:not(:last-child)::after{content:'\2192';position:absolute;right:-1px;top:50%;transform:translateY(-50%);color:var(--gold-dim);font-size:1rem;z-index:2;}
+.escal-level{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cm-navy-light);margin-bottom:.3rem;}
+.escal-who{font-weight:600;font-size:.85rem;margin-bottom:.2rem;}
+.escal-when{font-size:.74rem;color:var(--text-dim);line-height:1.5;}
+
+/* REV HISTORY */
+.rev-table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.8rem;}
+.rev-table th{background:var(--body-surface);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dim);padding:.4rem .6rem;text-align:left;border-bottom:1px solid var(--border-strong);}
+.rev-table td{padding:.4rem .6rem;border-bottom:1px solid var(--border);color:var(--text-dim);}
+
+/* APPROVAL */
+.approval-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem;}
+.approval-box{border:1px solid var(--border);border-radius:6px;padding:1rem;}
+.approval-role{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.4rem;}
+.approval-name{font-size:.9rem;font-weight:600;color:var(--text-main);margin-bottom:.2rem;}
+.approval-title{font-size:.78rem;color:var(--text-dim);margin-bottom:.8rem;}
+.sig-line{border-top:1px solid var(--border-strong);margin-top:1rem;padding-top:.3rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;color:var(--gold-dim);display:flex;justify-content:space-between;}
+
+@media(max-width:640px){
+  .cover-grid{grid-template-columns:1fr;}
+  .toc-list{grid-template-columns:1fr;}
+  .approval-grid{grid-template-columns:1fr;}
+  .gloss-item{grid-template-columns:1fr;}
+  .escal-step:not(:last-child)::after{content:'\2193';right:auto;left:50%;top:auto;bottom:-1px;transform:translateX(-50%);}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="brand" href="index.html">
+    <span class="logo-seal">&#9881;</span>
+    <div>
+      <div class="logo-primary">PROSPECT 355</div>
+      <div class="logo-sub">Interactive Course &middot; USACE KMP-PPM</div>
+    </div>
+  </a>
+  <div class="topbar-controls">
+    <a class="back-link" href="Toolbelt.html#communication">&#8592; Toolbelt</a>
+    <button class="theme-toggle" onclick="toggleTheme()">&#9680;</button>
+    <button class="font-toggle" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-program">Subsidiary Plan to the PMP &middot; Example Document</div>
+    <div class="cover-title">Communications Management Plan</div>
+    <div class="cover-subtitle">Building 4521 Renovation &mdash; USACE Riverside District</div>
+    <div class="cover-grid">
+      <div class="cover-field"><span class="cover-label">Project Number</span><span class="cover-value">OMP-2026-4521 / P2 No. 148521</span></div>
+      <div class="cover-field"><span class="cover-label">Program Area</span><span class="cover-value">Civil Works / Operations &amp; Maintenance</span></div>
+      <div class="cover-field"><span class="cover-label">Project Manager</span><span class="cover-value">Maria Chen, PMP</span></div>
+      <div class="cover-field"><span class="cover-label">Sponsor</span><span class="cover-value">Col. Ashford</span></div>
+      <div class="cover-field"><span class="cover-label">Parent Document</span><span class="cover-value">Project Management Plan, Section 6</span></div>
+      <div class="cover-field"><span class="cover-label">Plan Version</span><span class="cover-value">1.0 &mdash; Approved 12 Mar 2025 (Planning)</span></div>
+    </div>
+    <div class="cover-badge">&#9632; FOR OFFICIAL TRAINING USE ONLY &mdash; EXAMPLE DOCUMENT</div>
+  </div>
+
+  <!-- INTRO BANNER -->
+  <div class="diff-banner">
+    <strong>What this document is</strong>
+    This is a stand-alone Communications Management Plan, built the way PMBOK describes it and the way REF8007-series guidance expects it to look as a subsidiary plan of the PMP: a living reference for who gets what information, how, and how often, set once at Planning and revisited when stakeholders or methods change &mdash; not a narrative of events. It uses Maria Chen's Building 4521 Renovation and PDT for continuity with the rest of the course, but every figure, date, and name here is fictional. For how these same communication habits actually played out case file by case file, see the <a href="CommunicationPlan_Example.html" style="color:var(--gold);">narrative Communication Plan example</a> instead &mdash; that one shows the behavior; this one shows the document.
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#s1"><span class="toc-num">1</span>Purpose &amp; Document Control</a></li>
+      <li><a href="#s2"><span class="toc-num">2</span>Communication Requirements Analysis</a></li>
+      <li><a href="#s3"><span class="toc-num">3</span>Communications Matrix</a></li>
+      <li><a href="#s4"><span class="toc-num">4</span>Methods, Technology &amp; Resources</a></li>
+      <li><a href="#s5"><span class="toc-num">5</span>Meeting &amp; Reporting Cadence</a></li>
+      <li><a href="#s6"><span class="toc-num">6</span>Escalation Process</a></li>
+      <li><a href="#s7"><span class="toc-num">7</span>Constraints &amp; Assumptions</a></li>
+      <li><a href="#s8"><span class="toc-num">8</span>Glossary</a></li>
+      <li><a href="#s9"><span class="toc-num">9</span>Plan Maintenance &amp; Revision History</a></li>
+      <li><a href="#s10"><span class="toc-num">10</span>Approval</a></li>
+    </ul>
+  </div>
+
+  <!-- S1: PURPOSE & DOCUMENT CONTROL -->
+  <div class="pmp-section" id="s1">
+    <div class="section-hdr"><span class="section-num">Section 1</span><span class="section-title">Purpose &amp; Document Control</span></div>
+
+    <div class="subsection">
+      <div class="sub-title">1.1 Purpose</div>
+      <p class="pmp-p">This Communications Management Plan defines how project information is generated, collected, distributed, stored, and retrieved for the Building 4521 Renovation, and specifies who is responsible for each. It exists to make sure the right people get the right information, in the right format, at the right time &mdash; no more, no less. It is a subsidiary plan of the Project Management Plan (PMP) and is referenced from PMP Section 6.</p>
+      <p class="pmp-p">This plan was developed from the Stakeholder Register and Stakeholder Engagement Plan completed during Initiation and Planning, and is maintained by the Project Manager for the life of the project.</p>
+    </div>
+
+    <div class="subsection">
+      <div class="sub-title">1.2 Document Control</div>
+      <table class="pmp-table">
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Document Owner</td><td>Maria Chen, PMP &mdash; Project Manager</td></tr>
+        <tr><td>Approved By</td><td>Col. Ashford, Sponsor</td></tr>
+        <tr><td>Current Version</td><td>1.0</td></tr>
+        <tr><td>Effective Date</td><td>12 Mar 2025</td></tr>
+        <tr><td>Next Scheduled Review</td><td>At each major baseline change, or no later than Execution phase entry (PROC3000)</td></tr>
+        <tr><td>Storage Location</td><td>Project file in the district's document repository, referenced from the PMP</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- S2: COMMUNICATION REQUIREMENTS ANALYSIS -->
+  <div class="pmp-section" id="s2">
+    <div class="section-hdr"><span class="section-num">Section 2</span><span class="section-title">Communication Requirements Analysis</span></div>
+
+    <div class="subsection">
+      <div class="sub-title">2.1 How Requirements Were Determined</div>
+      <p class="pmp-p">Communication requirements were derived from the Stakeholder Register by asking, for each stakeholder: what decisions or information do they need from this project, what decisions or information does this project need from them, and what is the cost of a communication failure with them. The number of potential communication channels on this PDT (PM, Sponsor, DPM, Cost Engineer, Scheduler, Scheduling Support, Mechanical Design Engineer, Contractor, Real Estate, and the PPM Community of Practice) is 10 stakeholders, or 45 potential channels (n(n-1)/2) &mdash; the reason a structured plan exists rather than ad hoc contact.</p>
+    </div>
+
+    <div class="subsection">
+      <div class="sub-title">2.2 Stakeholder Communication Needs</div>
+      <table class="pmp-table">
+        <tr><th>Stakeholder</th><th>Interest / Influence</th><th>Needs From Project</th><th>Project Needs From Them</th></tr>
+        <tr><td>Sponsor (Col. Ashford)</td><td>High / High</td><td>Progress against scope, schedule, cost baselines; early notice of any baseline change</td><td>Timely decisions on scope requests; funding/priority support</td></tr>
+        <tr><td>District Program Manager (DPM)</td><td>Medium / High</td><td>Portfolio-level status: schedule variance, cost variance, open risks</td><td>Guidance on funding ceiling and portfolio priority</td></tr>
+        <tr><td>Cost Engineer (Dana)</td><td>High / Medium</td><td>Scope and schedule changes with cost impact</td><td>Current obligation, expenditure, and funding-gap data</td></tr>
+        <tr><td>Scheduler (Marcus) &amp; Scheduling Support (Pat)</td><td>High / Medium</td><td>Scope changes and field conditions affecting sequencing</td><td>Current schedule status, float, and critical-path risk</td></tr>
+        <tr><td>Mechanical Design Engineer (Priya Anand)</td><td>High / Medium</td><td>Design decisions and approved scope affecting mechanical systems</td><td>Basis of estimate, design status, technical risk</td></tr>
+        <tr><td>Contractor</td><td>High / Medium</td><td>Authorized scope, approved changes, site access windows</td><td>Submittals, RFIs, schedule updates, notice of field conditions</td></tr>
+        <tr><td>PPM Community of Practice</td><td>Low / Low</td><td>Lessons learned at closeout</td><td>Nothing routine; informational only</td></tr>
+      </table>
+      <div class="callout"><strong>Why this table exists:</strong> it is the bridge between the Stakeholder Register (who matters and why) and the Communications Matrix in Section 3 (what actually gets sent to them). Skipping this step is how PDTs end up sending the DPM a document built for the Sponsor, or leaving the Contractor to find out about a scope change secondhand.</div>
+    </div>
+  </div>
+
+  <!-- S3: COMMUNICATIONS MATRIX -->
+  <div class="pmp-section" id="s3">
+    <div class="section-hdr"><span class="section-num">Section 3</span><span class="section-title">Communications Matrix</span></div>
+
+    <div class="subsection">
+      <div class="sub-title">3.1 Standing Communications</div>
+      <table class="pmp-table">
+        <tr><th>Audience</th><th>Content</th><th>Purpose</th><th>Method</th><th>Frequency</th><th>Owner</th></tr>
+        <tr><td>PDT (internal)</td><td>Agenda, status, action items, risk updates</td><td>Coordinate work, assign/track actions</td><td>In-person / virtual PDT meeting</td><td>Bi-weekly (Planning); Weekly (Execution)</td><td>PM</td></tr>
+        <tr><td>Sponsor</td><td>Scope, schedule, cost status; any baseline variance</td><td>Decision support; maintain sponsor confidence</td><td>Written summary + briefing</td><td>Monthly; immediate if a baseline changes</td><td>PM</td></tr>
+        <tr><td>DPM</td><td>Schedule Variance (SV), Cost Variance (CV), SPI/CPI, top risks</td><td>Portfolio-level visibility</td><td>Written program review (data pulled from P2/CEFMS)</td><td>Monthly</td><td>PM</td></tr>
+        <tr><td>Cost Engineer / Scheduler</td><td>Approved changes, field conditions, forecast updates</td><td>Keep cost and schedule baselines current</td><td>PDT meeting + direct follow-up</td><td>Weekly during Execution</td><td>PM</td></tr>
+        <tr><td>Contractor</td><td>Authorized scope, RFI responses, submittal status, site access</td><td>Keep construction moving within authorized scope</td><td>Written correspondence; weekly progress meeting</td><td>Weekly during Execution</td><td>PM / COR</td></tr>
+        <tr><td>Real Estate Section</td><td>Real property record updates</td><td>Close out real property actions</td><td>Coordination meeting</td><td>At closeout</td><td>PM</td></tr>
+        <tr><td>PPM Community of Practice</td><td>Lessons learned, notable practices</td><td>Share learning across the enterprise</td><td>AAR summary</td><td>At closeout</td><td>PM</td></tr>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="sub-title">3.2 Event-Driven Communications</div>
+      <p class="pmp-p">Not every communication fits a fixed schedule. These are triggered by an event rather than a calendar, which is why they appear separately from the standing cadence above.</p>
+      <table class="pmp-table">
+        <tr><th>Trigger</th><th>Audience</th><th>Required Action</th><th>Timeframe</th></tr>
+        <tr><td>A proposed scope change arrives informally (e.g., a sponsor request during a site walk)</td><td>PM, then Sponsor, Cost Engineer</td><td>Log in the Stakeholder Requirements Register; confirm back in writing before it is treated as scope</td><td>Same day</td></tr>
+        <tr><td>A schedule or cost baseline variance exceeds the threshold in the PMP (10% or $100,000, whichever is less)</td><td>Sponsor, DPM</td><td>Written variance narrative: what happened, root cause, corrective action</td><td>Within 5 business days of identification</td></tr>
+        <tr><td>A new risk is identified that is rated High (score 17&ndash;25)</td><td>PDT, Sponsor</td><td>Enter in Risk Register with owner and trigger; notify Sponsor if response requires a decision</td><td>Within 48 hours</td></tr>
+        <tr><td>A change requires authorization beyond the PM's delegated authority</td><td>Contracting Officer, Sponsor, DPM</td><td>Formal change request routed per the Change Authority Matrix (PMP Section 7)</td><td>Before work proceeds</td></tr>
+        <tr><td>A communication failure or missed commitment occurs</td><td>Affected stakeholder, PM</td><td>Direct acknowledgment and correction; no communication failure is addressed by silence</td><td>As soon as identified</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- S4: METHODS, TECHNOLOGY & RESOURCES -->
+  <div class="pmp-section" id="s4">
+    <div class="section-hdr"><span class="section-num">Section 4</span><span class="section-title">Methods, Technology &amp; Resources</span></div>
+
+    <div class="subsection">
+      <div class="sub-title">4.1 Communication Methods</div>
+      <p class="pmp-p">Per the Project Manager Toolkit's channel guidance, the method is chosen deliberately, not by habit. A short rule of thumb: oral is for discussion and relationship-building where tone and immediate back-and-forth matter; written is for anything that needs to be a record, be precise, or survive being forwarded; hybrid &mdash; an oral conversation with a written confirmation &mdash; is the right default whenever a verbal exchange produces a decision, a direction, or a commitment, since a verbal approval is not itself a captured requirement.</p>
+      <table class="pmp-table">
+        <tr><th>Method</th><th>When Used</th><th>Tool / Technology</th></tr>
+        <tr><td>Oral / verbal</td><td>Discussion, brainstorming, relationship-sensitive conversations, time-critical coordination</td><td>In-person, phone, video call</td></tr>
+        <tr><td>Written / formal</td><td>Decisions, approvals, authorizations, anything needing a retrievable record</td><td>Memo, email with read receipt, formal correspondence</td></tr>
+        <tr><td>Hybrid</td><td>A verbal exchange that produces a decision, direction, or commitment</td><td>Conversation followed same-day by a written confirmation email or register entry</td></tr>
+        <tr><td>System of record</td><td>Cost, schedule, and risk status that must be auditable</td><td>CEFMS / P2 (cost), PROMIS / Primavera P6 (schedule), Risk Register</td></tr>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="sub-title">4.2 Resources</div>
+      <ul class="pmp-ul">
+        <li>PM time: approximately 3&ndash;5 hours/week dedicated to status reporting and stakeholder coordination during Execution</li>
+        <li>Document repository: project file in the district's document repository, accessible to the full PDT</li>
+        <li>Meeting platform: standard district video conferencing tool for any PDT member not co-located</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- S5: MEETING & REPORTING CADENCE -->
+  <div class="pmp-section" id="s5">
+    <div class="section-hdr"><span class="section-num">Section 5</span><span class="section-title">Meeting &amp; Reporting Cadence</span></div>
+
+    <table class="pmp-table">
+      <tr><th>Meeting / Report</th><th>Participants</th><th>Frequency</th><th>Output</th></tr>
+      <tr><td>PDT Status Meeting</td><td>Full PDT</td><td>Bi-weekly (Planning); Weekly (Execution)</td><td>Agenda, notes, action log (24-hour turnaround)</td></tr>
+      <tr><td>Sponsor Review</td><td>PM, Sponsor</td><td>Monthly; ad hoc if a baseline changes</td><td>Written summary + verbal briefing</td></tr>
+      <tr><td>DPM Program Review</td><td>PM, DPM</td><td>Monthly</td><td>Written program status (SV, CV, SPI, CPI, top risks)</td></tr>
+      <tr><td>Contractor Progress Meeting</td><td>PM / COR, Contractor</td><td>Weekly during Execution</td><td>Meeting minutes, open RFI/submittal log</td></tr>
+      <tr><td>Risk Review</td><td>PDT</td><td>Each PDT meeting (standing agenda item)</td><td>Updated Risk Register</td></tr>
+      <tr><td>After Action Review (AAR)</td><td>Full PDT, Sponsor invited</td><td>At closeout</td><td>Lessons-learned summary to PPM Community of Practice</td></tr>
+    </table>
+    <div class="callout"><strong>A meeting is a communication method, not a status in itself:</strong> every standing meeting above has a defined agenda, a parking lot for off-agenda items, and a written output within 24 hours. A meeting that produces no written record is, for this plan's purposes, an oral communication that was never confirmed.</div>
+  </div>
+
+  <!-- S6: ESCALATION PROCESS -->
+  <div class="pmp-section" id="s6">
+    <div class="section-hdr"><span class="section-num">Section 6</span><span class="section-title">Escalation Process</span></div>
+    <p class="pmp-p">When a communication fails &mdash; a decision is not made in time, an issue is not resolved at the level it was raised, or a stakeholder is not responsive &mdash; it escalates on a fixed timeline rather than waiting indefinitely.</p>
+
+    <div class="escal-flow">
+      <div class="escal-step">
+        <div class="escal-level">Level 1</div>
+        <div class="escal-who">PDT Member &rarr; PM</div>
+        <div class="escal-when">Raised directly; PM response expected within 1 business day</div>
+      </div>
+      <div class="escal-step">
+        <div class="escal-level">Level 2</div>
+        <div class="escal-who">PM &rarr; Sponsor</div>
+        <div class="escal-when">If unresolved after 3 business days, or if the issue affects scope, schedule, or cost baseline</div>
+      </div>
+      <div class="escal-step">
+        <div class="escal-level">Level 3</div>
+        <div class="escal-who">PM / Sponsor &rarr; DPM</div>
+        <div class="escal-when">If unresolved after 5 business days, or if it requires portfolio-level funding or priority decisions</div>
+      </div>
+      <div class="escal-step">
+        <div class="escal-level">Level 4</div>
+        <div class="escal-who">DPM &rarr; District Leadership</div>
+        <div class="escal-when">If the issue threatens the project's viability or requires authority beyond the DPM</div>
+      </div>
+    </div>
+    <div class="callout"><strong>Escalation is not failure:</strong> it is a defined part of this plan, not a sign the PM could not handle something. What is a failure is letting an unresolved issue sit past its timeline without anyone above the PM knowing it exists.</div>
+  </div>
+
+  <!-- S7: CONSTRAINTS & ASSUMPTIONS -->
+  <div class="pmp-section" id="s7">
+    <div class="section-hdr"><span class="section-num">Section 7</span><span class="section-title">Constraints &amp; Assumptions</span></div>
+
+    <div class="subsection">
+      <div class="sub-title">7.1 Constraints</div>
+      <ul class="pmp-ul">
+        <li>Cost and funding data (CEFMS/P2 reports) are Controlled Unclassified Information (CUI) and may not be included in briefings, slides, or distribution lists outside the PDT and approving officials without the markings and handling CUI requires.</li>
+        <li>No personally identifiable information (PII) beyond names and official duty roles is included in any distributed communication.</li>
+        <li>All formal correspondence with the Contractor follows the Contracting Officer's authorized communication channel; the PM does not authorize changes directly.</li>
+        <li>Records are retained per the district's records schedule; meeting notes and the Risk Register are retained through project closeout plus the applicable retention period.</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="sub-title">7.2 Assumptions</div>
+      <ul class="pmp-ul">
+        <li>All PDT members have access to the project's shared document repository and standard district video conferencing.</li>
+        <li>The Sponsor and DPM identified in this plan remain in their roles for the project's duration; a change in either triggers a plan update per Section 9.</li>
+        <li>English is the working language for all project communications.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- S8: GLOSSARY -->
+  <div class="pmp-section" id="s8">
+    <div class="section-hdr"><span class="section-num">Section 8</span><span class="section-title">Glossary</span></div>
+    <div class="gloss-grid">
+      <div class="gloss-item"><span class="gloss-term">PDT</span><span class="gloss-def">Project Delivery Team &mdash; the core group executing the project day to day.</span></div>
+      <div class="gloss-item"><span class="gloss-term">DPM</span><span class="gloss-def">District Program Manager &mdash; portfolio-level oversight above the individual PM.</span></div>
+      <div class="gloss-item"><span class="gloss-term">SV / CV</span><span class="gloss-def">Schedule Variance / Cost Variance &mdash; the difference between planned and actual performance.</span></div>
+      <div class="gloss-item"><span class="gloss-term">SPI / CPI</span><span class="gloss-def">Schedule / Cost Performance Index &mdash; ratio measures of schedule and cost efficiency.</span></div>
+      <div class="gloss-item"><span class="gloss-term">COR</span><span class="gloss-def">Contracting Officer's Representative &mdash; the PM's (or designee's) authorized point of contact for day-to-day contract administration.</span></div>
+      <div class="gloss-item"><span class="gloss-term">CUI</span><span class="gloss-def">Controlled Unclassified Information &mdash; information requiring safeguarding and dissemination controls, such as cost/obligation data in CEFMS and P2.</span></div>
+      <div class="gloss-item"><span class="gloss-term">AAR</span><span class="gloss-def">After Action Review &mdash; a structured closeout discussion of what worked, what did not, and what to carry forward.</span></div>
+    </div>
+  </div>
+
+  <!-- S9: PLAN MAINTENANCE & REVISION HISTORY -->
+  <div class="pmp-section" id="s9">
+    <div class="section-hdr"><span class="section-num">Section 9</span><span class="section-title">Plan Maintenance &amp; Revision History</span></div>
+    <p class="pmp-p">This plan is reviewed by the PM at each major baseline change and, at minimum, at each PDBP phase transition. A revision is logged below whenever a stakeholder, method, frequency, or escalation path changes.</p>
+    <table class="rev-table">
+      <tr><th>Version</th><th>Date</th><th>Change</th><th>Approved By</th></tr>
+      <tr><td>1.0</td><td>12 Mar 2025</td><td>Initial plan, approved at Planning baseline (PROC2070)</td><td>Col. Ashford, Sponsor</td></tr>
+    </table>
+  </div>
+
+  <!-- S10: APPROVAL -->
+  <div class="pmp-section" id="s10">
+    <div class="section-hdr"><span class="section-num">Section 10</span><span class="section-title">Approval</span></div>
+    <p class="pmp-p">By signing below, each party acknowledges that they have reviewed this Communications Management Plan and agree to the roles, methods, and cadence established herein.</p>
+
+    <div class="approval-grid">
+      <div class="approval-box">
+        <div class="approval-role">Project Manager</div>
+        <div class="approval-name">Maria Chen, PMP</div>
+        <div class="approval-title">Project Manager, Riverside District</div>
+        <div class="sig-line"><span>Signature</span><span>Date</span></div>
+      </div>
+      <div class="approval-box">
+        <div class="approval-role">Sponsor</div>
+        <div class="approval-name">Col. Ashford</div>
+        <div class="approval-title">Sponsor, Building 4521 Renovation</div>
+        <div class="sig-line"><span>Signature</span><span>Date</span></div>
+      </div>
+    </div>
+
+    <p class="pmp-p" style="margin-top:2rem;font-size:.78rem;color:var(--text-dim);text-align:center;">USACE KMP-PPM &nbsp;|&nbsp; FOR OFFICIAL TRAINING USE ONLY &nbsp;|&nbsp; PROSPECT 355 Example Document</p>
+  </div>
+
+</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');try{localStorage.setItem('pmp-theme',h.getAttribute('data-theme'))}catch(e){}}
+function cycleFont(){const r=document.documentElement;const c=parseFloat(r.style.getPropertyValue('--font-scale')||'1');const n=c>=1.2?0.9:c+0.15;r.style.setProperty('--font-scale',n.toFixed(2));try{localStorage.setItem('pmp-font',n.toFixed(2))}catch(e){}}
+(function(){try{const t=localStorage.getItem('pmp-theme');if(t)document.documentElement.setAttribute('data-theme',t);const f=localStorage.getItem('pmp-font');if(f)document.documentElement.style.setProperty('--font-scale',f)}catch(e){}})();
+</script>
+</body>
+</html>
