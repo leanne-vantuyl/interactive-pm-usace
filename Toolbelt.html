@@ -404,292 +404,175 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 <h1 class="title-main">The PM&#39;s Toolbelt</h1>
 <p class="lede">Everything a USACE PM reaches for, organized into folders: the PDBP lifecycle, the real systems PMs use day to day, the planning documents a PDT builds, worksheets for roles, meetings, risk, and closeout, and the people-side tools for strengths, conflict, and feedback. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
 <nav class="tb-grid" aria-label="Toolbelt folders">
-<a class="tb-tile" href="#pdbp-lifecycle" onclick="openFolder('pdbp-lifecycle');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10227;</span><span class="tb-tile-title">PDBP Lifecycle</span><span class="tb-tile-count">4 items</span></a>
-<a class="tb-tile" href="#systems" onclick="openFolder('systems');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9881;</span><span class="tb-tile-title">Systems of Record</span><span class="tb-tile-count">11 items</span></a>
-<a class="tb-tile" href="#pdt-charter" onclick="openFolder('pdt-charter');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9873;</span><span class="tb-tile-title">PDT Charter</span><span class="tb-tile-count">3 items</span></a>
-<a class="tb-tile" href="#roles-raci" onclick="openFolder('roles-raci');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9741;</span><span class="tb-tile-title">Roles &amp; RACI</span><span class="tb-tile-count">3 items</span></a>
-<a class="tb-tile" href="#pmp" onclick="openFolder('pmp');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;</span><span class="tb-tile-title">Project Management Plan</span><span class="tb-tile-count">4 items</span></a>
-<a class="tb-tile" href="#stakeholders" onclick="openFolder('stakeholders');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9737;</span><span class="tb-tile-title">Stakeholder Engagement</span><span class="tb-tile-count">4 items</span></a>
-<a class="tb-tile" href="#communication" onclick="openFolder('communication');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9993;</span><span class="tb-tile-title">Communication</span><span class="tb-tile-count">3 items</span></a>
-<a class="tb-tile" href="#meetings" onclick="openFolder('meetings');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9201;</span><span class="tb-tile-title">Meetings</span><span class="tb-tile-count">5 items</span></a>
-<a class="tb-tile" href="#risk" onclick="openFolder('risk');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9888;</span><span class="tb-tile-title">Risk</span><span class="tb-tile-count">5 items</span></a>
-<a class="tb-tile" href="#contracting-funding" onclick="openFolder('contracting-funding');return false;"><span class="tb-tile-icon" aria-hidden="true">&#36;</span><span class="tb-tile-title">Contracting &amp; Funding</span><span class="tb-tile-count">2 items</span></a>
-<a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">4 items</span></a>
-<a class="tb-tile" href="#closeout" onclick="openFolder('closeout');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10004;</span><span class="tb-tile-title">Closeout &amp; Lessons Learned</span><span class="tb-tile-count">3 items</span></a>
 <a class="tb-tile" href="#cliftonstrengths" onclick="openFolder('cliftonstrengths');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9733;</span><span class="tb-tile-title">CliftonStrengths</span><span class="tb-tile-count">11 items</span></a>
-<a class="tb-tile" href="#teaming" onclick="openFolder('teaming');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8635;</span><span class="tb-tile-title">Team Development</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#closeout" onclick="openFolder('closeout');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10004;</span><span class="tb-tile-title">Closeout &amp; Lessons Learned</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#communication" onclick="openFolder('communication');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9993;</span><span class="tb-tile-title">Communication</span><span class="tb-tile-count">3 items</span></a>
 <a class="tb-tile" href="#conflict" onclick="openFolder('conflict');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9878;</span><span class="tb-tile-title">Conflict</span><span class="tb-tile-count">3 items</span></a>
-
-<a class="tb-tile" href="#feedback" onclick="openFolder('feedback');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8644;</span><span class="tb-tile-title">Feedback</span><span class="tb-tile-count">6 items</span></a></nav>
+<a class="tb-tile" href="#contracting-funding" onclick="openFolder('contracting-funding');return false;"><span class="tb-tile-icon" aria-hidden="true">&#36;</span><span class="tb-tile-title">Contracting &amp; Funding</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#feedback" onclick="openFolder('feedback');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8644;</span><span class="tb-tile-title">Feedback</span><span class="tb-tile-count">6 items</span></a>
+<a class="tb-tile" href="#meetings" onclick="openFolder('meetings');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9201;</span><span class="tb-tile-title">Meetings</span><span class="tb-tile-count">5 items</span></a>
+<a class="tb-tile" href="#pdbp-lifecycle" onclick="openFolder('pdbp-lifecycle');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10227;</span><span class="tb-tile-title">PDBP Lifecycle</span><span class="tb-tile-count">4 items</span></a>
+<a class="tb-tile" href="#pdt-charter" onclick="openFolder('pdt-charter');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9873;</span><span class="tb-tile-title">PDT Charter</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#pmp" onclick="openFolder('pmp');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;</span><span class="tb-tile-title">Project Management Plan</span><span class="tb-tile-count">4 items</span></a>
+<a class="tb-tile" href="#risk" onclick="openFolder('risk');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9888;</span><span class="tb-tile-title">Risk</span><span class="tb-tile-count">5 items</span></a>
+<a class="tb-tile" href="#roles-raci" onclick="openFolder('roles-raci');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9741;</span><span class="tb-tile-title">Roles &amp; RACI</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#stakeholders" onclick="openFolder('stakeholders');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9737;</span><span class="tb-tile-title">Stakeholder Engagement</span><span class="tb-tile-count">4 items</span></a>
+<a class="tb-tile" href="#systems" onclick="openFolder('systems');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9881;</span><span class="tb-tile-title">Systems of Record</span><span class="tb-tile-count">11 items</span></a>
+<a class="tb-tile" href="#teaming" onclick="openFolder('teaming');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8635;</span><span class="tb-tile-title">Team Development</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">4 items</span></a></nav>
 <div class="tb-backbar" id="tb-backbar"><button type="button" class="tb-link-btn" onclick="showAllFolders()">&larr; All Toolbelt folders</button><span class="tb-backbar-nav"><button type="button" class="tb-link-btn" id="tb-prev" onclick="stepFolder(-1)"></button><button type="button" class="tb-link-btn" id="tb-next" onclick="stepFolder(1)"></button></span></div>
-<details class="tb-folder" id="pdbp-lifecycle">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#10227;</span><span class="tb-folder-text"><span class="tb-folder-title">PDBP Lifecycle</span><span class="tb-folder-desc">Initiation through Closeout: the processes behind every case file, per EM 5-1-11, plus how to access the related ATIS courses</span></span><span class="tb-count">4 items</span></summary>
+<details class="tb-folder" id="cliftonstrengths">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9733;</span><span class="tb-folder-text"><span class="tb-folder-title">CliftonStrengths</span><span class="tb-folder-desc">Debrief handout, Gallup video, audio, team deck, and 7 worksheets</span></span><span class="tb-count">11 items</span></summary>
 <div class="tb-folder-body">
-<div class="tb-sub">Interactive Map</div>
-<details class="proc-card" id="pdbp-map">
-<summary><span class="tb-type">MAP</span><span class="proc-card-title">The PDBP Lifecycle Map</span></summary>
+<div class="tb-context"><p><strong>CliftonStrengths runs as a third instructor voice throughout PROSPECT 355.</strong> SF introduces the framework on Day 1 and revisits it at each day&rsquo;s opening review, connecting the 34 themes to what participants are living inside the case files. Every case file closes with a Strengths Lens that rotates through each participant&rsquo;s top five themes.</p><p>Gallup resources are provided for PROSPECT 355 use. PDFs open in the browser and can be downloaded; the team deck is download-only.</p></div>
+<div class="tb-sub">Course Tools</div>
+<details class="proc-card" id="sf-debrief-handout">
+<summary><span class="tb-type">HTML</span><span class="proc-card-title">Strengths Debrief Handout</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Interactive Reference &middot; Initiation, Planning, Execution, Closeout</p>
-<p class="proc-card-desc">The legend for the whole course. Every case file sits at a specific point in the Project &amp; Program Delivery Business Process. Click any process or reference on the map to see what it covers and which case files put it into practice.</p>
-<div class="tb-actions"><a class="tb-btn" href="PROC_Map.html">Open the Lifecycle Map &rarr;</a></div>
+<p class="proc-card-desc">A printable, personalized handout. It pulls each participant&rsquo;s top five themes and builds a debrief prompt for every case file, with space for reflection.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="SF_Debrief_Handout.html">Open Debrief Handout &rarr;</a></div>
 </div>
 </details>
-<div class="tb-sub">Governing Regulation</div>
-<details class="proc-card" id="er-5-1-district">
-<summary><span class="proc-card-title">ER 5-1-District</span></summary>
+<div class="tb-sub">Video &amp; Audio</div>
+<details class="proc-card" id="cs-video">
+<summary><span class="tb-type">MP4</span><span class="proc-card-title">Start With Talent</span></summary>
 <div class="proc-card-body">
-<p class="proc-card-desc">The Engineer Regulation governing project management responsibilities and business processes at the district level -- the foundational doctrine EM 5-1-11 and the PDBP case files put into practice.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="https://publibrary.sec.usace.army.mil/api/download?id=2a0f14cf-d096-40b4-af4d-f60fe7a1cf7c&amp;filename=ER%205-1-DISTRICT_FINAL_27Jul2026.pdf&amp;token=&amp;preview=true" target="_blank" rel="noopener noreferrer">Open ER 5-1-District &rarr;</a></div>
+<p class="tb-meta">Gallup &middot; Video &middot; Supplemental Viewing</p>
+<video controls preload="none" class="tb-video"><source src="gallup/Start_With_Talent.mp4" type="video/mp4">Your browser does not support video. <a href="gallup/Start_With_Talent.mp4">Download the video</a>.</video>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="gallup/Start_With_Talent.mp4" download="Start_With_Talent.mp4">Download Video &darr;</a></div>
 </div>
 </details>
-<div class="tb-sub">Related Training (ATIS)</div>
-<details class="proc-card" id="course-762">
-<summary><span class="proc-card-title">Course 762 &mdash; Introduction to PDBP</span></summary>
+<details class="proc-card" id="cs-audio">
+<summary><span class="tb-type">M4A</span><span class="proc-card-title">Turn Your Quirks Into Strengths</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Web-Based &middot; ~2 Hours &middot; 3 Modules &middot; 10-Question Assessment, 70% to Pass</p>
-<p class="proc-card-desc">The entry-level overview of how USACE delivers programs and projects to stakeholders -- for program managers, project managers, PDT members, program analysts, and anyone who needs a working understanding of the PDBP.</p>
-<p class="proc-no-cf">Access via <a href="https://learn.atis.army.mil/education/?tenant=usace" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">learn.atis.army.mil</a> (PKI/CAC login) -- Catalog &rarr; search "Introduction to Project Delivery Business Process" &rarr; self-enroll. POC: Mr. Steve Dial, <a href="mailto:steven.c.dial@usace.army.mil" style="color:var(--gold);">steven.c.dial@usace.army.mil</a>.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="training/Course_762_Intro_to_PDBP_LOI.pdf" target="_blank" rel="noopener noreferrer">Open Course 762 Letter of Instructions &rarr;</a></div>
+<p class="tb-meta">Gallup &middot; Audio &middot; Supplemental Listening</p>
+<audio controls preload="none" class="tb-audio"><source src="gallup/Turn_Your_Quirks_Into_Strengths.m4a" type="audio/mp4">Your browser does not support audio. <a href="gallup/Turn_Your_Quirks_Into_Strengths.m4a">Download the audio</a>.</audio>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="gallup/Turn_Your_Quirks_Into_Strengths.m4a" download="Turn_Your_Quirks_Into_Strengths.m4a">Download Audio &darr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="course-763">
-<summary><span class="proc-card-title">Course 763 &mdash; Working with PDBP</span></summary>
+<div class="tb-sub">Team Presentation</div>
+<details class="proc-card" id="cs-team-deck">
+<summary><span class="tb-type">PPTX</span><span class="proc-card-title">CliftonStrengths Team Presentation</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Web-Based &middot; ~2 Hours &middot; 3 Modules &middot; 20-Question Assessment, 70% to Pass</p>
-<p class="proc-card-desc">The follow-on course: introducing every PDT member to the USACE Project Delivery Business Process in greater depth than Course 762 -- a natural next step once the basics are in place.</p>
-<p class="proc-no-cf">Access via <a href="https://learn.atis.army.mil/education/?tenant=usace" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">learn.atis.army.mil</a> (PKI/CAC login) -- Catalog &rarr; search "Working with Project Delivery Business Process (PDBP)" &rarr; self-enroll. POC: Mr. Steve Dial, <a href="mailto:steven.c.dial@usace.army.mil" style="color:var(--gold);">steven.c.dial@usace.army.mil</a>.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="training/Course_763_Working_with_PDBP_LOI.pdf" target="_blank" rel="noopener noreferrer">Open Course 763 Letter of Instructions &rarr;</a></div>
+<p class="tb-meta">Gallup &middot; 33 Slides &middot; PowerPoint</p>
+<p class="proc-card-desc">The full Gallup CliftonStrengths team facilitation deck. Download to open in PowerPoint; the file is too large to preview in the browser.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/CliftonStrengths_Team_Presentation.pptx" download="Gallup_CliftonStrengths_Team_Presentation.pptx">Download PPTX &darr;</a></div>
 </div>
 </details>
+<div class="tb-sub">Worksheets &amp; Job Aids</div>
+<details class="proc-card" id="cs-qrc">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">CliftonStrengths Quick Reference Card</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; All 34 Themes at a Glance</p>
+<p class="proc-card-desc">A one-page summary of all 34 themes, useful for decoding teammates&rsquo; themes in the moment.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Quick_Reference_Card.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Quick_Reference_Card.pdf" download="Gallup_CliftonStrengths_Quick_Reference.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Quick_Reference_Card.pdf" title="CliftonStrengths Quick Reference Card" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
 </div>
 </details>
-<details class="tb-folder" id="systems">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9881;</span><span class="tb-folder-text"><span class="tb-folder-title">Systems of Record</span><span class="tb-folder-desc">PROMIS, CEFMS, CWIFD, CMI and the other systems PMs use every day</span></span><span class="tb-count">11 items</span></summary>
+<details class="proc-card" id="cs-ncia">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Name It, Claim It, Aim It Worksheet</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Reflection Exercise</p>
+<p class="proc-card-desc">The core Gallup development sequence: name a talent, claim it as your own, and aim it at a real goal.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Name_It_Claim_It_Aim_It.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Name_It_Claim_It_Aim_It.pdf" download="Gallup_Name_It_Claim_It_Aim_It.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Name_It_Claim_It_Aim_It.pdf" title="Name It, Claim It, Aim It Worksheet" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-tiac">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Talents in Action Cards</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Print &amp; Cut &middot; Activity Support</p>
+<p class="proc-card-desc">Printable theme cards for small-group activities and team discussions.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Talents_in_Action_Cards.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Talents_in_Action_Cards.pdf" download="Gallup_Talents_in_Action_Cards.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Talents_in_Action_Cards.pdf" title="Talents in Action Cards" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-wheel">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">The Strengths Wheel</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Circular Domain Visual</p>
+<p class="proc-card-desc">A circular visual of the four domains and their themes, handy for mapping a whole PDT&rsquo;s strengths.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Strengths_Wheel.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Strengths_Wheel.pdf" download="Gallup_Strengths_Wheel.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Strengths_Wheel.pdf" title="The Strengths Wheel" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-theme-dynamics">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Theme Dynamics Worksheet</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; 2 pages &middot; Blank + Completed Example</p>
+<p class="proc-card-desc">Explore how two of your themes interact, where they amplify each other and where they pull in different directions.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/theme_dynamics.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/theme_dynamics.pdf" download="Gallup_Theme_Dynamics_Worksheet.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/theme_dynamics.pdf" title="Theme Dynamics Worksheet" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-themes-map">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Themes Map</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Domain Overview &middot; Wall Reference</p>
+<p class="proc-card-desc">The 34 themes organized by the four domains: Executing, Influencing, Relationship Building, and Strategic Thinking.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Themes_Map.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Themes_Map.pdf" download="Gallup_Themes_Map.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Themes_Map.pdf" title="Themes Map" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<details class="proc-card" id="cs-unleash">
+<summary><span class="tb-type">PDF</span><span class="proc-card-title">Unleash Your Talents</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Gallup &middot; Poster / Discussion Guide</p>
+<p class="proc-card-desc">A poster-style discussion guide for turning talents into strengths.</p>
+<div class="tb-actions"><a class="tb-btn" href="gallup/Unleash_Your_Talents.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Unleash_Your_Talents.pdf" download="Gallup_Unleash_Your_Talents.pdf">Download &darr;</a></div>
+<div class="tb-pdf"><iframe data-src="gallup/Unleash_Your_Talents.pdf" title="Unleash Your Talents" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+</div>
+</details>
+<p class="tb-fine">All Gallup materials are proprietary resources provided for PROSPECT 355 use. &copy; Gallup, Inc. All rights reserved.</p>
+
+</div>
+</details>
+<details class="tb-folder" id="closeout">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#10004;</span><span class="tb-folder-text"><span class="tb-folder-title">Closeout &amp; Lessons Learned</span><span class="tb-folder-desc">After Action Reviews and writing lessons the next PDT can use</span></span><span class="tb-count">3 items</span></summary>
 <div class="tb-folder-body">
-<div class="tb-sub">Used by every PM</div>
-<details class="proc-card" id="promis">
-<summary><span class="proc-card-title">PROMIS / Primavera P6</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">The PDT's scheduling engine -- builds and maintains the resource-loaded baseline, calculates Schedule Variance and SPI automatically (the float/critical-path math behind PROC2030 and PROC3000).</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile04_BuiltToSlip.html"><span class="cf-num">CF04</span>Built to Slip &rarr;</a><a class="proc-cf-link" href="CaseFile07_PhantomSlip.html"><span class="cf-num">CF07</span>The Phantom Slip &rarr;</a></div>
-<p class="proc-no-cf" style="margin-top:12px;"><a href="scheduling/P2_Scheduling_Training.pptx" style="color:var(--gold);">Download P2 Scheduling Training Deck &darr;</a> -- the full walkthrough: reading a schedule, the PDBP schedule lifecycle (PROC2030 development through PROC3000 updates and closeout), baselines and re-baseline approvals, DCMA 14-point assessment, and the UCG/MPBI/Power BI metrics dashboards.</p>
-</div>
-</details>
-<details class="proc-card" id="cefms">
-<summary><span class="proc-card-title">CEFMS / CEFMS II</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Corps of Engineers Financial Management System -- the system of record for project cost, obligations, and expenditures.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile05_TheNumberDoesntFit.html"><span class="cf-num">CF05</span>The Number Doesn't Fit &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="ccir8">
-<summary><span class="proc-card-title">CCIR #8</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Command Channel Information Requirement #8 -- a recurring project status reporting requirement that rolls schedule and cost data up to leadership.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile07_PhantomSlip.html"><span class="cf-num">CF07</span>The Phantom Slip &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="rms">
-<summary><span class="proc-card-title">RMS Reports</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Resident Management System reports -- construction-phase tracking of contractor progress, submittals, and quality data.</p>
-<p class="proc-no-cf"><strong>Note:</strong> the Construction Management Platform (CMP) is replacing RMS.</p>
-</div>
-</details>
-<details class="proc-card" id="quick-links">
-<summary><span class="proc-card-title">USACE Quick Links</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">A centralized repository of the most frequently used sites and tools across USACE -- the go-to reference for internal portals, systems, and resources used day to day.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="https://usace.dps.mil/INTRA/sitePages/Quick-Links.aspx" target="_blank" rel="noopener noreferrer">Open USACE Quick Links &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="usace101">
-<summary><span class="proc-card-title">USACE 101 (CUI)</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">The standard "USACE 101: An Overview" brief -- the Corps' mission, history, and organization across Civil Works, Military Programs, and ERDC. Good context for where your project fits into the larger enterprise.</p>
-<p class="proc-no-cf">Marked CUI -- not hosted on this site. Access only via the internal USACE network (DPS).</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="https://usace.dps.mil/:p:/r/sites/KMP-SIO/Shared%20Documents/USACE%20101/USACE%20101_CUI_50%20Slide%20Standard_20261101_v11_jak.pptx?d=wf378c341e5dd408b911144e40b6c4928&amp;csf=1&amp;web=1&amp;e=qNiww3" target="_blank" rel="noopener noreferrer">Open USACE 101 (DPS) &rarr;</a></div>
-</div>
-</details>
-<div class="tb-sub">Civil Works</div>
-<details class="proc-card" id="cwifd">
-<summary><span class="proc-card-title">CWIFD</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Civil Works Integrated Funding Database -- where a PM tracks funding by Authorization/Appropriation/Apportionment and identifies exactly where a funding gap sits in that chain.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile05_TheNumberDoesntFit.html"><span class="cf-num">CF05</span>The Number Doesn't Fit &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="err">
-<summary><span class="proc-card-title">Enterprise Risk Register</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">The Civil Works-wide risk tracking system -- where informal risk knowledge ("this vendor usually runs late") becomes a formal entry with an owner, trigger, and response plan. Covers both threats (Avoid/Transfer/Mitigate/Accept) and opportunities (Exploit/Share/Enhance/Accept).</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile08_RiskNobodyTracked.html"><span class="cf-num">CF08</span>The Risk Nobody Tracked &rarr;</a><a class="proc-cf-link" href="CaseFile11_TwoFacesOfRisk.html"><span class="cf-num">CF11</span>Two Faces of Risk &rarr;</a></div>
-</div>
-</details>
-<div class="tb-sub">Military Programs</div>
-<details class="proc-card" id="cmi">
-<summary><span class="proc-card-title">CMI</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Construction Management Information system -- Military Programs construction tracking and reporting.</p>
-<p class="proc-no-cf">Not yet directly featured in a case file.</p>
-</div>
-</details>
-<details class="proc-card" id="pax">
-<summary><span class="proc-card-title">PAX</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Programming and execution tracking tool used in Military Programs for project status.</p>
-<p class="proc-no-cf">Not yet directly featured in a case file.</p>
-</div>
-</details>
-<details class="proc-card" id="projnet">
-<summary><span class="proc-card-title">ProjNet / DrChecks</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Design review and comment-resolution platform -- used to coordinate design submittals and track reviewer comments to closure. Used across all programs (Civil Works, Military Programs, and ERDC alike).</p>
-<p class="proc-no-cf">Not yet directly featured in a case file.</p>
-</div>
-</details>
-</div>
-</details>
-<details class="tb-folder" id="pdt-charter">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9873;</span><span class="tb-folder-text"><span class="tb-folder-title">PDT Charter</span><span class="tb-folder-desc">Handout, fill-in template, and a completed sample</span></span><span class="tb-count">3 items</span></summary>
-<div class="tb-folder-body">
-<details class="proc-card" id="pdt-charter-handout">
-<summary><span class="proc-card-title">PDT Charter Handout</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">What the PDT Charter is and why it matters under PROC2020 -- required fields, common charter gaps and how to fix them, running the charter kickoff conversation, RACI done right, when to update, and CW vs. MP differences.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
-<p class="proc-no-cf"><a href="PDT_Charter_Handout.docx" style="color:var(--gold);">Download PDT Charter Handout &darr;</a></p>
-</div>
-</details>
-<details class="proc-card" id="pdt-charter-template">
-<summary><span class="proc-card-title">PDT Charter Template</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">A fill-in charter with built-in guidance for all seven sections: project identification, scope summary, PDT membership, decision authority thresholds, RACI, communication plan, and the confirmation checklist. Every role gets a named individual, not a title or TBD.</p>
-<p class="proc-no-cf"><a href="PDT_Charter_Template.docx" style="color:var(--gold);">Download PDT Charter Template &darr;</a></p>
-</div>
-</details>
-<details class="proc-card" id="pdt-charter-sample">
-<summary><span class="proc-card-title">PDT Charter Sample</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">A completed training sample for the Building 4521 Renovation project from the case files -- a reference model showing what a fully confirmed charter looks like, including specific authority thresholds and one Accountable owner per RACI row.</p>
-<p class="proc-no-cf"><a href="PDT_Charter_Sample.docx" style="color:var(--gold);">Download PDT Charter Sample &darr;</a></p>
-</div>
-</details>
-</div>
-</details>
-<details class="tb-folder" id="roles-raci">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9741;</span><span class="tb-folder-text"><span class="tb-folder-title">Roles &amp; RACI</span><span class="tb-folder-desc">RACI quick guide, matrix builder, and your first 30 days on an existing PDT</span></span><span class="tb-count">3 items</span></summary>
-<div class="tb-folder-body">
-<div class="tb-context"><p><strong>The PDT Charter (PROC2020) says who is on the team. RACI makes those roles concrete for one specific decision,</strong> which is often exactly where ambiguity hides. A RACI does not replace the Charter. For the Charter itself, see the <a href="#pdt-charter" onclick="openFolder('pdt-charter');return false;" style="color:var(--gold);text-decoration:underline;">PDT Charter folder</a>.</p></div>
+<div class="tb-context"><p><strong>PROC4000 closeout includes capturing lessons learned,</strong> and the After Action Review is the structured way to do it while the PDT is still together and memories are fresh. The goal is a record the next PDT can learn from, not a record of who did what.</p></div>
 <div class="tb-sub">Job Aids</div>
-<details class="proc-card" id="raci-guide">
-<summary><span class="tb-type">RACI</span><span class="proc-card-title">RACI Quick Guide</span></summary>
+<details class="proc-card" id="process-not-person">
+<summary><span class="tb-type">P&ne;P</span><span class="proc-card-title">Honest Without Being Personal</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Job Aid &middot; PROC2020</p>
-<div class="raci-key">
-<div><b>R &middot; Responsible</b>Does the work.</div>
-<div><b>A &middot; Accountable</b>Owns the outcome. Often the PM. Exactly one per row.</div>
-<div><b>C &middot; Consulted</b>Input sought <em>before</em> the decision. Two-way.</div>
-<div><b>I &middot; Informed</b>Kept in the loop <em>after</em>. One-way.</div>
-</div>
-<div class="tb-two">
-<div class="tb-box"><div class="tb-box-h">Rules of Thumb</div><ul><li>One A per row. Two A&rsquo;s means no one is accountable.</li><li>At least one R. An A with no R means the work has no owner.</li><li>Use A/R when the same person owns and does the work.</li><li>Name a person, not an office. Placeholder names are not acceptable.</li></ul></div>
-<div class="tb-box"><div class="tb-box-h">Warning Signs</div><ul><li>A row full of C&rsquo;s: the decision will stall.</li><li>One person is R on everything: a workload conflict is coming.</li><li>A role on the Charter never shows up in a RACI: are they really on the team?</li><li>You cannot fill in a row: that is the ambiguity. Ask.</li></ul></div>
-</div>
-<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('raci-guide')">Print This Job Aid</button></div>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
+<p class="tb-meta">Job Aid &middot; Writing the Lesson</p>
+<p class="proc-card-desc">Real things happen on every project. Capturing them honestly does not require naming who was &ldquo;responsible.&rdquo;</p>
+<div class="tb-box-h" style="margin-top:6px">Person-Focused (Avoid)</div>
+<div class="tb-say">&ldquo;The scheduler didn&rsquo;t flag the workload problem, and it hurt the deliverables.&rdquo;</div>
+<div class="tb-box-h" style="margin-top:12px">Process-Focused (Use)</div>
+<div class="tb-say">&ldquo;A workload conflict identified early was not formally escalated, which later affected deliverable quality. The PDT addressed it once surfaced and recommends formal escalation at first mention going forward.&rdquo;</div>
+<p class="tb-fine">Test: would the next PDT know what to do differently after reading it?</p>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('process-not-person')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="first-30-days">
-<summary><span class="tb-type">30D</span><span class="proc-card-title">Your First 30 Days on an Existing PDT</span></summary>
+<details class="proc-card" id="aar-guide">
+<summary><span class="tb-type">AAR</span><span class="proc-card-title">Running an After Action Review</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Job Aid &middot; Joining a Team That Already Exists</p>
-<p class="proc-card-desc">You are the newcomer, not the team. The fastest way to lose credibility is to start changing things before you understand why they are the way they are.</p>
+<p class="tb-meta">Job Aid &middot; PROC4000</p>
+<p class="proc-card-desc">Structure matters as much as content. Starting with &ldquo;what went wrong&rdquo; sets a defensive tone before anyone can name what worked. Ask in this order:</p>
+<ol class="tb-steps">
+<li><strong>What went well?</strong> So it can be repeated.</li>
+<li><strong>What did not go well?</strong> So it can be improved.</li>
+<li><strong>What would we do differently?</strong> The recommendation for the next PDT.</li>
+</ol>
 <div class="tb-two">
-<div class="tb-box"><div class="tb-box-h">Do</div><ul><li>Read the PDT Charter. Note gaps, vague titles, and outdated names.</li><li>Confirm who is actually doing each job, not just who is listed.</li><li>Ask before you assume: a process that looks broken may be a workaround for a constraint you do not know yet.</li><li>In your first meetings, notice who speaks freely, who waits to be asked, and who says nothing.</li></ul></div>
-<div class="tb-box"><div class="tb-box-h">Try Saying</div><div class="tb-say" style="margin-top:0">&ldquo;Help me understand how this works.&rdquo;</div><div class="tb-say">&ldquo;Who owns this decision today?&rdquo;</div><div class="tb-box-h" style="margin-top:10px">Avoid on Day One</div><div class="tb-say">&ldquo;This is wrong. Here is how we will fix it.&rdquo;</div></div>
+<div class="tb-box"><div class="tb-box-h">Before</div><ul><li>Schedule it before the PDT disperses.</li><li>Walk the project by phase: Initiation, Planning, Execution, Closeout.</li><li>Set the ground rule: we discuss the process, not the person.</li></ul></div>
+<div class="tb-box"><div class="tb-box-h">After</div><ul><li>Write each lesson so a stranger could act on it.</li><li>Record it in the lessons learned system your program uses.</li><li>Share the recommendations with whoever leads the next project.</li></ul></div>
 </div>
-<p class="tb-fine">Silence is information. It may mean disengagement, or that people have learned speaking up does not change anything.</p>
-<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('first-30-days')">Print This Job Aid</button></div>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('aar-guide')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
 </div>
 </details>
 <div class="tb-sub">Worksheet</div>
-<details class="proc-card" id="raci-builder">
-<summary><span class="tb-type">FORM</span><span class="proc-card-title">RACI Matrix Builder</span></summary>
+<details class="proc-card" id="lessons-learned">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">Lessons Learned Worksheet</span></summary>
 <div class="proc-card-body">
 <p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
-<p class="proc-card-desc">List the decisions or deliverables down the left. Rename the role columns to fit your PDT. The Check column flags rows that are missing an A, have more than one, or have no R.</p>
-<div class="tb-sheet" data-sheet="raci"></div>
+<p class="proc-card-desc">Capture lessons by phase and category. Sort into AAR order: went well, did not go well, do differently.</p>
+<div class="tb-sheet" data-sheet="lessons"></div>
 <p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
-</div>
-</details>
-</div>
-</details>
-
-<details class="tb-folder" id="pmp">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9776;</span><span class="tb-folder-text"><span class="tb-folder-title">Project Management Plan</span><span class="tb-folder-desc">PMP handout, PMP Builder, and annotated CW and MP example plans</span></span><span class="tb-count">4 items</span></summary>
-<div class="tb-folder-body">
-<details class="proc-card" id="pmp-handout">
-<summary><span class="proc-card-title">PMP Handout</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">A quick-start guide to the Project Management Plan -- what the PMP is and is not, when to build it, required sections, five mistakes first-time PMs make, a first-week quick start, and three questions to ask your sponsor before you finalize scope.</p>
-<p class="proc-no-cf"><a href="PMP_Handout.docx" style="color:var(--gold);">Download PMP Handout &darr;</a></p>
-</div>
-</details>
-<details class="proc-card" id="pmpbuilder">
-<summary><span class="proc-card-title">PMP Builder (Walla Walla District)</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">A template/reference tool for assembling the 14-component Project Management Plan -- a good starting point for any new PDT building out their PMP.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="https://apps1.nww.ds.usace.army.mil/PMPBuilder" target="_blank" rel="noopener noreferrer">Open PMP Builder &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="pmp-cw">
-<summary><span class="proc-card-title">Example PMP &mdash; Civil Works</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">An annotated example Project Management Plan for a Civil Works O&amp;M project -- District Operations Center Renovation, Building 412. Shows the 14 required components in a CW context.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_CW.html">Open Example PMP &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="pmp-mp">
-<summary><span class="proc-card-title">Example PMP &mdash; Military Programs</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">An annotated example Project Management Plan for a MILCON project -- Building 2247 Replacement at Fort Marcus. Shows the 14 required components in context.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_MP.html">Open Example PMP &rarr;</a></div>
-</div>
-</details>
-</div>
-</details>
-<details class="tb-folder" id="stakeholders">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9737;</span><span class="tb-folder-text"><span class="tb-folder-title">Stakeholder Engagement</span><span class="tb-folder-desc">SEP guide and sample plans, plus the Partnering Playbook</span></span><span class="tb-count">4 items</span></summary>
-<div class="tb-folder-body">
-<details class="proc-card" id="sep-guide">
-<summary><span class="proc-card-title">SEP Guide</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">The reference guide for developing a Stakeholder Engagement Plan -- covers purpose, required components, and how the SEP supports the PDT throughout the project lifecycle.</p>
-<p class="proc-no-cf"><a href="SEP_Guide.docx" style="color:var(--gold);">Download SEP Guide &darr;</a></p>
-</div>
-</details>
-<details class="proc-card" id="sep-public">
-<summary><span class="proc-card-title">SEP Sample &mdash; Public</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">An annotated sample Stakeholder Engagement Plan for a Civil Works project with standard public stakeholders -- a starting point for PDTs building their first SEP.</p>
-<p class="proc-no-cf"><a href="SEP_Sample_Public.docx" style="color:var(--gold);">Download SEP Sample (Public) &darr;</a></p>
-</div>
-</details>
-<details class="proc-card" id="sep-sensitive">
-<summary><span class="proc-card-title">SEP Sample &mdash; Sensitive</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">An annotated sample Stakeholder Engagement Plan for projects with sensitive or restricted stakeholder information -- addresses handling requirements and coordination protocols.</p>
-<p class="proc-no-cf"><a href="SEP_Sample_Sensitive.docx" style="color:var(--gold);">Download SEP Sample (Sensitive) &darr;</a></p>
-</div>
-</details>
-<details class="proc-card" id="partnering-playbook">
-<summary><span class="proc-card-title">Partnering Playbook (EP 34-1-1)</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">USACE's guide to formal project partnering -- structuring the partnering charter, issue resolution ladder, and evaluations that keep the PDT and the customer or contractor aligned throughout the project.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="https://www.publications.usace.army.mil/Portals/76/EP%2034-1-1_Partnering%20Playbook_10Sept2024.pdf" target="_blank" rel="noopener noreferrer">Open Partnering Playbook &rarr;</a></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
 </div>
 </details>
 </div>
@@ -736,6 +619,161 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 </details>
 </div>
 </details>
+<details class="tb-folder" id="conflict">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9878;</span><span class="tb-folder-text"><span class="tb-folder-title">Conflict</span><span class="tb-folder-desc">TKI conflict modes video and the five Thomas-Kilmann modes</span></span><span class="tb-count">3 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Conflict on a PDT is normal, and often useful.</strong> What matters is whether the PM chooses a deliberate approach or defaults to habit. This folder collects the course resources on recognizing conflict styles and picking the right one for the situation.</p></div>
+<div class="tb-sub">Video</div>
+<details class="proc-card" id="conflict-video">
+<summary><span class="tb-type">MP4</span><span class="proc-card-title">Mastering the TKI Conflict Modes</span></summary>
+<div class="proc-card-body">
+<!-- Video file: conflict/TKI_Conflict_Modes.mp4 (shown automatically when present). -->
+<p class="tb-meta">Video &middot; 8 min</p>
+<p class="proc-card-desc">An overview of the five Thomas-Kilmann conflict modes and when each one fits.</p>
+<div id="conflict-video-wrap" style="display:none;">
+<video controls preload="none" class="tb-video" id="conflict-video-player"><source src="conflict/TKI_Conflict_Modes.mp4" type="video/mp4">Your browser does not support video. <a href="conflict/TKI_Conflict_Modes.mp4">Download the video</a>.</video>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="conflict/TKI_Conflict_Modes.mp4" download="TKI_Conflict_Modes.mp4">Download Video &darr;</a></div>
+</div>
+<p class="proc-card-desc" id="conflict-video-pending">Video coming soon.</p>
+</div>
+</details>
+<div class="tb-sub">Thomas-Kilmann Conflict Mode Instrument (TKI)</div>
+<details class="proc-card" id="tki-infographic">
+<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: The Thomas-Kilmann 5 Modes</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Infographic &middot; Print or Wall Reference</p>
+<p class="proc-card-desc">The five conflict modes on the assertiveness and cooperativeness grid, with when each one fits.</p>
+<a class="tb-figure" href="conflict/TKI_Five_Modes.png" target="_blank" rel="noopener" title="Open full size"><img src="conflict/TKI_Five_Modes_web.jpg" alt="Thomas-Kilmann grid: Competing (high assertiveness, low cooperativeness), Collaborating (high both), Compromising (moderate both), Avoiding (low both), Accommodating (low assertiveness, high cooperativeness)." loading="lazy"></a>
+<div class="tb-actions"><a class="tb-btn" href="conflict/TKI_Five_Modes.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="conflict/TKI_Five_Modes.png" download="TKI_Five_Modes.png">Download &darr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="tki">
+<summary><span class="tb-type">TKI</span><span class="proc-card-title">The Five Conflict Modes</span></summary>
+<div class="proc-card-body">
+<!-- TKI CONTENT: replace or expand this card with the course TKI information. -->
+<p class="proc-card-desc">The TKI describes conflict behavior on two dimensions: <strong>assertiveness</strong> (meeting your own concerns) and <strong>cooperativeness</strong> (meeting the other person&rsquo;s concerns). Those two dimensions produce five modes. Each one fits some situations better than others.</p>
+<div class="tb-modes">
+<div class="tb-mode"><div class="tb-mode-name">Competing</div><div class="tb-mode-axis">Assertive &middot; Uncooperative</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Collaborating</div><div class="tb-mode-axis">Assertive &middot; Cooperative</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Compromising</div><div class="tb-mode-axis">Moderate on both</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Avoiding</div><div class="tb-mode-axis">Unassertive &middot; Uncooperative</div></div>
+<div class="tb-mode"><div class="tb-mode-name">Accommodating</div><div class="tb-mode-axis">Unassertive &middot; Cooperative</div></div>
+</div>
+<p class="tb-fine" style="margin-top:12px;">Additional TKI information coming soon.</p>
+</div>
+</details>
+</div>
+</details>
+<details class="tb-folder" id="contracting-funding">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#36;</span><span class="tb-folder-text"><span class="tb-folder-title">Contracting &amp; Funding</span><span class="tb-folder-desc">Working with the KO, color of money, and appropriations</span></span><span class="tb-count">2 items</span></summary>
+<div class="tb-folder-body">
+<details class="proc-card" id="funding-reference">
+<summary><span class="proc-card-title">Funding and Appropriations</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">Color of money, fiscal year rules, and how Civil Works and Military Programs funding flows from Congress to the project. What a PM needs to know to avoid Anti-Deficiency Act violations.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="Funding_Reference.html">Open Reference Guide &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="ko-reference">
+<summary><span class="proc-card-title">PM and the Contracting Officer</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">The PM's relationship with the KO -- contracting authority, pre-award process, and how the PM supports (but does not replace) the warranted Contracting Officer.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="KO_Reference.html">Open Reference Guide &rarr;</a></div>
+</div>
+</details>
+</div>
+</details>
+<details class="tb-folder" id="feedback">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#8644;</span><span class="tb-folder-text"><span class="tb-folder-title">Feedback</span><span class="tb-folder-desc">SBI, the Four-Part Formula, and RASA listening: giving feedback that lands and hearing what comes back</span></span><span class="tb-count">6 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Feedback is a two-way conversation, not an announcement.</strong> SBI keeps what you say specific and observable. The Four-Part Formula opens the door and ends on a question. RASA is how you listen once the other person starts talking. All three are taught in Case File 06.</p></div>
+<div class="tb-sub">Videos</div>
+<details class="proc-card" id="listening-video">
+<summary><span class="tb-type">VID</span><span class="proc-card-title">5 Ways to Listen Better</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Video &middot; 7.5 min &middot; TED, Julian Treasure</p>
+<p class="proc-card-desc">Julian Treasure on conscious listening. His closing tool is RASA: Receive, Appreciate, Summarize, Ask. Pairs with the RASA job aid below and the lesson in Case File 06.</p>
+<div class="tb-yt"><iframe data-src="https://embed.ted.com/talks/julian_treasure_5_ways_to_listen_better" title="5 ways to listen better, Julian Treasure, TED" allow="fullscreen; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="https://www.ted.com/talks/julian_treasure_5_ways_to_listen_better?language=en" target="_blank" rel="noopener">Watch on TED.com &nearr;</a></div>
+<p class="tb-fine">If the video does not play, your network may block TED. Use the Watch on TED.com link from another network.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile06_FeedbackConversation.html"><span class="cf-num">CF06</span>The Feedback Conversation &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="feedback-video">
+<summary><span class="tb-type">VID</span><span class="proc-card-title">The Secret to Giving Great Feedback</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Video &middot; 5 min &middot; TED, The Way We Work</p>
+<p class="proc-card-desc">LeeAnn Renninger walks through the Four-Part Formula: the Micro &ldquo;Yes,&rdquo; the Data Point, Show Impact, and End on a Question. Pairs with the lesson in Case File 06.</p>
+<div class="tb-yt"><iframe data-src="https://www.youtube-nocookie.com/embed/wtl5UrrgU8c?rel=0" title="The secret to giving great feedback, TED" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="https://www.youtube.com/watch?v=wtl5UrrgU8c" target="_blank" rel="noopener">Watch on YouTube &nearr;</a></div>
+<p class="tb-fine">If the video does not play, your network may block YouTube. Use the Watch on YouTube link from another network.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile06_FeedbackConversation.html"><span class="cf-num">CF06</span>The Feedback Conversation &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Job Aids</div>
+<details class="proc-card" id="rasa">
+<summary><span class="tb-type">RASA</span><span class="proc-card-title">RASA Listening</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Listening Model &middot; The Other Half of the Conversation &middot; <a href="#listening-video" onclick="var v=document.getElementById('listening-video');v.open=true;v.scrollIntoView({behavior:'smooth'});return false;" style="color:var(--gold);text-decoration:underline;">Watch the 7-min talk</a></p>
+<p class="proc-card-desc">Once the other person starts talking, your job changes from delivering to listening.</p>
+<div class="sbi-grid">
+<div class="sbi-part"><div class="sbi-letter">R &middot; Receive</div><div class="sbi-ex">Take in what they say without immediately reacting.</div></div>
+<div class="sbi-part"><div class="sbi-letter">A &middot; Appreciate</div><div class="sbi-ex">Acknowledge it: a nod, &ldquo;I see,&rdquo; &ldquo;Thank you for telling me that.&rdquo;</div></div>
+<div class="sbi-part"><div class="sbi-letter">S &middot; Summarize</div><div class="sbi-ex">Reflect it back in your own words.</div></div>
+<div class="sbi-part"><div class="sbi-letter">A &middot; Ask</div><div class="sbi-ex">A genuine follow-up question.</div></div>
+</div>
+</div>
+</details>
+<details class="proc-card" id="sbi">
+<summary><span class="tb-type">SBI</span><span class="proc-card-title">Situation, Behavior, Impact</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Feedback Model &middot; Center for Creative Leadership</p>
+<p class="proc-card-desc">Describe <strong>what happened</strong>, not <strong>who someone is</strong>. &ldquo;You were careless&rdquo; invites defensiveness. &ldquo;These three dates were not updated, and here is what that caused&rdquo; invites a conversation, and may surface something the PM does not yet know.</p>
+<div class="sbi-grid">
+<div class="sbi-part"><div class="sbi-letter">S &middot; Situation</div><div class="sbi-q">When and where?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;In the last two schedule updates&hellip;&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;Lately&hellip;&rdquo;</span></div></div>
+<div class="sbi-part"><div class="sbi-letter">B &middot; Behavior</div><div class="sbi-q">What did you observe?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;&hellip;the actual-start dates for three activities were not updated&hellip;&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;You were careless.&rdquo;</span></div></div>
+<div class="sbi-part"><div class="sbi-letter">I &middot; Impact</div><div class="sbi-q">What resulted?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;&hellip;so Dana had to redo the cost linkages before the report could go out.&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;This is a problem.&rdquo;</span></div></div>
+</div>
+<p class="tb-fine" style="margin-top:10px;">Quick check: could a camera have recorded the Behavior? If not, it is a judgment, not an observation.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile06_FeedbackConversation.html"><span class="cf-num">CF06</span>The Feedback Conversation &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="four-part-formula">
+<summary><span class="tb-type">4-PT</span><span class="proc-card-title">The Four-Part Formula</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Conversation Structure &middot; SBI Sits in the Middle &middot; <a href="#feedback-video" onclick="var v=document.getElementById('feedback-video');v.open=true;v.scrollIntoView({behavior:'smooth'});return false;" style="color:var(--gold);text-decoration:underline;">Watch the 5-min video</a></p>
+<p class="proc-card-desc">SBI is the core of a slightly larger structure. The first and last steps are what turn a one-way statement into a two-way conversation.</p>
+<ol class="sbi-steps">
+<li><strong>Micro &ldquo;Yes&rdquo;:</strong> a brief, low-stakes opener. &ldquo;Got a few minutes? I wanted to ask about something.&rdquo;</li>
+<li><strong>Data Point:</strong> the Situation and Behavior, specific and observable.</li>
+<li><strong>Show Impact:</strong> what resulted, concrete and tied to the work.</li>
+<li><strong>End on a Question:</strong> a genuine, open question. &ldquo;What&rsquo;s going on from your side?&rdquo;</li>
+</ol>
+</div>
+</details>
+<div class="tb-sub">Practice Tool</div>
+<details class="proc-card" id="sbi-planner">
+<summary><span class="tb-type">TOOL</span><span class="proc-card-title">SBI Conversation Planner</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Copy or Print &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Draft a real feedback conversation before you have it. Your script builds below as you type.</p>
+<div class="sbi-form">
+<label for="sbi-opener">1. Micro &ldquo;Yes&rdquo; (opener)</label><textarea id="sbi-opener" placeholder="Got a few minutes? I wanted to ask about something."></textarea>
+<label for="sbi-s">2. Situation</label><p class="sbi-hint">When and where, specifically.</p><textarea id="sbi-s" placeholder="In Tuesday's PDT meeting..."></textarea>
+<label for="sbi-b">3. Behavior</label><p class="sbi-hint">What a camera would have recorded. No adjectives about the person.</p><textarea id="sbi-b" placeholder="...the cost update wasn't ready when we reached that agenda item..."></textarea>
+<label for="sbi-i">4. Impact</label><p class="sbi-hint">What resulted for the project, the team, or you.</p><textarea id="sbi-i" placeholder="...so we had to push the funding decision to next week."></textarea>
+<label for="sbi-q">5. End on a Question</label><textarea id="sbi-q" placeholder="What's going on from your side?"></textarea>
+</div>
+<div class="tb-sub" style="margin-top:16px;">Your Script</div>
+<div class="sbi-script" id="sbi-preview"></div>
+<div class="tb-actions"><button type="button" class="tb-btn" onclick="sbiCopy()">Copy Script</button><button type="button" class="tb-btn tb-btn-ghost" onclick="sbiPrint()">Print / PDF</button><button type="button" class="tb-btn tb-btn-ghost" onclick="sbiClear()">Clear</button><span id="sbi-msg" class="tb-fine" style="margin:0 0 0 8px;align-self:center;"></span></div>
+<p class="tb-fine">Then listen with RASA: Receive, Appreciate, Summarize, Ask.</p>
+</div>
+</details>
+<p class="tb-fine">SBI&trade; is a model of the Center for Creative Leadership. The Four-Part Formula is adapted from LeeAnn Renninger; RASA from Julian Treasure.</p>
+
+</div>
+</details>
 <details class="tb-folder" id="meetings">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#9201;</span><span class="tb-folder-text"><span class="tb-folder-title">Meetings</span><span class="tb-folder-desc">Meeting or email, protecting time-sensitive items, the parking lot, and decision logs</span></span><span class="tb-count">5 items</span></summary>
 <div class="tb-folder-body">
@@ -771,6 +809,15 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 </div>
 </details>
 <div class="tb-sub">Worksheets</div>
+<details class="proc-card" id="decision-log">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">Decision Log</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
+<p class="proc-card-desc">Record what was decided, by whom, and why.</p>
+<div class="tb-sheet" data-sheet="decisions"></div>
+<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+</div>
+</details>
 <details class="proc-card" id="agenda-planner">
 <summary><span class="tb-type">FORM</span><span class="proc-card-title">Meeting Agenda Planner</span></summary>
 <div class="proc-card-body">
@@ -791,13 +838,105 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 <div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile09_MeetingGotAway.html"><span class="cf-num">CF09</span>The Meeting Got Away &rarr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="decision-log">
-<summary><span class="tb-type">FORM</span><span class="proc-card-title">Decision Log</span></summary>
+</div>
+</details>
+<details class="tb-folder" id="pdbp-lifecycle">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#10227;</span><span class="tb-folder-text"><span class="tb-folder-title">PDBP Lifecycle</span><span class="tb-folder-desc">Initiation through Closeout: the processes behind every case file, per EM 5-1-11, plus how to access the related ATIS courses</span></span><span class="tb-count">4 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-sub">Interactive Map</div>
+<details class="proc-card" id="pdbp-map">
+<summary><span class="tb-type">MAP</span><span class="proc-card-title">The PDBP Lifecycle Map</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
-<p class="proc-card-desc">Record what was decided, by whom, and why.</p>
-<div class="tb-sheet" data-sheet="decisions"></div>
-<p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
+<p class="tb-meta">Interactive Reference &middot; Initiation, Planning, Execution, Closeout</p>
+<p class="proc-card-desc">The legend for the whole course. Every case file sits at a specific point in the Project &amp; Program Delivery Business Process. Click any process or reference on the map to see what it covers and which case files put it into practice.</p>
+<div class="tb-actions"><a class="tb-btn" href="PROC_Map.html">Open the Lifecycle Map &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Governing Regulation</div>
+<details class="proc-card" id="er-5-1-district">
+<summary><span class="proc-card-title">ER 5-1-District</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">The Engineer Regulation governing project management responsibilities and business processes at the district level -- the foundational doctrine EM 5-1-11 and the PDBP case files put into practice.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="https://publibrary.sec.usace.army.mil/api/download?id=2a0f14cf-d096-40b4-af4d-f60fe7a1cf7c&amp;filename=ER%205-1-DISTRICT_FINAL_27Jul2026.pdf&amp;token=&amp;preview=true" target="_blank" rel="noopener noreferrer">Open ER 5-1-District &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Related Training (ATIS)</div>
+<details class="proc-card" id="course-762">
+<summary><span class="proc-card-title">Course 762 &mdash; Introduction to PDBP</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Web-Based &middot; ~2 Hours &middot; 3 Modules &middot; 10-Question Assessment, 70% to Pass</p>
+<p class="proc-card-desc">The entry-level overview of how USACE delivers programs and projects to stakeholders -- for program managers, project managers, PDT members, program analysts, and anyone who needs a working understanding of the PDBP.</p>
+<p class="proc-no-cf">Access via <a href="https://learn.atis.army.mil/education/?tenant=usace" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">learn.atis.army.mil</a> (PKI/CAC login) -- Catalog &rarr; search "Introduction to Project Delivery Business Process" &rarr; self-enroll. POC: Mr. Steve Dial, <a href="mailto:steven.c.dial@usace.army.mil" style="color:var(--gold);">steven.c.dial@usace.army.mil</a>.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="training/Course_762_Intro_to_PDBP_LOI.pdf" target="_blank" rel="noopener noreferrer">Open Course 762 Letter of Instructions &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="course-763">
+<summary><span class="proc-card-title">Course 763 &mdash; Working with PDBP</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Web-Based &middot; ~2 Hours &middot; 3 Modules &middot; 20-Question Assessment, 70% to Pass</p>
+<p class="proc-card-desc">The follow-on course: introducing every PDT member to the USACE Project Delivery Business Process in greater depth than Course 762 -- a natural next step once the basics are in place.</p>
+<p class="proc-no-cf">Access via <a href="https://learn.atis.army.mil/education/?tenant=usace" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">learn.atis.army.mil</a> (PKI/CAC login) -- Catalog &rarr; search "Working with Project Delivery Business Process (PDBP)" &rarr; self-enroll. POC: Mr. Steve Dial, <a href="mailto:steven.c.dial@usace.army.mil" style="color:var(--gold);">steven.c.dial@usace.army.mil</a>.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="training/Course_763_Working_with_PDBP_LOI.pdf" target="_blank" rel="noopener noreferrer">Open Course 763 Letter of Instructions &rarr;</a></div>
+</div>
+</details>
+</div>
+</details>
+<details class="tb-folder" id="pdt-charter">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9873;</span><span class="tb-folder-text"><span class="tb-folder-title">PDT Charter</span><span class="tb-folder-desc">Handout, fill-in template, and a completed sample</span></span><span class="tb-count">3 items</span></summary>
+<div class="tb-folder-body">
+<details class="proc-card" id="pdt-charter-handout">
+<summary><span class="proc-card-title">PDT Charter Handout</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">What the PDT Charter is and why it matters under PROC2020 -- required fields, common charter gaps and how to fix them, running the charter kickoff conversation, RACI done right, when to update, and CW vs. MP differences.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
+<p class="proc-no-cf"><a href="PDT_Charter_Handout.docx" style="color:var(--gold);">Download PDT Charter Handout &darr;</a></p>
+</div>
+</details>
+<details class="proc-card" id="pdt-charter-sample">
+<summary><span class="proc-card-title">PDT Charter Sample</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">A completed training sample for the Building 4521 Renovation project from the case files -- a reference model showing what a fully confirmed charter looks like, including specific authority thresholds and one Accountable owner per RACI row.</p>
+<p class="proc-no-cf"><a href="PDT_Charter_Sample.docx" style="color:var(--gold);">Download PDT Charter Sample &darr;</a></p>
+</div>
+</details>
+<details class="proc-card" id="pdt-charter-template">
+<summary><span class="proc-card-title">PDT Charter Template</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">A fill-in charter with built-in guidance for all seven sections: project identification, scope summary, PDT membership, decision authority thresholds, RACI, communication plan, and the confirmation checklist. Every role gets a named individual, not a title or TBD.</p>
+<p class="proc-no-cf"><a href="PDT_Charter_Template.docx" style="color:var(--gold);">Download PDT Charter Template &darr;</a></p>
+</div>
+</details>
+</div>
+</details>
+<details class="tb-folder" id="pmp">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9776;</span><span class="tb-folder-text"><span class="tb-folder-title">Project Management Plan</span><span class="tb-folder-desc">PMP handout, PMP Builder, and annotated CW and MP example plans</span></span><span class="tb-count">4 items</span></summary>
+<div class="tb-folder-body">
+<details class="proc-card" id="pmp-cw">
+<summary><span class="proc-card-title">Example PMP &mdash; Civil Works</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">An annotated example Project Management Plan for a Civil Works O&amp;M project -- District Operations Center Renovation, Building 412. Shows the 14 required components in a CW context.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_CW.html">Open Example PMP &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="pmp-mp">
+<summary><span class="proc-card-title">Example PMP &mdash; Military Programs</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">An annotated example Project Management Plan for a MILCON project -- Building 2247 Replacement at Fort Marcus. Shows the 14 required components in context.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="PMP_MP.html">Open Example PMP &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="pmpbuilder">
+<summary><span class="proc-card-title">PMP Builder (Walla Walla District)</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">A template/reference tool for assembling the 14-component Project Management Plan -- a good starting point for any new PDT building out their PMP.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="https://apps1.nww.ds.usace.army.mil/PMPBuilder" target="_blank" rel="noopener noreferrer">Open PMP Builder &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="pmp-handout">
+<summary><span class="proc-card-title">PMP Handout</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">A quick-start guide to the Project Management Plan -- what the PMP is and is not, when to build it, required sections, five mistakes first-time PMs make, a first-week quick start, and three questions to ask your sponsor before you finalize scope.</p>
+<p class="proc-no-cf"><a href="PMP_Handout.docx" style="color:var(--gold);">Download PMP Handout &darr;</a></p>
 </div>
 </details>
 </div>
@@ -866,227 +1005,174 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 </details>
 </div>
 </details>
-
-
-<details class="tb-folder" id="contracting-funding">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#36;</span><span class="tb-folder-text"><span class="tb-folder-title">Contracting &amp; Funding</span><span class="tb-folder-desc">Working with the KO, color of money, and appropriations</span></span><span class="tb-count">2 items</span></summary>
+<details class="tb-folder" id="roles-raci">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9741;</span><span class="tb-folder-text"><span class="tb-folder-title">Roles &amp; RACI</span><span class="tb-folder-desc">RACI quick guide, matrix builder, and your first 30 days on an existing PDT</span></span><span class="tb-count">3 items</span></summary>
 <div class="tb-folder-body">
-<details class="proc-card" id="ko-reference">
-<summary><span class="proc-card-title">PM and the Contracting Officer</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">The PM's relationship with the KO -- contracting authority, pre-award process, and how the PM supports (but does not replace) the warranted Contracting Officer.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="KO_Reference.html">Open Reference Guide &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="funding-reference">
-<summary><span class="proc-card-title">Funding and Appropriations</span></summary>
-<div class="proc-card-body">
-<p class="proc-card-desc">Color of money, fiscal year rules, and how Civil Works and Military Programs funding flows from Congress to the project. What a PM needs to know to avoid Anti-Deficiency Act violations.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="Funding_Reference.html">Open Reference Guide &rarr;</a></div>
-</div>
-</details>
-</div>
-</details>
-<details class="tb-folder" id="priorities">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9719;</span><span class="tb-folder-text"><span class="tb-folder-title">Time &amp; Priorities</span><span class="tb-folder-desc">The Eisenhower Matrix and other time management techniques, plus taking back a calendar that's been taken over by meetings</span></span><span class="tb-count">4 items</span></summary>
-<div class="tb-folder-body">
-<div class="tb-sub">Videos</div>
-<details class="proc-card" id="eisenhower-video">
-<summary><span class="tb-type">MP4</span><span class="proc-card-title">The Eisenhower Matrix</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Video &middot; 8 min</p>
-<p class="proc-card-desc">How to sort incoming requests by urgent and important: do it now, schedule it, redirect it, or decline it. Pairs with the lesson in Case File 12.</p>
-<video controls preload="none" class="tb-video"><source src="priorities/Eisenhower_Matrix.mp4" type="video/mp4">Your browser does not support video. <a href="priorities/Eisenhower_Matrix.mp4">Download the video</a>.</video>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="priorities/Eisenhower_Matrix.mp4" download="Eisenhower_Matrix.mp4">Download Video &darr;</a></div>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile12_TheFavor.html"><span class="cf-num">CF12</span>The Favor &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="meeting-overload-video">
-<summary><span class="tb-type">VID</span><span class="proc-card-title">5 Tips for Dealing with Meeting Overload</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Video &middot; 5 min &middot; TED, The Way We Work, Cindy Solomon</p>
-<p class="proc-card-desc">Cindy Solomon's five tips for calendar creep: question whether the meeting is needed at all, trim the invite list, shorten the default length, say no to meetings that don't need you, and protect blocks of focused work time. Pairs with the lesson in Case File 09.</p>
-<div class="tb-yt"><iframe data-src="https://www.youtube-nocookie.com/embed/Mp3Msfw90BE?rel=0" title="5 tips for dealing with meeting overload, Cindy Solomon, TED" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="https://www.youtube.com/watch?v=Mp3Msfw90BE" target="_blank" rel="noopener">Watch on YouTube &nearr;</a></div>
-<p class="tb-fine">If the video does not play, your network may block YouTube. Use the Watch on YouTube link from another network.</p>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile09_MeetingGotAway.html"><span class="cf-num">CF09</span>The Meeting Got Away &rarr;</a></div>
-</div>
-</details>
-<div class="tb-sub">Job Aid</div>
-<details class="proc-card" id="eisenhower-infographic">
-<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: The Eisenhower Matrix</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Infographic &middot; Print or Wall Reference</p>
-<p class="proc-card-desc">The four quadrants at a glance: Do First, Schedule, Delegate, and Delete.</p>
-<a class="tb-figure" href="priorities/Eisenhower_Matrix_Guide.png" target="_blank" rel="noopener" title="Open full size"><img src="priorities/Eisenhower_Matrix_Guide_web.jpg" alt="Eisenhower Matrix: Q1 urgent and important, do first; Q2 important not urgent, schedule; Q3 urgent not important, delegate; Q4 neither, delete." loading="lazy"></a>
-<div class="tb-actions"><a class="tb-btn" href="priorities/Eisenhower_Matrix_Guide.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="priorities/Eisenhower_Matrix_Guide.png" download="Eisenhower_Matrix_Guide.png">Download &darr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="time-mgmt-infographic">
-<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: Time Management Techniques</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Infographic &middot; Print or Wall Reference</p>
-<p class="proc-card-desc">Seven techniques side by side, with who each one works best for: Eisenhower Matrix, Parkinson's Law, Eat That Frog, Pomodoro Technique, GTD (Getting Things Done), Time Blocking, and Pareto Analysis (the 80/20 rule).</p>
-<a class="tb-figure" href="priorities/Time_Management_Techniques.png" target="_blank" rel="noopener" title="Open full size"><img src="priorities/Time_Management_Techniques_web.jpg" alt="Time Management Techniques: Eisenhower Matrix (sort tasks by important vs urgent, for tough decisions and critical thinkers); Parkinson's Law (work expands to fill the time given, for procrastinators and those who work well under pressure); Eat That Frog (do the hardest task first, for abstract thinkers and long-term goals); Pomodoro Technique (work in timed intervals, for creative thinkers and avoiding burnout); GTD / Getting Things Done (capture tasks and break them into action items, for distractible people and list-makers); Time Blocking (assign each block of the day to a task, for working students and parents, and analytical thinkers); Pareto Analysis / 80-20 rule (20 percent of actions drive 80 percent of outcomes, for problem solvers and analytical thinkers)." loading="lazy"></a>
-<div class="tb-actions"><a class="tb-btn" href="priorities/Time_Management_Techniques.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="priorities/Time_Management_Techniques.png" download="Time_Management_Techniques.png">Download &darr;</a></div>
-</div>
-</details>
-</div>
-</details>
-<details class="tb-folder" id="closeout">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#10004;</span><span class="tb-folder-text"><span class="tb-folder-title">Closeout &amp; Lessons Learned</span><span class="tb-folder-desc">After Action Reviews and writing lessons the next PDT can use</span></span><span class="tb-count">3 items</span></summary>
-<div class="tb-folder-body">
-<div class="tb-context"><p><strong>PROC4000 closeout includes capturing lessons learned,</strong> and the After Action Review is the structured way to do it while the PDT is still together and memories are fresh. The goal is a record the next PDT can learn from, not a record of who did what.</p></div>
+<div class="tb-context"><p><strong>The PDT Charter (PROC2020) says who is on the team. RACI makes those roles concrete for one specific decision,</strong> which is often exactly where ambiguity hides. A RACI does not replace the Charter. For the Charter itself, see the <a href="#pdt-charter" onclick="openFolder('pdt-charter');return false;" style="color:var(--gold);text-decoration:underline;">PDT Charter folder</a>.</p></div>
 <div class="tb-sub">Job Aids</div>
-<details class="proc-card" id="aar-guide">
-<summary><span class="tb-type">AAR</span><span class="proc-card-title">Running an After Action Review</span></summary>
+<details class="proc-card" id="raci-guide">
+<summary><span class="tb-type">RACI</span><span class="proc-card-title">RACI Quick Guide</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Job Aid &middot; PROC4000</p>
-<p class="proc-card-desc">Structure matters as much as content. Starting with &ldquo;what went wrong&rdquo; sets a defensive tone before anyone can name what worked. Ask in this order:</p>
-<ol class="tb-steps">
-<li><strong>What went well?</strong> So it can be repeated.</li>
-<li><strong>What did not go well?</strong> So it can be improved.</li>
-<li><strong>What would we do differently?</strong> The recommendation for the next PDT.</li>
-</ol>
-<div class="tb-two">
-<div class="tb-box"><div class="tb-box-h">Before</div><ul><li>Schedule it before the PDT disperses.</li><li>Walk the project by phase: Initiation, Planning, Execution, Closeout.</li><li>Set the ground rule: we discuss the process, not the person.</li></ul></div>
-<div class="tb-box"><div class="tb-box-h">After</div><ul><li>Write each lesson so a stranger could act on it.</li><li>Record it in the lessons learned system your program uses.</li><li>Share the recommendations with whoever leads the next project.</li></ul></div>
+<p class="tb-meta">Job Aid &middot; PROC2020</p>
+<div class="raci-key">
+<div><b>R &middot; Responsible</b>Does the work.</div>
+<div><b>A &middot; Accountable</b>Owns the outcome. Often the PM. Exactly one per row.</div>
+<div><b>C &middot; Consulted</b>Input sought <em>before</em> the decision. Two-way.</div>
+<div><b>I &middot; Informed</b>Kept in the loop <em>after</em>. One-way.</div>
 </div>
-<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('aar-guide')">Print This Job Aid</button></div>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Rules of Thumb</div><ul><li>One A per row. Two A&rsquo;s means no one is accountable.</li><li>At least one R. An A with no R means the work has no owner.</li><li>Use A/R when the same person owns and does the work.</li><li>Name a person, not an office. Placeholder names are not acceptable.</li></ul></div>
+<div class="tb-box"><div class="tb-box-h">Warning Signs</div><ul><li>A row full of C&rsquo;s: the decision will stall.</li><li>One person is R on everything: a workload conflict is coming.</li><li>A role on the Charter never shows up in a RACI: are they really on the team?</li><li>You cannot fill in a row: that is the ambiguity. Ask.</li></ul></div>
+</div>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('raci-guide')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="process-not-person">
-<summary><span class="tb-type">P&ne;P</span><span class="proc-card-title">Honest Without Being Personal</span></summary>
+<details class="proc-card" id="first-30-days">
+<summary><span class="tb-type">30D</span><span class="proc-card-title">Your First 30 Days on an Existing PDT</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Job Aid &middot; Writing the Lesson</p>
-<p class="proc-card-desc">Real things happen on every project. Capturing them honestly does not require naming who was &ldquo;responsible.&rdquo;</p>
-<div class="tb-box-h" style="margin-top:6px">Person-Focused (Avoid)</div>
-<div class="tb-say">&ldquo;The scheduler didn&rsquo;t flag the workload problem, and it hurt the deliverables.&rdquo;</div>
-<div class="tb-box-h" style="margin-top:12px">Process-Focused (Use)</div>
-<div class="tb-say">&ldquo;A workload conflict identified early was not formally escalated, which later affected deliverable quality. The PDT addressed it once surfaced and recommends formal escalation at first mention going forward.&rdquo;</div>
-<p class="tb-fine">Test: would the next PDT know what to do differently after reading it?</p>
-<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('process-not-person')">Print This Job Aid</button></div>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
+<p class="tb-meta">Job Aid &middot; Joining a Team That Already Exists</p>
+<p class="proc-card-desc">You are the newcomer, not the team. The fastest way to lose credibility is to start changing things before you understand why they are the way they are.</p>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Do</div><ul><li>Read the PDT Charter. Note gaps, vague titles, and outdated names.</li><li>Confirm who is actually doing each job, not just who is listed.</li><li>Ask before you assume: a process that looks broken may be a workaround for a constraint you do not know yet.</li><li>In your first meetings, notice who speaks freely, who waits to be asked, and who says nothing.</li></ul></div>
+<div class="tb-box"><div class="tb-box-h">Try Saying</div><div class="tb-say" style="margin-top:0">&ldquo;Help me understand how this works.&rdquo;</div><div class="tb-say">&ldquo;Who owns this decision today?&rdquo;</div><div class="tb-box-h" style="margin-top:10px">Avoid on Day One</div><div class="tb-say">&ldquo;This is wrong. Here is how we will fix it.&rdquo;</div></div>
+</div>
+<p class="tb-fine">Silence is information. It may mean disengagement, or that people have learned speaking up does not change anything.</p>
+<div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('first-30-days')">Print This Job Aid</button></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
 </div>
 </details>
 <div class="tb-sub">Worksheet</div>
-<details class="proc-card" id="lessons-learned">
-<summary><span class="tb-type">FORM</span><span class="proc-card-title">Lessons Learned Worksheet</span></summary>
+<details class="proc-card" id="raci-builder">
+<summary><span class="tb-type">FORM</span><span class="proc-card-title">RACI Matrix Builder</span></summary>
 <div class="proc-card-body">
 <p class="tb-meta">Fill In &middot; Nothing Is Saved or Sent</p>
-<p class="proc-card-desc">Capture lessons by phase and category. Sort into AAR order: went well, did not go well, do differently.</p>
-<div class="tb-sheet" data-sheet="lessons"></div>
+<p class="proc-card-desc">List the decisions or deliverables down the left. Rename the role columns to fit your PDT. The Check column flags rows that are missing an A, have more than one, or have no R.</p>
+<div class="tb-sheet" data-sheet="raci"></div>
 <p class="tb-fine">Print / PDF gives a clean page with extra blank rows. Download CSV opens in Excel.</p>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile01_NewPM_UnclearRoles.html"><span class="cf-num">CF01</span>New PM, Unclear Roles &rarr;</a></div>
 </div>
 </details>
 </div>
 </details>
-
-<details class="tb-folder" id="cliftonstrengths">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9733;</span><span class="tb-folder-text"><span class="tb-folder-title">CliftonStrengths</span><span class="tb-folder-desc">Debrief handout, Gallup video, audio, team deck, and 7 worksheets</span></span><span class="tb-count">11 items</span></summary>
+<details class="tb-folder" id="stakeholders">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9737;</span><span class="tb-folder-text"><span class="tb-folder-title">Stakeholder Engagement</span><span class="tb-folder-desc">SEP guide and sample plans, plus the Partnering Playbook</span></span><span class="tb-count">4 items</span></summary>
 <div class="tb-folder-body">
-<div class="tb-context"><p><strong>CliftonStrengths runs as a third instructor voice throughout PROSPECT 355.</strong> SF introduces the framework on Day 1 and revisits it at each day&rsquo;s opening review, connecting the 34 themes to what participants are living inside the case files. Every case file closes with a Strengths Lens that rotates through each participant&rsquo;s top five themes.</p><p>Gallup resources are provided for PROSPECT 355 use. PDFs open in the browser and can be downloaded; the team deck is download-only.</p></div>
-<div class="tb-sub">Course Tools</div>
-<details class="proc-card" id="sf-debrief-handout">
-<summary><span class="tb-type">HTML</span><span class="proc-card-title">Strengths Debrief Handout</span></summary>
+<details class="proc-card" id="partnering-playbook">
+<summary><span class="proc-card-title">Partnering Playbook (EP 34-1-1)</span></summary>
 <div class="proc-card-body">
-<p class="proc-card-desc">A printable, personalized handout. It pulls each participant&rsquo;s top five themes and builds a debrief prompt for every case file, with space for reflection.</p>
-<div class="proc-cf-links"><a class="proc-cf-link" href="SF_Debrief_Handout.html">Open Debrief Handout &rarr;</a></div>
+<p class="proc-card-desc">USACE's guide to formal project partnering -- structuring the partnering charter, issue resolution ladder, and evaluations that keep the PDT and the customer or contractor aligned throughout the project.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="https://www.publications.usace.army.mil/Portals/76/EP%2034-1-1_Partnering%20Playbook_10Sept2024.pdf" target="_blank" rel="noopener noreferrer">Open Partnering Playbook &rarr;</a></div>
 </div>
 </details>
-<div class="tb-sub">Video &amp; Audio</div>
-<details class="proc-card" id="cs-video">
-<summary><span class="tb-type">MP4</span><span class="proc-card-title">Start With Talent</span></summary>
+<details class="proc-card" id="sep-guide">
+<summary><span class="proc-card-title">SEP Guide</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; Video &middot; Supplemental Viewing</p>
-<video controls preload="none" class="tb-video"><source src="gallup/Start_With_Talent.mp4" type="video/mp4">Your browser does not support video. <a href="gallup/Start_With_Talent.mp4">Download the video</a>.</video>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="gallup/Start_With_Talent.mp4" download="Start_With_Talent.mp4">Download Video &darr;</a></div>
+<p class="proc-card-desc">The reference guide for developing a Stakeholder Engagement Plan -- covers purpose, required components, and how the SEP supports the PDT throughout the project lifecycle.</p>
+<p class="proc-no-cf"><a href="SEP_Guide.docx" style="color:var(--gold);">Download SEP Guide &darr;</a></p>
 </div>
 </details>
-<details class="proc-card" id="cs-audio">
-<summary><span class="tb-type">M4A</span><span class="proc-card-title">Turn Your Quirks Into Strengths</span></summary>
+<details class="proc-card" id="sep-public">
+<summary><span class="proc-card-title">SEP Sample &mdash; Public</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; Audio &middot; Supplemental Listening</p>
-<audio controls preload="none" class="tb-audio"><source src="gallup/Turn_Your_Quirks_Into_Strengths.m4a" type="audio/mp4">Your browser does not support audio. <a href="gallup/Turn_Your_Quirks_Into_Strengths.m4a">Download the audio</a>.</audio>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="gallup/Turn_Your_Quirks_Into_Strengths.m4a" download="Turn_Your_Quirks_Into_Strengths.m4a">Download Audio &darr;</a></div>
+<p class="proc-card-desc">An annotated sample Stakeholder Engagement Plan for a Civil Works project with standard public stakeholders -- a starting point for PDTs building their first SEP.</p>
+<p class="proc-no-cf"><a href="SEP_Sample_Public.docx" style="color:var(--gold);">Download SEP Sample (Public) &darr;</a></p>
 </div>
 </details>
-<div class="tb-sub">Team Presentation</div>
-<details class="proc-card" id="cs-team-deck">
-<summary><span class="tb-type">PPTX</span><span class="proc-card-title">CliftonStrengths Team Presentation</span></summary>
+<details class="proc-card" id="sep-sensitive">
+<summary><span class="proc-card-title">SEP Sample &mdash; Sensitive</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; 33 Slides &middot; PowerPoint</p>
-<p class="proc-card-desc">The full Gallup CliftonStrengths team facilitation deck. Download to open in PowerPoint; the file is too large to preview in the browser.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/CliftonStrengths_Team_Presentation.pptx" download="Gallup_CliftonStrengths_Team_Presentation.pptx">Download PPTX &darr;</a></div>
+<p class="proc-card-desc">An annotated sample Stakeholder Engagement Plan for projects with sensitive or restricted stakeholder information -- addresses handling requirements and coordination protocols.</p>
+<p class="proc-no-cf"><a href="SEP_Sample_Sensitive.docx" style="color:var(--gold);">Download SEP Sample (Sensitive) &darr;</a></p>
 </div>
 </details>
-<div class="tb-sub">Worksheets &amp; Job Aids</div>
-<details class="proc-card" id="cs-theme-dynamics">
-<summary><span class="tb-type">PDF</span><span class="proc-card-title">Theme Dynamics Worksheet</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; 2 pages &middot; Blank + Completed Example</p>
-<p class="proc-card-desc">Explore how two of your themes interact, where they amplify each other and where they pull in different directions.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/theme_dynamics.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/theme_dynamics.pdf" download="Gallup_Theme_Dynamics_Worksheet.pdf">Download &darr;</a></div>
-<div class="tb-pdf"><iframe data-src="gallup/theme_dynamics.pdf" title="Theme Dynamics Worksheet" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
 </div>
 </details>
-<details class="proc-card" id="cs-ncia">
-<summary><span class="tb-type">PDF</span><span class="proc-card-title">Name It, Claim It, Aim It Worksheet</span></summary>
+<details class="tb-folder" id="systems">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9881;</span><span class="tb-folder-text"><span class="tb-folder-title">Systems of Record</span><span class="tb-folder-desc">PROMIS, CEFMS, CWIFD, CMI and the other systems PMs use every day</span></span><span class="tb-count">11 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-sub">Used by every PM</div>
+<details class="proc-card" id="ccir8">
+<summary><span class="proc-card-title">CCIR #8</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; Reflection Exercise</p>
-<p class="proc-card-desc">The core Gallup development sequence: name a talent, claim it as your own, and aim it at a real goal.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/Name_It_Claim_It_Aim_It.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Name_It_Claim_It_Aim_It.pdf" download="Gallup_Name_It_Claim_It_Aim_It.pdf">Download &darr;</a></div>
-<div class="tb-pdf"><iframe data-src="gallup/Name_It_Claim_It_Aim_It.pdf" title="Name It, Claim It, Aim It Worksheet" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+<p class="proc-card-desc">Command Channel Information Requirement #8 -- a recurring project status reporting requirement that rolls schedule and cost data up to leadership.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile07_PhantomSlip.html"><span class="cf-num">CF07</span>The Phantom Slip &rarr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="cs-qrc">
-<summary><span class="tb-type">PDF</span><span class="proc-card-title">CliftonStrengths Quick Reference Card</span></summary>
+<details class="proc-card" id="cefms">
+<summary><span class="proc-card-title">CEFMS / CEFMS II</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; All 34 Themes at a Glance</p>
-<p class="proc-card-desc">A one-page summary of all 34 themes, useful for decoding teammates&rsquo; themes in the moment.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/Quick_Reference_Card.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Quick_Reference_Card.pdf" download="Gallup_CliftonStrengths_Quick_Reference.pdf">Download &darr;</a></div>
-<div class="tb-pdf"><iframe data-src="gallup/Quick_Reference_Card.pdf" title="CliftonStrengths Quick Reference Card" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+<p class="proc-card-desc">Corps of Engineers Financial Management System -- the system of record for project cost, obligations, and expenditures.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile05_TheNumberDoesntFit.html"><span class="cf-num">CF05</span>The Number Doesn't Fit &rarr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="cs-themes-map">
-<summary><span class="tb-type">PDF</span><span class="proc-card-title">Themes Map</span></summary>
+<details class="proc-card" id="promis">
+<summary><span class="proc-card-title">PROMIS / Primavera P6</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; Domain Overview &middot; Wall Reference</p>
-<p class="proc-card-desc">The 34 themes organized by the four domains: Executing, Influencing, Relationship Building, and Strategic Thinking.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/Themes_Map.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Themes_Map.pdf" download="Gallup_Themes_Map.pdf">Download &darr;</a></div>
-<div class="tb-pdf"><iframe data-src="gallup/Themes_Map.pdf" title="Themes Map" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+<p class="proc-card-desc">The PDT's scheduling engine -- builds and maintains the resource-loaded baseline, calculates Schedule Variance and SPI automatically (the float/critical-path math behind PROC2030 and PROC3000).</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile04_BuiltToSlip.html"><span class="cf-num">CF04</span>Built to Slip &rarr;</a><a class="proc-cf-link" href="CaseFile07_PhantomSlip.html"><span class="cf-num">CF07</span>The Phantom Slip &rarr;</a></div>
+<p class="proc-no-cf" style="margin-top:12px;"><a href="scheduling/P2_Scheduling_Training.pptx" style="color:var(--gold);">Download P2 Scheduling Training Deck &darr;</a> -- the full walkthrough: reading a schedule, the PDBP schedule lifecycle (PROC2030 development through PROC3000 updates and closeout), baselines and re-baseline approvals, DCMA 14-point assessment, and the UCG/MPBI/Power BI metrics dashboards.</p>
 </div>
 </details>
-<details class="proc-card" id="cs-wheel">
-<summary><span class="tb-type">PDF</span><span class="proc-card-title">The Strengths Wheel</span></summary>
+<details class="proc-card" id="rms">
+<summary><span class="proc-card-title">RMS Reports</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; Circular Domain Visual</p>
-<p class="proc-card-desc">A circular visual of the four domains and their themes, handy for mapping a whole PDT&rsquo;s strengths.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/Strengths_Wheel.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Strengths_Wheel.pdf" download="Gallup_Strengths_Wheel.pdf">Download &darr;</a></div>
-<div class="tb-pdf"><iframe data-src="gallup/Strengths_Wheel.pdf" title="The Strengths Wheel" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+<p class="proc-card-desc">Resident Management System reports -- construction-phase tracking of contractor progress, submittals, and quality data.</p>
+<p class="proc-no-cf"><strong>Note:</strong> the Construction Management Platform (CMP) is replacing RMS.</p>
 </div>
 </details>
-<details class="proc-card" id="cs-tiac">
-<summary><span class="tb-type">PDF</span><span class="proc-card-title">Talents in Action Cards</span></summary>
+<details class="proc-card" id="usace101">
+<summary><span class="proc-card-title">USACE 101 (CUI)</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; Print &amp; Cut &middot; Activity Support</p>
-<p class="proc-card-desc">Printable theme cards for small-group activities and team discussions.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/Talents_in_Action_Cards.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Talents_in_Action_Cards.pdf" download="Gallup_Talents_in_Action_Cards.pdf">Download &darr;</a></div>
-<div class="tb-pdf"><iframe data-src="gallup/Talents_in_Action_Cards.pdf" title="Talents in Action Cards" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+<p class="proc-card-desc">The standard "USACE 101: An Overview" brief -- the Corps' mission, history, and organization across Civil Works, Military Programs, and ERDC. Good context for where your project fits into the larger enterprise.</p>
+<p class="proc-no-cf">Marked CUI -- not hosted on this site. Access only via the internal USACE network (DPS).</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="https://usace.dps.mil/:p:/r/sites/KMP-SIO/Shared%20Documents/USACE%20101/USACE%20101_CUI_50%20Slide%20Standard_20261101_v11_jak.pptx?d=wf378c341e5dd408b911144e40b6c4928&amp;csf=1&amp;web=1&amp;e=qNiww3" target="_blank" rel="noopener noreferrer">Open USACE 101 (DPS) &rarr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="cs-unleash">
-<summary><span class="tb-type">PDF</span><span class="proc-card-title">Unleash Your Talents</span></summary>
+<details class="proc-card" id="quick-links">
+<summary><span class="proc-card-title">USACE Quick Links</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Gallup &middot; Poster / Discussion Guide</p>
-<p class="proc-card-desc">A poster-style discussion guide for turning talents into strengths.</p>
-<div class="tb-actions"><a class="tb-btn" href="gallup/Unleash_Your_Talents.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a><a class="tb-btn tb-btn-ghost" href="gallup/Unleash_Your_Talents.pdf" download="Gallup_Unleash_Your_Talents.pdf">Download &darr;</a></div>
-<div class="tb-pdf"><iframe data-src="gallup/Unleash_Your_Talents.pdf" title="Unleash Your Talents" loading="lazy"></iframe><div class="tb-note">If the PDF does not display, use Open PDF or Download.</div></div>
+<p class="proc-card-desc">A centralized repository of the most frequently used sites and tools across USACE -- the go-to reference for internal portals, systems, and resources used day to day.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="https://usace.dps.mil/INTRA/sitePages/Quick-Links.aspx" target="_blank" rel="noopener noreferrer">Open USACE Quick Links &rarr;</a></div>
 </div>
 </details>
-<p class="tb-fine">All Gallup materials are proprietary resources provided for PROSPECT 355 use. &copy; Gallup, Inc. All rights reserved.</p>
+<div class="tb-sub">Civil Works</div>
+<details class="proc-card" id="cwifd">
+<summary><span class="proc-card-title">CWIFD</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">Civil Works Integrated Funding Database -- where a PM tracks funding by Authorization/Appropriation/Apportionment and identifies exactly where a funding gap sits in that chain.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile05_TheNumberDoesntFit.html"><span class="cf-num">CF05</span>The Number Doesn't Fit &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="err">
+<summary><span class="proc-card-title">Enterprise Risk Register</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">The Civil Works-wide risk tracking system -- where informal risk knowledge ("this vendor usually runs late") becomes a formal entry with an owner, trigger, and response plan. Covers both threats (Avoid/Transfer/Mitigate/Accept) and opportunities (Exploit/Share/Enhance/Accept).</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="CaseFile08_RiskNobodyTracked.html"><span class="cf-num">CF08</span>The Risk Nobody Tracked &rarr;</a><a class="proc-cf-link" href="CaseFile11_TwoFacesOfRisk.html"><span class="cf-num">CF11</span>Two Faces of Risk &rarr;</a></div>
+</div>
+</details>
+<div class="tb-sub">Military Programs</div>
+<details class="proc-card" id="cmi">
+<summary><span class="proc-card-title">CMI</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">Construction Management Information system -- Military Programs construction tracking and reporting.</p>
+<p class="proc-no-cf">Not yet directly featured in a case file.</p>
+</div>
+</details>
+<details class="proc-card" id="pax">
+<summary><span class="proc-card-title">PAX</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">Programming and execution tracking tool used in Military Programs for project status.</p>
+<p class="proc-no-cf">Not yet directly featured in a case file.</p>
+</div>
+</details>
+<details class="proc-card" id="projnet">
+<summary><span class="proc-card-title">ProjNet / DrChecks</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">Design review and comment-resolution platform -- used to coordinate design submittals and track reviewer comments to closure. Used across all programs (Civil Works, Military Programs, and ERDC alike).</p>
+<p class="proc-no-cf">Not yet directly featured in a case file.</p>
+</div>
+</details>
 </div>
 </details>
 <details class="tb-folder" id="teaming">
@@ -1116,139 +1202,50 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 </details>
 </div>
 </details>
-<details class="tb-folder" id="conflict">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#9878;</span><span class="tb-folder-text"><span class="tb-folder-title">Conflict</span><span class="tb-folder-desc">TKI conflict modes video and the five Thomas-Kilmann modes</span></span><span class="tb-count">3 items</span></summary>
+<details class="tb-folder" id="priorities">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9719;</span><span class="tb-folder-text"><span class="tb-folder-title">Time &amp; Priorities</span><span class="tb-folder-desc">The Eisenhower Matrix and other time management techniques, plus taking back a calendar that's been taken over by meetings</span></span><span class="tb-count">4 items</span></summary>
 <div class="tb-folder-body">
-<div class="tb-context"><p><strong>Conflict on a PDT is normal, and often useful.</strong> What matters is whether the PM chooses a deliberate approach or defaults to habit. This folder collects the course resources on recognizing conflict styles and picking the right one for the situation.</p></div>
-<div class="tb-sub">Video</div>
-<details class="proc-card" id="conflict-video">
-<summary><span class="tb-type">MP4</span><span class="proc-card-title">Mastering the TKI Conflict Modes</span></summary>
+<div class="tb-sub">Videos</div>
+<details class="proc-card" id="meeting-overload-video">
+<summary><span class="tb-type">VID</span><span class="proc-card-title">5 Tips for Dealing with Meeting Overload</span></summary>
 <div class="proc-card-body">
-<!-- Video file: conflict/TKI_Conflict_Modes.mp4 (shown automatically when present). -->
+<p class="tb-meta">Video &middot; 5 min &middot; TED, The Way We Work, Cindy Solomon</p>
+<p class="proc-card-desc">Cindy Solomon's five tips for calendar creep: question whether the meeting is needed at all, trim the invite list, shorten the default length, say no to meetings that don't need you, and protect blocks of focused work time. Pairs with the lesson in Case File 09.</p>
+<div class="tb-yt"><iframe data-src="https://www.youtube-nocookie.com/embed/Mp3Msfw90BE?rel=0" title="5 tips for dealing with meeting overload, Cindy Solomon, TED" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="https://www.youtube.com/watch?v=Mp3Msfw90BE" target="_blank" rel="noopener">Watch on YouTube &nearr;</a></div>
+<p class="tb-fine">If the video does not play, your network may block YouTube. Use the Watch on YouTube link from another network.</p>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile09_MeetingGotAway.html"><span class="cf-num">CF09</span>The Meeting Got Away &rarr;</a></div>
+</div>
+</details>
+<details class="proc-card" id="eisenhower-video">
+<summary><span class="tb-type">MP4</span><span class="proc-card-title">The Eisenhower Matrix</span></summary>
+<div class="proc-card-body">
 <p class="tb-meta">Video &middot; 8 min</p>
-<p class="proc-card-desc">An overview of the five Thomas-Kilmann conflict modes and when each one fits.</p>
-<div id="conflict-video-wrap" style="display:none;">
-<video controls preload="none" class="tb-video" id="conflict-video-player"><source src="conflict/TKI_Conflict_Modes.mp4" type="video/mp4">Your browser does not support video. <a href="conflict/TKI_Conflict_Modes.mp4">Download the video</a>.</video>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="conflict/TKI_Conflict_Modes.mp4" download="TKI_Conflict_Modes.mp4">Download Video &darr;</a></div>
-</div>
-<p class="proc-card-desc" id="conflict-video-pending">Video coming soon.</p>
+<p class="proc-card-desc">How to sort incoming requests by urgent and important: do it now, schedule it, redirect it, or decline it. Pairs with the lesson in Case File 12.</p>
+<video controls preload="none" class="tb-video"><source src="priorities/Eisenhower_Matrix.mp4" type="video/mp4">Your browser does not support video. <a href="priorities/Eisenhower_Matrix.mp4">Download the video</a>.</video>
+<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="priorities/Eisenhower_Matrix.mp4" download="Eisenhower_Matrix.mp4">Download Video &darr;</a></div>
+<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile12_TheFavor.html"><span class="cf-num">CF12</span>The Favor &rarr;</a></div>
 </div>
 </details>
-<div class="tb-sub">Thomas-Kilmann Conflict Mode Instrument (TKI)</div>
-<details class="proc-card" id="tki">
-<summary><span class="tb-type">TKI</span><span class="proc-card-title">The Five Conflict Modes</span></summary>
-<div class="proc-card-body">
-<!-- TKI CONTENT: replace or expand this card with the course TKI information. -->
-<p class="proc-card-desc">The TKI describes conflict behavior on two dimensions: <strong>assertiveness</strong> (meeting your own concerns) and <strong>cooperativeness</strong> (meeting the other person&rsquo;s concerns). Those two dimensions produce five modes. Each one fits some situations better than others.</p>
-<div class="tb-modes">
-<div class="tb-mode"><div class="tb-mode-name">Competing</div><div class="tb-mode-axis">Assertive &middot; Uncooperative</div></div>
-<div class="tb-mode"><div class="tb-mode-name">Collaborating</div><div class="tb-mode-axis">Assertive &middot; Cooperative</div></div>
-<div class="tb-mode"><div class="tb-mode-name">Compromising</div><div class="tb-mode-axis">Moderate on both</div></div>
-<div class="tb-mode"><div class="tb-mode-name">Avoiding</div><div class="tb-mode-axis">Unassertive &middot; Uncooperative</div></div>
-<div class="tb-mode"><div class="tb-mode-name">Accommodating</div><div class="tb-mode-axis">Unassertive &middot; Cooperative</div></div>
-</div>
-<p class="tb-fine" style="margin-top:12px;">Additional TKI information coming soon.</p>
-</div>
-</details>
-<details class="proc-card" id="tki-infographic">
-<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: The Thomas-Kilmann 5 Modes</span></summary>
+<div class="tb-sub">Job Aid</div>
+<details class="proc-card" id="eisenhower-infographic">
+<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: The Eisenhower Matrix</span></summary>
 <div class="proc-card-body">
 <p class="tb-meta">Infographic &middot; Print or Wall Reference</p>
-<p class="proc-card-desc">The five conflict modes on the assertiveness and cooperativeness grid, with when each one fits.</p>
-<a class="tb-figure" href="conflict/TKI_Five_Modes.png" target="_blank" rel="noopener" title="Open full size"><img src="conflict/TKI_Five_Modes_web.jpg" alt="Thomas-Kilmann grid: Competing (high assertiveness, low cooperativeness), Collaborating (high both), Compromising (moderate both), Avoiding (low both), Accommodating (low assertiveness, high cooperativeness)." loading="lazy"></a>
-<div class="tb-actions"><a class="tb-btn" href="conflict/TKI_Five_Modes.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="conflict/TKI_Five_Modes.png" download="TKI_Five_Modes.png">Download &darr;</a></div>
+<p class="proc-card-desc">The four quadrants at a glance: Do First, Schedule, Delegate, and Delete.</p>
+<a class="tb-figure" href="priorities/Eisenhower_Matrix_Guide.png" target="_blank" rel="noopener" title="Open full size"><img src="priorities/Eisenhower_Matrix_Guide_web.jpg" alt="Eisenhower Matrix: Q1 urgent and important, do first; Q2 important not urgent, schedule; Q3 urgent not important, delegate; Q4 neither, delete." loading="lazy"></a>
+<div class="tb-actions"><a class="tb-btn" href="priorities/Eisenhower_Matrix_Guide.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="priorities/Eisenhower_Matrix_Guide.png" download="Eisenhower_Matrix_Guide.png">Download &darr;</a></div>
 </div>
 </details>
-</div>
-</details>
-<details class="tb-folder" id="feedback">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#8644;</span><span class="tb-folder-text"><span class="tb-folder-title">Feedback</span><span class="tb-folder-desc">SBI, the Four-Part Formula, and RASA listening: giving feedback that lands and hearing what comes back</span></span><span class="tb-count">6 items</span></summary>
-<div class="tb-folder-body">
-<div class="tb-context"><p><strong>Feedback is a two-way conversation, not an announcement.</strong> SBI keeps what you say specific and observable. The Four-Part Formula opens the door and ends on a question. RASA is how you listen once the other person starts talking. All three are taught in Case File 06.</p></div>
-<div class="tb-sub">Videos</div>
-<details class="proc-card" id="feedback-video">
-<summary><span class="tb-type">VID</span><span class="proc-card-title">The Secret to Giving Great Feedback</span></summary>
+<details class="proc-card" id="time-mgmt-infographic">
+<summary><span class="tb-type">IMG</span><span class="proc-card-title">Infographic: Time Management Techniques</span></summary>
 <div class="proc-card-body">
-<p class="tb-meta">Video &middot; 5 min &middot; TED, The Way We Work</p>
-<p class="proc-card-desc">LeeAnn Renninger walks through the Four-Part Formula: the Micro &ldquo;Yes,&rdquo; the Data Point, Show Impact, and End on a Question. Pairs with the lesson in Case File 06.</p>
-<div class="tb-yt"><iframe data-src="https://www.youtube-nocookie.com/embed/wtl5UrrgU8c?rel=0" title="The secret to giving great feedback, TED" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="https://www.youtube.com/watch?v=wtl5UrrgU8c" target="_blank" rel="noopener">Watch on YouTube &nearr;</a></div>
-<p class="tb-fine">If the video does not play, your network may block YouTube. Use the Watch on YouTube link from another network.</p>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile06_FeedbackConversation.html"><span class="cf-num">CF06</span>The Feedback Conversation &rarr;</a></div>
+<p class="tb-meta">Infographic &middot; Print or Wall Reference</p>
+<p class="proc-card-desc">Seven techniques side by side, with who each one works best for: Eisenhower Matrix, Parkinson's Law, Eat That Frog, Pomodoro Technique, GTD (Getting Things Done), Time Blocking, and Pareto Analysis (the 80/20 rule).</p>
+<a class="tb-figure" href="priorities/Time_Management_Techniques.png" target="_blank" rel="noopener" title="Open full size"><img src="priorities/Time_Management_Techniques_web.jpg" alt="Time Management Techniques: Eisenhower Matrix (sort tasks by important vs urgent, for tough decisions and critical thinkers); Parkinson's Law (work expands to fill the time given, for procrastinators and those who work well under pressure); Eat That Frog (do the hardest task first, for abstract thinkers and long-term goals); Pomodoro Technique (work in timed intervals, for creative thinkers and avoiding burnout); GTD / Getting Things Done (capture tasks and break them into action items, for distractible people and list-makers); Time Blocking (assign each block of the day to a task, for working students and parents, and analytical thinkers); Pareto Analysis / 80-20 rule (20 percent of actions drive 80 percent of outcomes, for problem solvers and analytical thinkers)." loading="lazy"></a>
+<div class="tb-actions"><a class="tb-btn" href="priorities/Time_Management_Techniques.png" target="_blank" rel="noopener">Open Full Size &nearr;</a><a class="tb-btn tb-btn-ghost" href="priorities/Time_Management_Techniques.png" download="Time_Management_Techniques.png">Download &darr;</a></div>
 </div>
 </details>
-<details class="proc-card" id="listening-video">
-<summary><span class="tb-type">VID</span><span class="proc-card-title">5 Ways to Listen Better</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Video &middot; 7.5 min &middot; TED, Julian Treasure</p>
-<p class="proc-card-desc">Julian Treasure on conscious listening. His closing tool is RASA: Receive, Appreciate, Summarize, Ask. Pairs with the RASA job aid below and the lesson in Case File 06.</p>
-<div class="tb-yt"><iframe data-src="https://embed.ted.com/talks/julian_treasure_5_ways_to_listen_better" title="5 ways to listen better, Julian Treasure, TED" allow="fullscreen; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="tb-actions"><a class="tb-btn tb-btn-ghost" href="https://www.ted.com/talks/julian_treasure_5_ways_to_listen_better?language=en" target="_blank" rel="noopener">Watch on TED.com &nearr;</a></div>
-<p class="tb-fine">If the video does not play, your network may block TED. Use the Watch on TED.com link from another network.</p>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile06_FeedbackConversation.html"><span class="cf-num">CF06</span>The Feedback Conversation &rarr;</a></div>
-</div>
-</details>
-<div class="tb-sub">Job Aids</div>
-<details class="proc-card" id="sbi">
-<summary><span class="tb-type">SBI</span><span class="proc-card-title">Situation, Behavior, Impact</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Feedback Model &middot; Center for Creative Leadership</p>
-<p class="proc-card-desc">Describe <strong>what happened</strong>, not <strong>who someone is</strong>. &ldquo;You were careless&rdquo; invites defensiveness. &ldquo;These three dates were not updated, and here is what that caused&rdquo; invites a conversation, and may surface something the PM does not yet know.</p>
-<div class="sbi-grid">
-<div class="sbi-part"><div class="sbi-letter">S &middot; Situation</div><div class="sbi-q">When and where?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;In the last two schedule updates&hellip;&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;Lately&hellip;&rdquo;</span></div></div>
-<div class="sbi-part"><div class="sbi-letter">B &middot; Behavior</div><div class="sbi-q">What did you observe?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;&hellip;the actual-start dates for three activities were not updated&hellip;&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;You were careless.&rdquo;</span></div></div>
-<div class="sbi-part"><div class="sbi-letter">I &middot; Impact</div><div class="sbi-q">What resulted?</div><div class="sbi-ex"><span class="sbi-do">&#10003; &ldquo;&hellip;so Dana had to redo the cost linkages before the report could go out.&rdquo;</span><br><span class="sbi-dont">&#10007; &ldquo;This is a problem.&rdquo;</span></div></div>
-</div>
-<p class="tb-fine" style="margin-top:10px;">Quick check: could a camera have recorded the Behavior? If not, it is a judgment, not an observation.</p>
-<div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile06_FeedbackConversation.html"><span class="cf-num">CF06</span>The Feedback Conversation &rarr;</a></div>
-</div>
-</details>
-<details class="proc-card" id="four-part-formula">
-<summary><span class="tb-type">4-PT</span><span class="proc-card-title">The Four-Part Formula</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Conversation Structure &middot; SBI Sits in the Middle &middot; <a href="#feedback-video" onclick="var v=document.getElementById('feedback-video');v.open=true;v.scrollIntoView({behavior:'smooth'});return false;" style="color:var(--gold);text-decoration:underline;">Watch the 5-min video</a></p>
-<p class="proc-card-desc">SBI is the core of a slightly larger structure. The first and last steps are what turn a one-way statement into a two-way conversation.</p>
-<ol class="sbi-steps">
-<li><strong>Micro &ldquo;Yes&rdquo;:</strong> a brief, low-stakes opener. &ldquo;Got a few minutes? I wanted to ask about something.&rdquo;</li>
-<li><strong>Data Point:</strong> the Situation and Behavior, specific and observable.</li>
-<li><strong>Show Impact:</strong> what resulted, concrete and tied to the work.</li>
-<li><strong>End on a Question:</strong> a genuine, open question. &ldquo;What&rsquo;s going on from your side?&rdquo;</li>
-</ol>
-</div>
-</details>
-<details class="proc-card" id="rasa">
-<summary><span class="tb-type">RASA</span><span class="proc-card-title">RASA Listening</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Listening Model &middot; The Other Half of the Conversation &middot; <a href="#listening-video" onclick="var v=document.getElementById('listening-video');v.open=true;v.scrollIntoView({behavior:'smooth'});return false;" style="color:var(--gold);text-decoration:underline;">Watch the 7-min talk</a></p>
-<p class="proc-card-desc">Once the other person starts talking, your job changes from delivering to listening.</p>
-<div class="sbi-grid">
-<div class="sbi-part"><div class="sbi-letter">R &middot; Receive</div><div class="sbi-ex">Take in what they say without immediately reacting.</div></div>
-<div class="sbi-part"><div class="sbi-letter">A &middot; Appreciate</div><div class="sbi-ex">Acknowledge it: a nod, &ldquo;I see,&rdquo; &ldquo;Thank you for telling me that.&rdquo;</div></div>
-<div class="sbi-part"><div class="sbi-letter">S &middot; Summarize</div><div class="sbi-ex">Reflect it back in your own words.</div></div>
-<div class="sbi-part"><div class="sbi-letter">A &middot; Ask</div><div class="sbi-ex">A genuine follow-up question.</div></div>
-</div>
-</div>
-</details>
-<div class="tb-sub">Practice Tool</div>
-<details class="proc-card" id="sbi-planner">
-<summary><span class="tb-type">TOOL</span><span class="proc-card-title">SBI Conversation Planner</span></summary>
-<div class="proc-card-body">
-<p class="tb-meta">Fill In &middot; Copy or Print &middot; Nothing Is Saved or Sent</p>
-<p class="proc-card-desc">Draft a real feedback conversation before you have it. Your script builds below as you type.</p>
-<div class="sbi-form">
-<label for="sbi-opener">1. Micro &ldquo;Yes&rdquo; (opener)</label><textarea id="sbi-opener" placeholder="Got a few minutes? I wanted to ask about something."></textarea>
-<label for="sbi-s">2. Situation</label><p class="sbi-hint">When and where, specifically.</p><textarea id="sbi-s" placeholder="In Tuesday's PDT meeting..."></textarea>
-<label for="sbi-b">3. Behavior</label><p class="sbi-hint">What a camera would have recorded. No adjectives about the person.</p><textarea id="sbi-b" placeholder="...the cost update wasn't ready when we reached that agenda item..."></textarea>
-<label for="sbi-i">4. Impact</label><p class="sbi-hint">What resulted for the project, the team, or you.</p><textarea id="sbi-i" placeholder="...so we had to push the funding decision to next week."></textarea>
-<label for="sbi-q">5. End on a Question</label><textarea id="sbi-q" placeholder="What's going on from your side?"></textarea>
-</div>
-<div class="tb-sub" style="margin-top:16px;">Your Script</div>
-<div class="sbi-script" id="sbi-preview"></div>
-<div class="tb-actions"><button type="button" class="tb-btn" onclick="sbiCopy()">Copy Script</button><button type="button" class="tb-btn tb-btn-ghost" onclick="sbiPrint()">Print / PDF</button><button type="button" class="tb-btn tb-btn-ghost" onclick="sbiClear()">Clear</button><span id="sbi-msg" class="tb-fine" style="margin:0 0 0 8px;align-self:center;"></span></div>
-<p class="tb-fine">Then listen with RASA: Receive, Appreciate, Summarize, Ask.</p>
-</div>
-</details>
-<p class="tb-fine">SBI&trade; is a model of the Center for Creative Leadership. The Four-Part Formula is adapted from LeeAnn Renninger; RASA from Julian Treasure.</p>
 </div>
 </details>
 <div id="sbi-print"></div>
