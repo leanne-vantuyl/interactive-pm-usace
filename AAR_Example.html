@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Action Review &mdash; Example (Case Files 1&ndash;13)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8A84B;--gold-light:#E2C97E;--gold-dim:#8B7235;
+  --army-dark:#1A1F14;--army-mid:#252D1C;--army-green:#3D5229;
+  --white:#F5F2EB;--white-dim:#C8C4B8;
+  --accent:#7BA05B;--danger:#C0392B;--warn:#D4A017;
+  --border:rgba(200,168,75,0.2);--border-strong:rgba(200,168,75,0.5);
+  --aar-navy:#1B3A6B;--aar-navy-light:#3a64a8;
+  --aar-good:#3D8B52;--aar-issue:#C0392B;--aar-change:#D4A017;
+  --body-bg:var(--army-dark);--body-surface:var(--army-mid);
+  --text-main:var(--white);--text-dim:var(--white-dim);
+  --tbl-even:rgba(27,58,107,0.15);--tbl-odd:rgba(27,58,107,0.05);
+  --font-scale:1;
+}
+[data-theme="light"]{
+  --body-bg:#F0EDE5;--body-surface:#FDFAF4;
+  --text-main:#1A1F14;--text-dim:#4A4A40;
+  --border:rgba(139,114,53,0.25);--border-strong:rgba(139,114,53,0.5);
+  --tbl-even:#EEF3FA;--tbl-odd:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-serif;font-size:calc(15px * var(--font-scale));line-height:1.65;min-height:100vh;}
+
+.topbar{position:sticky;top:0;z-index:100;background:var(--army-dark);border-bottom:1px solid var(--border);padding:0 1.5rem;height:52px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo-seal{font-size:1.4rem}
+.logo-primary{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--gold);letter-spacing:.03em}
+.logo-sub{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--white-dim);letter-spacing:.08em;text-transform:uppercase}
+.topbar-controls{display:flex;align-items:center;gap:.5rem}
+.back-link{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--gold-dim);text-decoration:none;padding:.3rem .6rem;border:1px solid var(--border);border-radius:4px;transition:color .15s,border-color .15s;}
+.back-link:hover{color:var(--gold);border-color:var(--border-strong)}
+.theme-toggle,.font-toggle{background:none;border:1px solid var(--border);border-radius:4px;color:var(--text-dim);cursor:pointer;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.05em;padding:.3rem .55rem;transition:all .15s;}
+.theme-toggle:hover,.font-toggle:hover{color:var(--gold);border-color:var(--border-strong)}
+
+.page-wrap{max-width:1000px;margin:0 auto;padding:2.5rem 1rem 5rem}
+
+/* COVER BLOCK */
+.cover{border:2px solid var(--aar-navy);border-radius:8px;padding:2rem 2rem 1.5rem;margin-bottom:2.5rem;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--aar-navy);}
+.cover-program{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aar-navy-light);margin-bottom:.5rem;}
+.cover-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--gold);line-height:1.2;margin-bottom:.5rem;}
+.cover-subtitle{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:var(--white-dim);margin-bottom:1.5rem;}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem;font-size:.83rem;}
+.cover-field{display:flex;flex-direction:column;gap:.2rem;padding:.4rem 0;border-bottom:1px solid var(--border);}
+.cover-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);}
+.cover-value{color:var(--text-main);font-weight:500;}
+.cover-badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.25rem;background:rgba(27,58,107,0.2);border:1px solid rgba(27,58,107,0.4);border-radius:4px;padding:.35rem .75rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--aar-navy-light);}
+
+/* CALLOUT / DIFF BANNER */
+.callout{margin:1rem 0;padding:.75rem 1rem;border-left:3px solid var(--aar-navy-light);background:rgba(27,58,107,0.08);border-radius:0 4px 4px 0;font-size:.84rem;color:var(--text-dim);line-height:1.65;}
+.callout strong{color:var(--gold-light);}
+.diff-banner{background:rgba(200,168,75,0.07);border:1px solid rgba(200,168,75,0.25);border-radius:6px;padding:.9rem 1.1rem;margin-bottom:2.5rem;font-size:.84rem;color:var(--text-dim);line-height:1.7;}
+.diff-banner strong{color:var(--gold-light);display:block;margin-bottom:.4rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;}
+
+/* SECTIONS */
+.pmp-section{margin-bottom:3rem;scroll-margin-top:64px;}
+.section-hdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--aar-navy);}
+.section-num{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--aar-navy-light);background:rgba(27,58,107,0.15);border:1px solid rgba(27,58,107,0.3);border-radius:3px;padding:.2rem .5rem;white-space:nowrap;}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--gold);}
+
+.subsection{margin:1.25rem 0;}
+.sub-title{font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;color:var(--gold-light);margin-bottom:.5rem;letter-spacing:.01em;}
+.pmp-p{font-size:.88rem;color:var(--text-main);line-height:1.75;margin-bottom:.65rem;}
+.pmp-ul{margin:.4rem 0 .75rem 1.25rem;}
+.pmp-ul li{font-size:.88rem;color:var(--text-main);line-height:1.65;margin-bottom:.35rem;}
+
+/* TABLES */
+.pmp-table{width:100%;border-collapse:collapse;margin:.75rem 0 1.25rem;font-size:.82rem;}
+.pmp-table th{background:var(--aar-navy);color:#fff;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;padding:.5rem .6rem;text-align:left;}
+.pmp-table tr:nth-child(odd) td{background:var(--tbl-even);}
+.pmp-table tr:nth-child(even) td{background:var(--tbl-odd);}
+.pmp-table td{padding:.55rem .6rem;vertical-align:top;line-height:1.55;border-bottom:1px solid var(--border);}
+.pmp-table td:first-child{font-weight:600;color:var(--gold-light);}
+.pmp-table a{color:var(--aar-navy-light);text-decoration:underline;}
+[data-theme="dark"] .pmp-table a{color:#8db8ea;}
+
+/* PILLS */
+.pill{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;}
+.pill-good{background:rgba(61,139,82,0.18);color:var(--aar-good);}
+.pill-issue{background:rgba(192,57,43,0.18);color:var(--aar-issue);}
+.pill-change{background:rgba(212,160,23,0.18);color:var(--aar-change);}
+.pill-phase{background:rgba(27,58,107,0.15);color:var(--aar-navy-light);border:1px solid rgba(27,58,107,0.3);}
+
+/* ENTRY CARDS */
+.aar-card{border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1rem;}
+.aar-card-hdr{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.6rem;}
+.aar-num{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:var(--aar-navy-light);background:rgba(27,58,107,0.15);border:1px solid rgba(27,58,107,0.3);border-radius:3px;padding:.15rem .45rem;}
+.aar-title{font-family:'Inter',sans-serif;font-weight:600;font-size:.98rem;color:var(--text-main);flex:1;min-width:200px;}
+.aar-row{font-size:.86rem;color:var(--text-dim);line-height:1.65;margin-top:.4rem;}
+.aar-row strong{color:var(--gold-light);}
+.aar-cf-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.6rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.04em;color:var(--aar-navy-light);text-decoration:none;}
+.aar-cf-link:hover{text-decoration:underline;}
+
+@media(max-width:640px){
+  .cover-grid{grid-template-columns:1fr;}
+  .pmp-table{font-size:.72rem;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="brand" href="index.html">
+    <span class="logo-seal">&#9881;</span>
+    <div>
+      <div class="logo-primary">PROSPECT 355</div>
+      <div class="logo-sub">Interactive Course &middot; USACE KMP-PPM</div>
+    </div>
+  </a>
+  <div class="topbar-controls">
+    <a class="back-link" href="index.html">&#8592; Home</a>
+    <button class="theme-toggle" onclick="toggleTheme()">&#9681;</button>
+    <button class="font-toggle" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-program">Closeout &amp; Lessons Learned &mdash; PROC4000 &mdash; Example Document</div>
+    <div class="cover-title">After Action Review</div>
+    <div class="cover-subtitle">Building 4521 Renovation &mdash; compiled from Case Files 1&ndash;13</div>
+    <div class="cover-grid">
+      <div class="cover-field"><span class="cover-label">Project Manager</span><span class="cover-value">Maria Chen</span></div>
+      <div class="cover-field"><span class="cover-label">Sponsor</span><span class="cover-value">Col. Ashford</span></div>
+      <div class="cover-field"><span class="cover-label">Phase Coverage</span><span class="cover-value">Initiation through Closeout</span></div>
+      <div class="cover-field"><span class="cover-label">Source</span><span class="cover-value">Case Files 01&ndash;13, Interactive PM in USACE</span></div>
+    </div>
+    <div class="cover-badge">&#9632; FOR OFFICIAL TRAINING USE ONLY &mdash; EXAMPLE DOCUMENT</div>
+  </div>
+
+  <!-- INTRO BANNER -->
+  <div class="diff-banner">
+    <strong>What this document is</strong>
+    This is a worked After Action Review built entirely from what actually happened across Maria Chen's Building 4521 Renovation &mdash; the same three questions from the Toolbelt's <a href="Toolbelt.html#closeout" style="color:var(--aar-navy-light);">Running an After Action Review job aid</a>, asked in order and walked phase by phase: what went well, what did not go well, and what the PDT would do differently. Every entry traces to a specific case file, and every "did not go well" item is written about the <em>process</em>, never the person &mdash; per the Toolbelt's <a href="Toolbelt.html#closeout" style="color:var(--aar-navy-light);">Honest Without Being Personal job aid</a>. This is also, itself, Case File 13: the AAR this document models is the one Maria's PDT actually held at closeout.
+  </div>
+
+  <!-- S1: WHAT WENT WELL -->
+  <div class="pmp-section" id="s1">
+    <div class="section-hdr"><span class="section-num">1</span><span class="section-title">What Went Well</span></div>
+    <p class="pmp-p">Asked first, so the PDT can name what worked before anyone has to defend what didn't.</p>
+
+    <div class="subsection">
+      <div class="sub-title">Initiation</div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-01</span><span class="aar-title">Charter and RACI corrected in week one</span><span class="pill pill-phase">Initiation</span></div>
+        <div class="aar-row">Taking over an active project mid-stream, Maria found the PDT Charter still listing the previous PM with no current RACI. Rather than operating on stale roles, she corrected both before the first full PDT meeting.</div>
+        <a class="aar-cf-link" href="CaseFile01_NewPM_UnclearRoles.html">CF01 &middot; New PM, Unclear Roles &rarr;</a>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="sub-title">Planning</div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-02</span><span class="aar-title">Schedule baseline locked with the gap made visible, not hidden</span><span class="pill pill-phase">Planning</span></div>
+        <div class="aar-row">With Dana needing until Friday to validate a cost figure and Marcus needing the baseline locked for the PROC2070 review window, the PDT locked on the placeholder <em>and</em> flagged it to the DPM with a committed revision date &mdash; instead of either missing the deadline or quietly hoping the number held.</div>
+        <a class="aar-cf-link" href="CaseFile02_ScheduleVsScope.html">CF02 &middot; The Schedule vs. The Scope &rarr;</a>
+      </div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-03</span><span class="aar-title">Informal sponsor requests logged the same day</span><span class="pill pill-phase">Planning</span></div>
+        <div class="aar-row">Col. Ashford raised three "small" requests during a design walkthrough, including a coffee bar never priced into the PMP. All three went into the Stakeholder Requirements Register that day, with a confirming note back to the sponsor, rather than being handled as a verbal understanding.</div>
+        <a class="aar-cf-link" href="CaseFile03_TheNewHome.html">CF03 &middot; The New Home &rarr;</a>
+      </div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-04</span><span class="aar-title">Template-default duration caught before the baseline, not after</span><span class="pill pill-phase">Planning</span></div>
+        <div class="aar-row">The draft schedule carried a standard 5-day HVAC Rough-In duration that didn't account for floors 2&ndash;3's heavier ductwork. Priya and Marcus corrected it to 16 days before the baseline was set, and documented why &mdash; not just the new number.</div>
+        <a class="aar-cf-link" href="CaseFile04_BuiltToSlip.html">CF04 &middot; Built to Slip &rarr;</a>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="sub-title">Execution</div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-05</span><span class="aar-title">Verified the data before answering the sponsor</span><span class="pill pill-phase">Execution</span></div>
+        <div class="aar-row">When Col. Ashford heard about a reported two-week slip from a portfolio rollup before the PDT had reviewed it, the team verified the real variance (about 9 working days, traced to a permitting delay) before responding &mdash; rather than confirming or denying a number nobody had checked yet.</div>
+        <a class="aar-cf-link" href="CaseFile07_PhantomSlip.html">CF07 &middot; The Phantom Slip &rarr;</a>
+      </div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-06</span><span class="aar-title">A known risk, once mentioned, was logged on the spot</span><span class="pill pill-phase">Execution</span></div>
+        <div class="aar-row">Marcus mentioned, almost in passing, that the chiller vendor typically ran about a month behind on other projects. The PDT didn't let the comment pass &mdash; it went into the Risk Register immediately with an owner and a monitoring trigger, catching real buffer while three weeks still remained.</div>
+        <a class="aar-cf-link" href="CaseFile08_RiskNobodyTracked.html">CF08 &middot; The Risk Nobody Tracked &rarr;</a>
+      </div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-07</span><span class="aar-title">A deadline was protected without silencing the discussion</span><span class="pill pill-phase">Execution</span></div>
+        <div class="aar-row">A technical tangent threatened to crowd out a change decision with a CCB deadline the next day. The PM parked the tangent for after the meeting rather than cutting it off outright, and protected the full remaining time for the CCB item.</div>
+        <a class="aar-cf-link" href="CaseFile09_MeetingGotAway.html">CF09 &middot; The Meeting That Got Away &rarr;</a>
+      </div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-08</span><span class="aar-title">A vendor miss was handled honestly, not quietly absorbed</span><span class="pill pill-phase">Execution</span></div>
+        <div class="aar-row">Admin-suite casework arrived in the wrong finish against the approved submittal. The deviation was documented, real options were laid out honestly for the affected tenant, and the root cause (no physical sample chip required) was fixed going forward &mdash; which caught a different discrepancy on the very next submittal.</div>
+        <a class="aar-cf-link" href="CaseFile10_WrongShadeOfGray.html">CF10 &middot; The Wrong Shade of Gray &rarr;</a>
+      </div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-09</span><span class="aar-title">An early delivery became a coordinated gain, not a unilateral move</span><span class="pill pill-phase">Execution</span></div>
+        <div class="aar-row">The chiller from Case File 08 arrived two weeks early. Instead of redirecting a crew unilaterally, the PM confirmed electrical rough-in could flex without affecting its own commitments, then coordinated the sequencing &mdash; pulling HVAC installation forward 1.5 weeks with no disruption elsewhere.</div>
+        <a class="aar-cf-link" href="CaseFile11_TwoFacesOfRisk.html">CF11 &middot; Two Faces of Risk &rarr;</a>
+      </div>
+      <div class="aar-card">
+        <div class="aar-card-hdr"><span class="aar-num">WW-10</span><span class="aar-title">Competing obligations were both honored, not traded off</span><span class="pill pill-phase">Execution</span></div>
+        <div class="aar-row">Asked for informal input on a colleague's appraisal two hours before a fixed CCB deadline, the PM submitted the package on time, sent a brief acknowledgment immediately, and delivered full, specific input later that evening &mdash; rather than shortchanging either one.</div>
+        <a class="aar-cf-link" href="CaseFile12_TheFavor.html">CF12 &middot; The Favor &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: WHAT DID NOT GO WELL -->
+  <div class="pmp-section" id="s2">
+    <div class="section-hdr"><span class="section-num">2</span><span class="section-title">What Did Not Go Well</span></div>
+    <p class="pmp-p">Written about the process, not the person &mdash; the standard the Toolbelt's Honest Without Being Personal job aid asks for.</p>
+
+    <div class="aar-card">
+      <div class="aar-card-hdr"><span class="aar-num">NG-01</span><span class="aar-title">A workload conflict was raised but not formally escalated</span><span class="pill pill-issue">Process Gap</span></div>
+      <div class="aar-row">A resourcing conflict surfaced informally at PM transition and was not opened as a formal PROC1020 issue. It resurfaced by Planning as a recurring data-quality defect on schedule updates, forcing rework of cost projections built on incomplete data.</div>
+      <a class="aar-cf-link" href="CaseFile01_NewPM_UnclearRoles.html">CF01 &middot; New PM, Unclear Roles &rarr;</a>&nbsp;&nbsp;<a class="aar-cf-link" href="CaseFile06_FeedbackConversation.html">CF06 &middot; The Feedback Nobody Wants to Give &rarr;</a>
+    </div>
+    <div class="aar-card">
+      <div class="aar-card-hdr"><span class="aar-num">NG-02</span><span class="aar-title">A funding gap remains open at the time of this review</span><span class="pill pill-issue">Process Gap</span></div>
+      <div class="aar-row">The revised resource estimate came in 8% over the approved funding ceiling, about five points of it from the Case File 04 HVAC correction and three from material escalation. A value-engineering option covers part of it; the remainder is still pending a DPM decision between a funding action and a documented contingency draw.</div>
+      <a class="aar-cf-link" href="CaseFile05_TheNumberDoesntFit.html">CF05 &middot; The Number Doesn&rsquo;t Fit &rarr;</a>
+    </div>
+    <div class="aar-card">
+      <div class="aar-card-hdr"><span class="aar-num">NG-03</span><span class="aar-title">Known institutional risk history wasn't in the project's own Register</span><span class="pill pill-issue">Process Gap</span></div>
+      <div class="aar-row">A vendor's track record on other projects was known to a PDT member well before it mattered on this one, but nothing routed that knowledge into this project's formal Risk Register until it came up almost by accident in conversation.</div>
+      <a class="aar-cf-link" href="CaseFile08_RiskNobodyTracked.html">CF08 &middot; The Risk Nobody Tracked &rarr;</a>
+    </div>
+    <div class="aar-card">
+      <div class="aar-card-hdr"><span class="aar-num">NG-04</span><span class="aar-title">A finish-critical submittal didn't require a physical sample</span><span class="pill pill-issue">Process Gap</span></div>
+      <div class="aar-row">The casework finish was specified by code only, with no physical sample chip required before fabrication &mdash; leaving room for a code-to-fabrication mismatch that wasn't caught until delivery.</div>
+      <a class="aar-cf-link" href="CaseFile10_WrongShadeOfGray.html">CF10 &middot; The Wrong Shade of Gray &rarr;</a>
+    </div>
+  </div>
+
+  <!-- S3: WHAT WE WOULD DO DIFFERENTLY -->
+  <div class="pmp-section" id="s3">
+    <div class="section-hdr"><span class="section-num">3</span><span class="section-title">What We Would Do Differently</span></div>
+    <p class="pmp-p">The recommendation for the next PDT &mdash; specific enough that a stranger could act on it.</p>
+    <table class="pmp-table">
+      <tr><th>#</th><th>Recommendation</th><th>Source</th></tr>
+      <tr><td>DD-01</td><td>Escalate a resourcing or workload conflict formally the first time it's raised, rather than waiting for it to resurface as a quality defect.</td><td><a href="CaseFile01_NewPM_UnclearRoles.html">CF01</a> &middot; <a href="CaseFile06_FeedbackConversation.html">CF06</a></td></tr>
+      <tr><td>DD-02</td><td>Check the resource estimate against the funding ceiling as early in PROC2040 as a basis-of-estimate correction is known, before later decisions compound the gap.</td><td><a href="CaseFile05_TheNumberDoesntFit.html">CF05</a></td></tr>
+      <tr><td>DD-03</td><td>Keep a standing "anything not yet in the Register?" check at monthly schedule reviews, so institutional knowledge about vendors and risks gets captured before it matters, not after.</td><td><a href="CaseFile08_RiskNobodyTracked.html">CF08</a></td></tr>
+      <tr><td>DD-04</td><td>Ask "any opportunities, not just threats?" at every risk review &mdash; a tracked threat can become a captured opportunity, but only if someone is watching for it.</td><td><a href="CaseFile11_TwoFacesOfRisk.html">CF11</a></td></tr>
+      <tr><td>DD-05</td><td>Require a physical sample chip on any finish-critical submittal before fabrication, not a code reference alone.</td><td><a href="CaseFile10_WrongShadeOfGray.html">CF10</a></td></tr>
+    </table>
+    <div class="callout"><strong>Already adopted:</strong> DD-01 and DD-03 were put into practice mid-project (as the interim mutual-review step in Case File 06, and the standing Register check in Case File 08) rather than waiting for closeout. The recommendation here is to carry them forward to the <em>next</em> project as standing practice from day one, not to rediscover them.</div>
+  </div>
+
+  <!-- S4: READING IT -->
+  <div class="pmp-section" id="s4">
+    <div class="section-hdr"><span class="section-num">Reading It</span><span class="section-title">What the AAR Shows Across 13 Case Files</span></div>
+    <div class="subsection">
+      <p class="pmp-p">One thread runs across this AAR that a single case file, read alone, would not show:</p>
+      <ul class="pmp-ul">
+        <li><strong>CF01 &rarr; CF06 &rarr; this AAR:</strong> the same workload conflict is visible at the very first case file, resurfaces as a quality problem by Planning, and is only named as a process lesson here, at Closeout. The gap was never a mystery &mdash; it just took until the AAR to call it what it was and write it down as DD-01.</li>
+      </ul>
+      <p class="pmp-p">Ten of ten "what went well" entries describe a PDT member choosing the harder, more transparent option over the easier, quieter one: flagging a gap instead of hiding it, verifying data instead of reacting to it, logging a risk instead of letting a comment pass. That is not a coincidence of this particular project &mdash; it is close to the entire argument for the PDBP's documentation habits (RACI, Risk Register, Stakeholder Requirements Register, change management) existing at all: they give a PDT a place to put the transparent choice, instead of asking people to be transparent from memory alone.</p>
+    </div>
+    <p class="pmp-p" style="margin-top:2rem;font-size:.78rem;color:var(--text-dim);text-align:center;">USACE KMP-PPM &nbsp;|&nbsp; FOR OFFICIAL TRAINING USE ONLY &nbsp;|&nbsp; PROSPECT 355 Example Document</p>
+  </div>
+
+</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');try{localStorage.setItem('aar-theme',h.getAttribute('data-theme'))}catch(e){}}
+function cycleFont(){const r=document.documentElement;const c=parseFloat(r.style.getPropertyValue('--font-scale')||'1');const n=c>=1.2?0.9:c+0.15;r.style.setProperty('--font-scale',n.toFixed(2));try{localStorage.setItem('aar-font',n.toFixed(2))}catch(e){}}
+(function(){try{const t=localStorage.getItem('aar-theme');if(t)document.documentElement.setAttribute('data-theme',t);const f=localStorage.getItem('aar-font');if(f)document.documentElement.style.setProperty('--font-scale',f)}catch(e){}})();
+</script>
+</body>
+</html>
