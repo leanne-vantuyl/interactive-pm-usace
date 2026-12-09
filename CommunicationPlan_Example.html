@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communication Plan &mdash; Example (Case Files 1&ndash;13)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8A84B;--gold-light:#E2C97E;--gold-dim:#8B7235;
+  --army-dark:#1A1F14;--army-mid:#252D1C;--army-green:#3D5229;
+  --white:#F5F2EB;--white-dim:#C8C4B8;
+  --accent:#7BA05B;--danger:#C0392B;--warn:#D4A017;
+  --border:rgba(200,168,75,0.2);--border-strong:rgba(200,168,75,0.5);
+  --cp-navy:#1B3A6B;--cp-navy-light:#3a64a8;
+  --cp-oral:#2E7D8C;--cp-written:#1B3A6B;--cp-hybrid:#8B7235;
+  --body-bg:var(--army-dark);--body-surface:var(--army-mid);
+  --text-main:var(--white);--text-dim:var(--white-dim);
+  --tbl-even:rgba(27,58,107,0.15);--tbl-odd:rgba(27,58,107,0.05);
+  --font-scale:1;
+}
+[data-theme="light"]{
+  --body-bg:#F0EDE5;--body-surface:#FDFAF4;
+  --text-main:#1A1F14;--text-dim:#4A4A40;
+  --border:rgba(139,114,53,0.25);--border-strong:rgba(139,114,53,0.5);
+  --tbl-even:#EEF3FA;--tbl-odd:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-serif;font-size:calc(15px * var(--font-scale));line-height:1.65;min-height:100vh;}
+
+.topbar{position:sticky;top:0;z-index:100;background:var(--army-dark);border-bottom:1px solid var(--border);padding:0 1.5rem;height:52px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo-seal{font-size:1.4rem}
+.logo-primary{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--gold);letter-spacing:.03em}
+.logo-sub{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--white-dim);letter-spacing:.08em;text-transform:uppercase}
+.topbar-controls{display:flex;align-items:center;gap:.5rem}
+.back-link{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--gold-dim);text-decoration:none;padding:.3rem .6rem;border:1px solid var(--border);border-radius:4px;transition:color .15s,border-color .15s;}
+.back-link:hover{color:var(--gold);border-color:var(--border-strong)}
+.theme-toggle,.font-toggle{background:none;border:1px solid var(--border);border-radius:4px;color:var(--text-dim);cursor:pointer;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.05em;padding:.3rem .55rem;transition:all .15s;}
+.theme-toggle:hover,.font-toggle:hover{color:var(--gold);border-color:var(--border-strong)}
+
+.page-wrap{max-width:1000px;margin:0 auto;padding:2.5rem 1rem 5rem}
+
+/* COVER BLOCK */
+.cover{border:2px solid var(--cp-navy);border-radius:8px;padding:2rem 2rem 1.5rem;margin-bottom:2.5rem;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--cp-navy);}
+.cover-program{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cp-navy-light);margin-bottom:.5rem;}
+.cover-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--gold);line-height:1.2;margin-bottom:.5rem;}
+.cover-subtitle{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:var(--white-dim);margin-bottom:1.5rem;}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem;font-size:.83rem;}
+.cover-field{display:flex;flex-direction:column;gap:.2rem;padding:.4rem 0;border-bottom:1px solid var(--border);}
+.cover-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);}
+.cover-value{color:var(--text-main);font-weight:500;}
+.cover-badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.25rem;background:rgba(27,58,107,0.2);border:1px solid rgba(27,58,107,0.4);border-radius:4px;padding:.35rem .75rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--cp-navy-light);}
+
+/* CALLOUT / DIFF BANNER */
+.callout{margin:1rem 0;padding:.75rem 1rem;border-left:3px solid var(--cp-navy-light);background:rgba(27,58,107,0.08);border-radius:0 4px 4px 0;font-size:.84rem;color:var(--text-dim);line-height:1.65;}
+.callout strong{color:var(--gold-light);}
+.diff-banner{background:rgba(200,168,75,0.07);border:1px solid rgba(200,168,75,0.25);border-radius:6px;padding:.9rem 1.1rem;margin-bottom:2.5rem;font-size:.84rem;color:var(--text-dim);line-height:1.7;}
+.diff-banner strong{color:var(--gold-light);display:block;margin-bottom:.4rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;}
+
+/* SECTIONS */
+.pmp-section{margin-bottom:3rem;scroll-margin-top:64px;}
+.section-hdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--cp-navy);}
+.section-num{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--cp-navy-light);background:rgba(27,58,107,0.15);border:1px solid rgba(27,58,107,0.3);border-radius:3px;padding:.2rem .5rem;white-space:nowrap;}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--gold);}
+
+.subsection{margin:1.25rem 0;}
+.sub-title{font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;color:var(--gold-light);margin-bottom:.5rem;letter-spacing:.01em;}
+.pmp-p{font-size:.88rem;color:var(--text-main);line-height:1.75;margin-bottom:.65rem;}
+.pmp-ul{margin:.4rem 0 .75rem 1.25rem;}
+.pmp-ul li{font-size:.88rem;color:var(--text-main);line-height:1.65;margin-bottom:.35rem;}
+
+/* TABLES */
+.pmp-table{width:100%;border-collapse:collapse;margin:.75rem 0 1.25rem;font-size:.82rem;}
+.pmp-table th{background:var(--cp-navy);color:#fff;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;padding:.5rem .6rem;text-align:left;}
+.pmp-table tr:nth-child(odd) td{background:var(--tbl-even);}
+.pmp-table tr:nth-child(even) td{background:var(--tbl-odd);}
+.pmp-table td{padding:.55rem .6rem;vertical-align:top;line-height:1.55;border-bottom:1px solid var(--border);}
+.pmp-table td:first-child{font-weight:600;color:var(--gold-light);}
+.pmp-table a{color:var(--cp-navy-light);text-decoration:underline;}
+[data-theme="dark"] .pmp-table a{color:#8db8ea;}
+
+/* RATING PILLS */
+.pill{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;}
+.pill-oral{background:rgba(46,125,140,0.18);color:var(--cp-oral);}
+.pill-written{background:rgba(27,58,107,0.18);color:var(--cp-navy-light);}
+.pill-hybrid{background:rgba(139,114,53,0.18);color:var(--gold-dim);}
+
+/* COMM CARDS */
+.risk-card{border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1rem;}
+.risk-card-hdr{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.6rem;}
+.risk-num{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:var(--cp-navy-light);background:rgba(27,58,107,0.15);border:1px solid rgba(27,58,107,0.3);border-radius:3px;padding:.15rem .45rem;}
+.risk-title{font-family:'Inter',sans-serif;font-weight:600;font-size:.98rem;color:var(--text-main);flex:1;min-width:200px;}
+.risk-meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem .9rem;margin:.75rem 0;font-size:.78rem;}
+.risk-meta-field{display:flex;flex-direction:column;gap:.15rem;}
+.risk-meta-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim);}
+.risk-meta-value{color:var(--text-main);}
+.risk-row{font-size:.86rem;color:var(--text-dim);line-height:1.65;margin-top:.4rem;}
+.risk-row strong{color:var(--gold-light);}
+.risk-cf-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.6rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.04em;color:var(--cp-navy-light);text-decoration:none;}
+.risk-cf-link:hover{text-decoration:underline;}
+
+@media(max-width:640px){
+  .cover-grid{grid-template-columns:1fr;}
+  .risk-meta-grid{grid-template-columns:1fr 1fr;}
+  .pmp-table{font-size:.72rem;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="brand" href="index.html">
+    <span class="logo-seal">&#9881;</span>
+    <div>
+      <div class="logo-primary">PROSPECT 355</div>
+      <div class="logo-sub">Interactive Course &middot; USACE KMP-PPM</div>
+    </div>
+  </a>
+  <div class="topbar-controls">
+    <a class="back-link" href="index.html">&#8592; Home</a>
+    <button class="theme-toggle" onclick="toggleTheme()">&#9681;</button>
+    <button class="font-toggle" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-program">Communication &amp; Influence &mdash; Example Document</div>
+    <div class="cover-title">Communication Plan</div>
+    <div class="cover-subtitle">Building 4521 Renovation &mdash; compiled from Case Files 1&ndash;13</div>
+    <div class="cover-grid">
+      <div class="cover-field"><span class="cover-label">Project Manager</span><span class="cover-value">Maria Chen</span></div>
+      <div class="cover-field"><span class="cover-label">Sponsor</span><span class="cover-value">Col. Ashford</span></div>
+      <div class="cover-field"><span class="cover-label">Phase Coverage</span><span class="cover-value">Initiation through Closeout</span></div>
+      <div class="cover-field"><span class="cover-label">Source</span><span class="cover-value">Case Files 01&ndash;13, Interactive PM in USACE</span></div>
+    </div>
+    <div class="cover-badge">&#9632; FOR OFFICIAL TRAINING USE ONLY &mdash; EXAMPLE DOCUMENT</div>
+  </div>
+
+  <!-- INTRO BANNER -->
+  <div class="diff-banner">
+    <strong>What this document is</strong>
+    This is a worked Communication Plan built entirely from the real communication moments across Maria Chen's Building 4521 Renovation &mdash; one entry per case file, Initiation through Closeout. Each entry names the audience, the channel chosen, and the Communication &amp; Influence Field Guide principle behind that choice, whether that is leading with BLUF, confirming a verbal direction in writing within 24 hours, or simply picking up the phone instead of sending an email. Communication is not a report you file after the fact &mdash; it is the primary tool the PM uses, in the moment, to move the project.
+  </div>
+
+  <!-- S1: SUMMARY TABLE -->
+  <div class="pmp-section" id="s1">
+    <div class="section-hdr"><span class="section-num">Summary</span><span class="section-title">Plan at a Glance</span></div>
+    <table class="pmp-table">
+      <tr><th>#</th><th>Case File</th><th>Phase</th><th>Audience</th><th>Channel</th></tr>
+      <tr><td>1</td><td><a href="CaseFile01_NewPM_UnclearRoles.html">CF01 &middot; New PM, Unclear Roles</a></td><td>Initiation</td><td>PDT</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+      <tr><td>2</td><td><a href="CaseFile02_ScheduleVsScope.html">CF02 &middot; The Schedule vs. The Scope</a></td><td>Initiation &rarr; Planning</td><td>Dana &amp; Marcus</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+      <tr><td>3</td><td><a href="CaseFile03_TheNewHome.html">CF03 &middot; The New Home</a></td><td>Planning</td><td>Sponsor (Col. Ashford)</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+      <tr><td>4</td><td><a href="CaseFile04_BuiltToSlip.html">CF04 &middot; Built to Slip</a></td><td>Planning</td><td>Priya Anand</td><td><span class="pill pill-oral">Oral</span></td></tr>
+      <tr><td>5</td><td><a href="CaseFile05_TheNumberDoesntFit.html">CF05 &middot; The Number Doesn&rsquo;t Fit</a></td><td>Planning</td><td>DPM</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+      <tr><td>6</td><td><a href="CaseFile06_FeedbackConversation.html">CF06 &middot; The Feedback Nobody Wants to Give</a></td><td>Planning</td><td>Pat</td><td><span class="pill pill-oral">Oral</span></td></tr>
+      <tr><td>7</td><td><a href="CaseFile07_PhantomSlip.html">CF07 &middot; The Phantom Slip</a></td><td>Execution</td><td>Sponsor (Col. Ashford)</td><td><span class="pill pill-oral">Oral</span></td></tr>
+      <tr><td>8</td><td><a href="CaseFile08_RiskNobodyTracked.html">CF08 &middot; The Risk Nobody Tracked</a></td><td>Execution</td><td>Marcus / PDT</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+      <tr><td>9</td><td><a href="CaseFile09_MeetingGotAway.html">CF09 &middot; The Meeting That Got Away</a></td><td>Execution</td><td>PDT (in meeting)</td><td><span class="pill pill-oral">Oral</span></td></tr>
+      <tr><td>10</td><td><a href="CaseFile10_WrongShadeOfGray.html">CF10 &middot; The Wrong Shade of Gray</a></td><td>Execution</td><td>Contractor</td><td><span class="pill pill-written">Written</span></td></tr>
+      <tr><td>11</td><td><a href="CaseFile11_TwoFacesOfRisk.html">CF11 &middot; Two Faces of Risk</a></td><td>Execution</td><td>Marcus / Electrical Sub Lead</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+      <tr><td>12</td><td><a href="CaseFile12_TheFavor.html">CF12 &middot; The Favor</a></td><td>Execution</td><td>Raj / Frank Liu</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+      <tr><td>13</td><td><a href="CaseFile13_ClosingWell.html">CF13 &middot; Closing Well</a></td><td>Closeout</td><td>PDT &amp; DPM</td><td><span class="pill pill-hybrid">Hybrid</span></td></tr>
+    </table>
+    <div class="callout"><strong>Reading the channel:</strong> <span class="pill pill-oral">Oral</span> is a conversation or call with no separate written record beyond normal notes. <span class="pill pill-written">Written</span> is a formal document driving the entire interaction. <span class="pill pill-hybrid">Hybrid</span> is an oral exchange with a deliberate written confirmation, per the Field Guide's rule that verbal direction does not itself constitute an approval or a captured requirement.</div>
+  </div>
+
+  <!-- S2: FULL PLAN -->
+  <div class="pmp-section" id="s2">
+    <div class="section-hdr"><span class="section-num">Plan</span><span class="section-title">Full Entries</span></div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-01</span><span class="risk-title">PDT Role Reset at Transition</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">Maria inherited an active project with an out-of-date Charter and no current RACI. Her first task was not technical &mdash; it was communicating, clearly and without defensiveness, who now held PM authority and how the PDT would work together going forward.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Full PDT</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Kickoff meeting + written Charter/RACI</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Week one</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> Pre-Flight Conversation Checklist &mdash; outcome, readiness, posture, tone, and team impact, worked through before the first PDT meeting, so the reset read as alignment rather than a takeover.</div>
+      <a class="risk-cf-link" href="CaseFile01_NewPM_UnclearRoles.html">CF01 &middot; New PM, Unclear Roles &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-02</span><span class="risk-title">Facilitating the Schedule-vs-Cost Deadline Conflict</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">Dana needed until Friday to validate a cost figure; Marcus needed the baseline locked today. Maria's job was not to pick a side but to surface both constraints out loud before either person felt overruled.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Dana &amp; Marcus</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Facilitated conversation + written decision note</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Same day, before the PROC2070 window closed</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> Strategic Questioning &mdash; open questions ("What does each of you need to feel confident in this number?") before closing with the decision and a written note to the DPM flagging the placeholder.</div>
+      <a class="risk-cf-link" href="CaseFile02_ScheduleVsScope.html">CF02 &middot; The Schedule vs. The Scope &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-03</span><span class="risk-title">Capturing the Sponsor's Informal Requests</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">Col. Ashford raised three "small" requests during a design walkthrough, in passing, including a coffee bar never priced into the PMP. Spoken requests from a sponsor carry real weight but no paper trail unless someone creates one.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Sponsor (Col. Ashford)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">In-person walkthrough + same-day confirming email</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Same day as the walkthrough</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> Verbal direction does not constitute an approval. All three requests were logged the same day in the Stakeholder Requirements Register, with a confirming note back to Col. Ashford: "Per our walkthrough on [date], you raised &hellip; here is how each is being handled."</div>
+      <a class="risk-cf-link" href="CaseFile03_TheNewHome.html">CF03 &middot; The New Home &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-04</span><span class="risk-title">Raising the HVAC Duration with Priya</span><span class="pill pill-oral">Oral</span></div>
+      <div class="risk-row">The draft schedule carried a template-default HVAC duration that did not account for the floors' heavier ductwork density. Maria needed to raise it directly, without the conversation reading as a challenge to Priya's competence.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Priya Anand (Mech. Design)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Face-to-face conversation</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Before the schedule baseline was set</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> Words carry only about 7% of perceived impact against tone and body language; a sensitive technical question is a face-to-face conversation, not an email. Direct phrasing ("The ductwork density on 2&ndash;3 looks heavier than the template default &mdash; can we verify the basis?") replaced a hedge, and Priya's basis-of-estimate note went into the schedule narrative afterward.</div>
+      <a class="risk-cf-link" href="CaseFile04_BuiltToSlip.html">CF04 &middot; Built to Slip &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-05</span><span class="risk-title">Presenting the Funding Gap to the DPM</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">The revised cost estimate came in 8% over the funding ceiling. A funding gap is exactly the kind of high-stakes, decision-forcing moment the Field Guide's BLUF standard and Pre-Flight Checklist both exist for.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">DPM</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Written Data-Options-Recommendation brief, presented live</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM) / Dana (Cost Eng)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">As soon as the gap was confirmed, not after it grew</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> BLUF &mdash; the Lead (the gap and the decision needed), Context &amp; Justification (the value-engineering offset, the remainder), then Suspense/Next Steps (a DPM decision between a funding action or a documented contingency draw). No chronological backstory before the ask.</div>
+      <a class="risk-cf-link" href="CaseFile05_TheNumberDoesntFit.html">CF05 &middot; The Number Doesn&rsquo;t Fit &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-06</span><span class="risk-title">The Feedback Conversation with Pat</span><span class="pill pill-oral">Oral</span></div>
+      <div class="risk-row">What started as a planned performance conversation changed in real time when Pat disclosed a workload conflict that explained the missing data, not a lack of effort.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Pat</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Private, face-to-face conversation</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">As soon as the pattern was visible, not at the next formal review</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> SBI and the Four-Part Formula opened the conversation (see the Toolbelt's <a href="Toolbelt.html#feedback" style="color:var(--cp-navy-light);">Feedback folder</a>); RASA listening &mdash; Receive, Appreciate, Summarize, Ask &mdash; is what let the conversation pivot once Pat's disclosure changed what the problem actually was.</div>
+      <a class="risk-cf-link" href="CaseFile06_FeedbackConversation.html">CF06 &middot; The Feedback Nobody Wants to Give &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-07</span><span class="risk-title">Col. Ashford's Call About the Reported Slip</span><span class="pill pill-oral">Oral</span></div>
+      <div class="risk-row">Col. Ashford called about a reported two-week slip pulled from a portfolio rollup, before Maria had verified the number herself. The pressure to answer immediately had to be managed without either stonewalling the sponsor or guessing.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Sponsor (Col. Ashford)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Phone call</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Immediate acknowledgment; verified follow-up within hours</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> The Ten Rules for Professional Phone Calls &mdash; lead with BLUF in the first 20 seconds ("I don't have verified numbers yet; here's what I can tell you and when I'll have the rest"), no filler words, no guessing under pressure. The three-step diagnostic (verify data, identify the activity, determine root cause) ran before the callback, which traced the real 9-day variance to a permitting delay.</div>
+      <a class="risk-cf-link" href="CaseFile07_PhantomSlip.html">CF07 &middot; The Phantom Slip &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-08</span><span class="risk-title">Turning Marcus's Comment Into a Logged Risk</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">Marcus mentioned, almost in passing, that the chiller vendor typically runs a month behind &mdash; institutional knowledge that had never made it into this project's Risk Register.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Marcus (Scheduler) / PDT</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Verbal comment, captured in writing on the spot</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM, facilitation)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Within two minutes of the comment</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> Treating an offhand comment as a signal, not color commentary &mdash; "Is that in the Risk Register? If not, let's add it," then an immediate, complete entry (see the Toolbelt's <a href="Toolbelt.html#risk" style="color:var(--cp-navy-light);">Risk folder</a>) rather than letting the knowledge stay only in conversation.</div>
+      <a class="risk-cf-link" href="CaseFile08_RiskNobodyTracked.html">CF08 &middot; The Risk Nobody Tracked &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-09</span><span class="risk-title">Recovering a Meeting That Got Away</span><span class="pill pill-oral">Oral</span></div>
+      <div class="risk-row">A technical tangent between two PDT members ran long enough to threaten a CCB-deadline decision the meeting still had to make. Twenty-five minutes were already gone.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Full PDT, in the meeting</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">In-meeting facilitation (verbal)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM, facilitation)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Real time, during the meeting</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> The 7&ndash;10 minute attention cliff means a derailed meeting does not recover itself. The time-check technique ("We've lost 25 minutes and I need to make two decisions before we close") and the parking lot (see the Toolbelt's <a href="Toolbelt.html#meetings" style="color:var(--cp-navy-light);">Meetings folder</a>) protected the time-sensitive item without dismissing the tangent.</div>
+      <a class="risk-cf-link" href="CaseFile09_MeetingGotAway.html">CF09 &middot; The Meeting That Got Away &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-10</span><span class="risk-title">Requiring Written Authorization from the Contractor</span><span class="pill pill-written">Written</span></div>
+      <div class="risk-row">A contractor proposed a material substitution verbally, citing a supply-chain problem, and wanted to proceed before paperwork caught up.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Contractor</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Written change documentation, formally routed</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Before any substitution proceeded</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> Verbal approvals are not approvals. The substitution was communicated as a change requiring authorization, not a courtesy heads-up: "This is a change, and we are not proceeding without documentation" &mdash; delivered firmly, without creating an adversarial dynamic.</div>
+      <a class="risk-cf-link" href="CaseFile10_WrongShadeOfGray.html">CF10 &middot; The Wrong Shade of Gray &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-11</span><span class="risk-title">Coordinating the Schedule-Acceleration Window</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">An early chiller delivery opened a chance to pull HVAC installation forward, but only if electrical rough-in in the same zone could actually flex &mdash; which meant confirming, not assuming.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Marcus / Electrical Sub Lead</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Direct coordination, logged afterward</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Before redirecting any crew</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> Strategic Inquiry with closed questions to confirm a commitment before acting &mdash; "What is this crew currently committed to, and can it flex this week without affecting anything else?" &mdash; the pre-action check, not the opportunity itself, is what made the acceleration safe to capture.</div>
+      <a class="risk-cf-link" href="CaseFile11_TwoFacesOfRisk.html">CF11 &middot; Two Faces of Risk &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-12</span><span class="risk-title">Declining Raj's Request Without Damaging the Relationship</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">Frank Liu asked for informal input on Priya's appraisal two hours before a fixed CCB package deadline. Raj's version of the same ask, framed as a favor between colleagues, pulled on the relationship rather than the schedule.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Raj / Frank Liu</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Brief verbal/written acknowledgment, then full written input later that evening</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Immediate acknowledgment; complete input delivered same evening</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> "Say This, Not That" executive phrasing &mdash; no apologetic qualifiers, no "I'm sorry, I just can't right now." A direct, warm line protected the CCB deadline ("I can't turn to this in the next two hours, but you'll have complete input from me tonight") without the decline reading as a brush-off.</div>
+      <a class="risk-cf-link" href="CaseFile12_TheFavor.html">CF12 &middot; The Favor &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">C-13</span><span class="risk-title">Closing Well: AAR and Closeout Summary</span><span class="pill pill-hybrid">Hybrid</span></div>
+      <div class="risk-row">The project's real friction point &mdash; Pat's workload conflict, raised in Case File 01 and never formally escalated until Case File 06 &mdash; risked disappearing the moment the PDT dispersed, unless the AAR and closeout summary named it deliberately.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Audience</span><span class="risk-meta-value">Full PDT, then DPM</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Channel</span><span class="risk-meta-value">Facilitated AAR + written closeout summary</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Timing</span><span class="risk-meta-value">Within 30 days of project completion</span></div>
+      </div>
+      <div class="risk-row"><strong>Field Guide Principle:</strong> AAR ground rules set up front &mdash; leader speaks last, no blame, specifics only &mdash; opened with "what went well" before naming the PROC1020 gap as a process lesson. A BLUF-structured closeout summary carried that one recommendation to the DPM, who forwarded it to the PPM Community of Practice.</div>
+      <a class="risk-cf-link" href="CaseFile13_ClosingWell.html">CF13 &middot; Closing Well &rarr;</a>
+    </div>
+  </div>
+
+  <!-- S3: STANDING MATRIX -->
+  <div class="pmp-section" id="s3">
+    <div class="section-hdr"><span class="section-num">Standing</span><span class="section-title">Stakeholder Communication Matrix</span></div>
+    <p class="pmp-p">Beyond the in-the-moment entries above, the project also runs on a standing rhythm &mdash; the recurring communications that do not wait for an event to trigger them.</p>
+    <table class="pmp-table">
+      <tr><th>Audience</th><th>Format</th><th>Frequency</th><th>Owner</th></tr>
+      <tr><td>PDT (internal)</td><td>PDT meeting &mdash; agenda distributed 24 hours ahead, notes and action items after</td><td>Bi-weekly (design); Weekly (construction)</td><td>Maria Chen (PM)</td></tr>
+      <tr><td>Sponsor (Col. Ashford)</td><td>Design review walkthroughs; written confirmation of any verbal request within 24 hours</td><td>Per milestone + as needed</td><td>Maria Chen (PM)</td></tr>
+      <tr><td>DPM</td><td>Monthly program review &mdash; schedule, cost, risk, EVM; written brief for any funding or baseline issue</td><td>Monthly + as needed</td><td>Maria Chen (PM)</td></tr>
+      <tr><td>Contractor</td><td>Weekly coordination; all scope/cost/schedule changes in writing, never verbal-only</td><td>Weekly</td><td>Maria Chen (PM)</td></tr>
+      <tr><td>PPM Community of Practice</td><td>Closeout lessons learned, forwarded by the DPM</td><td>At closeout</td><td>DPM</td></tr>
+    </table>
+    <div class="callout"><strong>Verbal Approvals:</strong> Across every entry in this plan, the same rule holds: verbal direction does not constitute an approval for any action affecting scope, schedule, or cost. The PM confirms all material decisions in writing within 24 hours. The confirmation is the official record, not the conversation that produced it.</div>
+  </div>
+
+  <!-- S4: PATTERNS -->
+  <div class="pmp-section" id="s4">
+    <div class="section-hdr"><span class="section-num">Reading It</span><span class="section-title">What the Plan Shows Across 13 Case Files</span></div>
+    <div class="subsection">
+      <p class="pmp-p">Three threads run across this plan that a single case file, read alone, would not show:</p>
+      <ul class="pmp-ul">
+        <li><strong>Oral first, written second, almost every time (C-03, C-05, C-08, C-10, C-13):</strong> the conversation happens where the relationship and the nuance live, and the document happens where the record needs to live. Neither replaces the other.</li>
+        <li><strong>The channel follows the stakes, not the org chart (C-04 vs. C-10):</strong> a technical disagreement with a trusted PDT engineer stayed a face-to-face conversation; a contractor's proposed substitution became a written requirement the moment money and scope were at risk. Same PM, same project, deliberately different channel.</li>
+        <li><strong>C-01 &rarr; C-06 &rarr; C-13 (Pat's workload conflict, as a communication failure):</strong> raised informally in week one, surfaced again through feedback in Planning, and only named as a process lesson at Closeout. The conflict was communicated from the very first case file &mdash; it just was not communicated through a channel built to retain it.</li>
+      </ul>
+      <p class="pmp-p">Nine of thirteen entries used a hybrid channel &mdash; a deliberate pairing of conversation and record &mdash; which is close to the entire argument the Field Guide makes: communication is the PM's primary tool, but memory degrades fast, and the written half of a hybrid exchange is what survives long enough for the next person to use it.</p>
+    </div>
+    <p class="pmp-p" style="margin-top:2rem;font-size:.78rem;color:var(--text-dim);text-align:center;">USACE KMP-PPM &nbsp;|&nbsp; FOR OFFICIAL TRAINING USE ONLY &nbsp;|&nbsp; PROSPECT 355 Example Document</p>
+  </div>
+
+</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');try{localStorage.setItem('rr-theme',h.getAttribute('data-theme'))}catch(e){}}
+function cycleFont(){const r=document.documentElement;const c=parseFloat(r.style.getPropertyValue('--font-scale')||'1');const n=c>=1.2?0.9:c+0.15;r.style.setProperty('--font-scale',n.toFixed(2));try{localStorage.setItem('rr-font',n.toFixed(2))}catch(e){}}
+(function(){try{const t=localStorage.getItem('rr-theme');if(t)document.documentElement.setAttribute('data-theme',t);const f=localStorage.getItem('rr-font');if(f)document.documentElement.style.setProperty('--font-scale',f)}catch(e){}})();
+</script>
+</body>
+</html>
