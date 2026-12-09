@@ -184,102 +184,102 @@ function clearProgress(){try{sessionStorage.removeItem(SAVE_KEY);}catch(e){}}
 var ALL_QUESTIONS = [
   // 0 -- CF01 / PROC2020: Charter as governance record [D]
   {tag:'D',text:'Which of the following best describes the role of the PDT Charter under PROC2020?',
-   opts:['A one-time kickoff document that establishes initial roles and is superseded by the PMP','A living governance record that documents current PDT membership, roles, and decision authority throughout the project lifecycle','A contract document signed by the sponsor and filed in PROMIS after the PDT is formed','An internal PM planning tool that does not require sponsor review or formal approval'],
+   opts:['A one-time kickoff document that establishes initial roles and is fully superseded by the PMP once planning is complete','A living governance record that documents current PDT membership, roles, and decision authority throughout the project lifecycle','A contract document signed by the sponsor and filed away in PROMIS once the PDT is formally formed','An internal PM planning tool that does not require any sponsor review or formal approval at all'],
    correct:1},
 
   // 1 -- CF01 / Charter accuracy mid-execution [J]
   {tag:'J',text:'You are six weeks from contract award. During a PDT coordination call, a team member mentions that the RACI matrix still lists a person who transferred out of the district eight months ago. How do you handle this?',
-   opts:['Note it in your PM log and plan to correct it after contract award, since you are in a critical window','Update the Charter and RACI before contract award -- an outdated RACI creates decision-authority ambiguity at a high-stakes moment','Ask the DPM to handle it -- personnel documents are outside the PM\'s lane','Send an email to the team noting the discrepancy; a formal update can wait until the next milestone'],
+   opts:['Note it in your PM log and plan to correct it after contract award, since you are in a critical window right now','Update the Charter and RACI before contract award -- an outdated RACI creates decision-authority ambiguity at a high-stakes moment','Ask the DPM to handle it instead -- personnel documents are considered outside the PM\'s lane entirely','Send an email to the whole team noting the discrepancy; a formal update of the Charter can wait until the next scheduled milestone'],
    correct:1},
 
   // 2 -- CF02 / PROC2030+PROC2040: Schedule-cost integration [D]
   {tag:'D',text:'PDBP treats PROC2030 (schedule) and PROC2040 (cost estimating) as interdependent processes. The practical consequence is that:',
-   opts:['The schedule must be approved before the cost estimate can begin','An unrealistic schedule will produce an unreliable cost estimate because resource loading depends on activity durations','Cost estimating is performed first to establish the ceiling before the schedule is built','The DPM owns schedule development and the PM owns the cost estimate independently'],
+   opts:['The schedule must be fully approved before the cost estimate work is even allowed to begin','An unrealistic schedule will produce an unreliable cost estimate because resource loading depends on activity durations','Cost estimating is performed first in order to establish the ceiling before the schedule is ever built','The DPM owns schedule development entirely, while the PM owns the cost estimate independently of that work'],
    correct:1},
 
   // 3 -- CF03 / PROC2010: Requirements integrity [D]
   {tag:'D',text:'The Stakeholder Requirements Register under PROC2010 is designed to ensure that:',
-   opts:['Only approved, in-scope requirements are carried into design','Every requirement -- approved, deferred, or rejected -- is documented with its disposition and rationale','Stakeholder inputs are filtered by the PM before being presented to the design team','Requirements are locked after the 35% design milestone to prevent scope creep'],
+   opts:['Only approved, in-scope requirements are carried forward into the design phase for development','Every requirement -- approved, deferred, or rejected -- is documented with its disposition and rationale','Stakeholder inputs are filtered by the PM first, before anything is presented to the design team','Requirements are locked entirely after the 35% design milestone in order to prevent scope creep'],
    correct:1},
 
   // 4 -- CF03 / Scope management in practice [J]
   {tag:'J',text:'At a 65% design review, the sponsor\'s representative raises a new feature that was never logged in the Stakeholder Requirements Register and would add approximately $180,000 to the estimate. The representative says leadership already supports it. What is your first move?',
-   opts:['Add the feature to the design -- if leadership supports it, the Register can be updated retroactively','Log the request in the Register, assess the full scope, cost, and schedule impact, then present options to the appropriate decision authority','Decline the request on the grounds that design is too far along','Ask the design team to evaluate feasibility before logging anything formally'],
+   opts:['Add the feature to the design right away -- if leadership already supports it, the Register can simply be updated retroactively afterward','Log the request in the Register, assess the full scope, cost, and schedule impact, then present options to the appropriate decision authority','Decline the request outright on the grounds that design is already much too far along to change now','Ask the design team to evaluate feasibility first, before logging anything at all formally in the Register'],
    correct:1},
 
   // 5 -- CF04 / PROC2030: Schedule baseline use [D]
   {tag:'D',text:'Once a project schedule baseline is established under PROC2030, it should:',
-   opts:['Be revised monthly to reflect the team\'s best current estimate of completion','Remain fixed as the reference point for measuring performance, with changes processed through formal change control','Be replaced by the most recent schedule update for all reporting purposes','Be maintained by the DPM and provided to the PM for reference only'],
+   opts:['Be revised monthly to reflect the team\'s own best current estimate of when the work will be complete','Remain fixed as the reference point for measuring performance, with changes processed through formal change control','Be replaced entirely by the most recent schedule update for all ongoing reporting purposes','Be maintained solely by the DPM and provided to the PM for reference purposes only'],
    correct:1},
 
   // 6 -- CF05 / PROC2040 + PROC1040: Funding shortfall presentation [D]
   {tag:'D',text:'When a resource estimate developed through PROC2040 reveals that project costs will exceed the program funding ceiling established under PROC1040, doctrine requires the PM to:',
-   opts:['Adjust line items in the estimate until the total fits within the ceiling','Present the gap transparently with supporting analysis and work with leadership to identify reconciliation options','Notify the contracting officer and defer cost reconciliation to the acquisition phase','Absorb the difference through schedule compression before briefing leadership'],
+   opts:['Adjust line items in the estimate quietly until the total simply fits within the ceiling','Present the gap transparently with supporting analysis and work with leadership to identify reconciliation options','Notify the contracting officer directly and defer cost reconciliation entirely to the acquisition phase','Absorb the difference quietly through schedule compression before ever briefing leadership'],
    correct:1},
 
   // 7 -- CF05 / Cost escalation conversation [J]
   {tag:'J',text:'Three weeks before a major program review, your revised estimate comes in $2.1M over the approved program amount. Your chain of command has not been briefed. What is the right approach?',
-   opts:['Wait until after the review to avoid disrupting the meeting preparation','Brief your chain of command now with the gap, the drivers, and two or three actionable options -- they need time to decide before the review','Send a brief email flagging the issue and let leadership decide whether to address it before the review','Ask the estimator to revise the assumptions to bring the number closer to the ceiling'],
+   opts:['Wait until after the review is over, so as not to disrupt the meeting preparation already underway','Brief your chain of command now with the gap, the drivers, and two or three actionable options -- they need time to decide before the review','Send a brief email flagging the issue to your chain of command and let leadership themselves decide whether to address it before the review','Ask the estimator to quietly revise the assumptions to bring the number closer to the funding ceiling'],
    correct:1},
 
   // 8 -- CF06 / PROC1020 + SBI: Feedback model [D]
   {tag:'D',text:'In the Situation-Behavior-Impact (SBI) feedback model, the "Situation" element serves to:',
-   opts:['Assign blame by naming who was present when the problem occurred','Establish the specific context -- when and where the behavior was observed -- so the feedback is grounded and factual','Summarize the overall performance trend across the rating period','Introduce the disciplinary consequence if the behavior continues'],
+   opts:['Assign blame directly by naming exactly who was present when the problem first occurred','Establish the specific context -- when and where the behavior was observed -- so the feedback is grounded and factual','Summarize the overall performance trend across the entire rating period, in broad and fairly general terms overall','Introduce the formal disciplinary consequence that will follow if the behavior continues'],
    correct:1},
 
   // 9 -- CF06 / Difficult feedback delivery [J]
   {tag:'J',text:'A PDT member has strong technical skills but consistently dominates meetings, cutting off other members and derailing agendas. The behavior is affecting team dynamics. You have not addressed it because the person is a high performer. What do you do?',
-   opts:['Continue to manage around it -- alienating a high performer creates more risk than the behavior itself','Have a private SBI conversation: describe a specific incident, the impact on team functioning and trust, and the expectation going forward','Raise it at the next PDT meeting so the team can address it collectively','Document the behavior in PROMIS and address it at the DPMAP review'],
+   opts:['Continue to manage around it quietly -- alienating a high performer creates more risk than the behavior itself','Have a private SBI conversation: describe a specific incident, the impact on team functioning and trust, and the expectation going forward','Raise it openly at the next PDT meeting so the whole team can address it collectively','Document the behavior quietly in PROMIS and simply wait to address it later, once the next scheduled DPMAP review cycle comes around'],
    correct:1},
 
   // 10 -- CF07 / PROC3000: EVM interpretation [D]
   {tag:'D',text:'A Schedule Performance Index (SPI) below 1.0 on an EVM report indicates:',
-   opts:['The project is over budget relative to the work performed','The project is completing less work than planned for the time elapsed -- a potential schedule slip','The contingency reserve has been partially consumed','The contractor\'s invoices are ahead of the payment schedule'],
+   opts:['The project is running over budget relative to the amount of work actually performed','The project is completing less work than planned for the time elapsed -- a potential schedule slip','The contingency reserve has been partially consumed and should be replenished before the next milestone','The contractor\'s invoices are running ahead of the agreed payment schedule for the work'],
    correct:1},
 
   // 11 -- CF07 / EVM corrective action [J]
   {tag:'J',text:'Your EVM report shows SPI 0.83, CPI 1.02 at the midpoint of execution. The contractor says the schedule will recover in the next reporting period. What is your obligation?',
-   opts:['Accept the contractor\'s projection and report it to leadership as the expected recovery path','Verify that the schedule is updated, percent-complete figures reflect actual progress, and the recovery plan is realistic and documented','Escalate to the Contracting Officer immediately -- an SPI below 0.9 requires formal notification','Wait for the next EVM cycle before taking action -- one reporting period is not a trend'],
+   opts:['Accept the contractor\'s own projection and report it to leadership as the expected recovery path','Verify that the schedule is updated, percent-complete figures reflect actual progress, and the recovery plan is realistic and documented','Escalate to the Contracting Officer immediately, since any SPI reading below 0.9 requires formal written notification right away','Wait for the next full EVM cycle before taking any action -- one reporting period alone is not a trend'],
    correct:1},
 
   // 12 -- CF08 / REF8007G: Risk register requirements [D]
   {tag:'D',text:'Under REF8007G, an identified risk that has not yet been assigned an owner should be treated as:',
-   opts:['An accepted risk, since no action has been taken','Incomplete -- every risk must have a named owner accountable for monitoring and response','A residual risk that will be addressed after higher-priority risks are resolved','A watch-list item that does not require a formal response strategy'],
+   opts:['An accepted risk by default, since no formal action has yet been taken on it','Incomplete -- every risk must have a named owner accountable for monitoring and response','A residual risk that will be addressed after higher-priority risks are resolved','A watch-list item that does not require a formal response strategy until it escalates'],
    correct:1},
 
   // 13 -- CF09 / Meeting discipline [J]
   {tag:'J',text:'You are running a CCB meeting. A voting member raises a concern about a separate project that is not on the agenda. The discussion is relevant to the organization but would take at least 20 minutes. Two agenda items have hard deadlines. What do you do?',
-   opts:['Allow the discussion -- if it is organizationally relevant, the agenda can wait','Acknowledge the concern, place it in a parking lot for follow-up, and return to the agenda items with hard deadlines','End the meeting and reschedule to allow time for both topics','Defer both agenda items and address the new concern since it was raised by a voting member'],
+   opts:['Allow the discussion to continue -- if it is organizationally relevant, the agenda can simply wait','Acknowledge the concern, place it in a parking lot for follow-up, and return to the agenda items with hard deadlines','End the meeting outright and reschedule everything to allow time for both topics fully','Defer both agenda items entirely and address the new concern instead, since it was raised by a voting member of the board'],
    correct:1},
 
   // 14 -- CF10 / PROC3010: Nonconformance documentation [D]
   {tag:'D',text:'When the PM discovers work that does not conform to the contract specifications, the first documented obligation under PROC3010 is to:',
-   opts:['Issue a stop-work order and notify the Contracting Officer','Document the nonconformance, assess the options, and present them to the appropriate authority for a decision','Accept the work if the customer verbally agrees it meets functional requirements','Notify the inspector and ask the contractor to self-correct before anything is documented'],
+   opts:['Issue a stop-work order immediately and notify the Contracting Officer before documenting anything','Document the nonconformance, assess the options, and present them to the appropriate authority for a decision','Accept the work as-is if the customer verbally agrees that it meets functional requirements','Notify the inspector informally and ask the contractor to self-correct before anything gets documented'],
    correct:1},
 
   // 15 -- CF10 / Undocumented customer acceptance [J]
   {tag:'J',text:'During a final inspection, the customer agrees verbally to accept a finish substitution that does not meet the specification. The contractor wants to move on. The customer says they will send a confirming email later. What is your obligation right now?',
-   opts:['Proceed -- the customer\'s verbal acceptance is sufficient for a finish-level item','Wait for the email before allowing any further work','Document the nonconformance immediately, record the customer\'s verbal decision and the technical basis, and follow up to ensure the written confirmation is received per PROC3010','Ask the Contracting Officer to issue a formal modification before you document anything'],
+   opts:['Proceed with the work right away -- the customer\'s verbal acceptance is sufficient for a finish-level substitution like this one, since it is not a structural or safety issue','Wait for the confirming email to arrive before allowing the contractor to do any further work','Document the nonconformance immediately, record the customer\'s verbal decision and the technical basis, and follow up to ensure the written confirmation is received per PROC3010','Ask the Contracting Officer to issue a formal modification before you document anything'],
    correct:2},
 
   // 16 -- CF11 / REF8007G: Opportunity response strategies [D]
   {tag:'D',text:'Under REF8007G, the PDBP opportunity response strategy of "Enhance" means:',
-   opts:['Sharing the opportunity with a third party who can capture it more effectively','Increasing the probability or impact of the opportunity through deliberate action','Deciding to fully capture the opportunity by ensuring it occurs','Acknowledging the opportunity exists but taking no proactive steps'],
+   opts:['Sharing the opportunity with a third party who can capture it more effectively','Increasing the probability or impact of the opportunity through deliberate action','Deciding to fully capture the opportunity by taking direct action to ensure it occurs','Acknowledging that the opportunity exists but deliberately taking no proactive steps toward it'],
    correct:1},
 
   // 17 -- CF12 / REF8006G: PM appraisal input [D]
   {tag:'D',text:'When a PDT member\'s Resource Provider asks the PM for input on the member\'s DPMAP appraisal, the PM\'s input is:',
-   opts:['Advisory only and carries no weight in the formal appraisal process','Legitimate and expected -- the PM observed the member\'s direct project contributions and that input is valuable to the rating official','Limited to overall performance ratings; specific examples are not appropriate','Appropriate only if the PM is also the member\'s supervisor of record'],
+   opts:['Advisory only and carries no actual weight at all in the formal, official appraisal process','Legitimate and expected -- the PM observed the member\'s direct project contributions and that input is valuable to the rating official','Limited to overall performance ratings only; specific project examples are not considered appropriate or necessary to include','Appropriate only if the PM happens to also be the member\'s official supervisor of record'],
    correct:1},
 
   // 18 -- CF13 / PROC4000: AAR purpose [D]
   {tag:'D',text:'The primary purpose of the After-Action Review under PROC4000 is to:',
-   opts:['Assign accountability for project variances before the team disperses','Capture lessons learned -- what worked, what did not, and what should change -- while the institutional knowledge is still accessible','Document final project performance metrics for the program record','Provide the sponsor with a summary of PM performance during the project'],
+   opts:['Assign accountability for any project variances before the team formally disperses and moves on','Capture lessons learned -- what worked, what did not, and what should change -- while the institutional knowledge is still accessible','Document final project performance metrics purely for the official program record, with nothing further expected beyond that','Provide the sponsor with a brief summary of PM performance throughout the entire project'],
    correct:1},
 
   // 19 -- CF13 / Closing well [J]
   {tag:'J',text:'Your AAR surfaces two lessons: one is specific and actionable (a particular handoff between PDT members that failed), the other is vague ("communication could have been better"). How should you document them?',
-   opts:['Document both as written -- the AAR is a record of what the team identified, not an editorial process','Document the specific lesson with the situation, root cause, and a recommended process change. Reframe the vague lesson into a specific, actionable finding or leave it out -- a vague lesson cannot be acted on','Combine both into a single narrative summary at the end of the AAR','Route both lessons to the DPM for validation before documenting them'],
+   opts:['Document both exactly as written -- the AAR is simply a record of what the team identified, not an editorial exercise meant to improve on it','Document the specific lesson with the situation, root cause, and a recommended process change. Reframe the vague lesson into a specific, actionable finding or leave it out -- a vague lesson cannot be acted on','Combine both lessons into a single narrative summary placed together at the very end of the AAR document','Route both lessons to the DPM for validation and formal approval before documenting either one of them anywhere, since the DPM is ultimately the one accountable for everything that goes into the official AAR record'],
    correct:1}
 ];
 

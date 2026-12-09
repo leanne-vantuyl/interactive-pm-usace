@@ -188,17 +188,17 @@ function clearProgress(){try{sessionStorage.removeItem(SAVE_KEY);}catch(e){}}
 var ALL_QUESTIONS = [
   // 0 -- CF01 / PROC2020: Charter ownership and update obligation [D]
   {tag:'D',text:'Under PROC2020, the PDT Charter is the PM\'s responsibility to maintain. This means:',
-   opts:['The PM drafts it at project initiation and archives it after the first milestone','The PM is responsible for keeping it current throughout the project lifecycle, not just at startup','The DPM maintains the Charter and the PM maintains the PMP','The Charter is updated only when PROMIS prompts a review'],
+   opts:['The PM drafts it once at project initiation and archives it after the very first milestone','The PM is responsible for keeping it current throughout the project lifecycle, not just at startup','The DPM maintains the Charter on the PM\'s behalf, while the PM focuses solely on the PMP','The Charter is updated only when PROMIS automatically prompts a review, with no PM action required'],
    correct:1},
 
   // 1 -- CF01 / PROC2020: Charter mid-project [J]
   {tag:'J',text:'Six months into execution, you discover that two PDT members listed in the Charter left the project four months ago and their replacements have never been documented. What do you do?',
-   opts:['Leave it -- the Charter is a planning document and execution staffing changes do not require updates','Update the Charter with the current members, confirm their decision authority, and note the gap in your PM log','Ask the DPM to handle it -- personnel changes are an administrative function','Wait until the next scheduled PDT Charter review to make the correction'],
+   opts:['Leave it -- the Charter is a planning document and execution staffing changes do not require updates','Update the Charter with the current members, confirm their decision authority, and note the gap in your PM log','Ask the DPM to handle it, since personnel changes are an administrative function outside the PM\'s lane','Wait until the next scheduled PDT Charter review before making any correction to the roster at all'],
    correct:1},
 
   // 2 -- CF02 / PROC2030+PROC2040: Schedule drives cost [D]
   {tag:'D',text:'A schedule that front-loads activity durations and builds in excessive float will most directly affect:',
-   opts:['The sponsor\'s approval timeline','The resource estimate -- costs will appear higher than they actually are','The PDT Charter update frequency','The PROMIS risk register'],
+   opts:['The sponsor\'s approval timeline, which will need to be renegotiated as a result','The resource estimate -- costs will appear higher than they actually are','The PDT Charter update frequency, which will need to increase to track the change','The PROMIS risk register, which will flag the discrepancy automatically at the next review'],
    correct:1},
 
   // 3 -- CF03 / PROC2010: Requirements Register scope [D]
@@ -208,62 +208,62 @@ var ALL_QUESTIONS = [
 
   // 4 -- CF03 / PROC2010: Undocumented scope request [J]
   {tag:'J',text:'A stakeholder sends you an email asking for a "minor adjustment" to the facility layout. The request has never appeared in the Stakeholder Requirements Register. The right first move is:',
-   opts:['Reply to the email agreeing to the adjustment -- it is minor','Log the request in the Stakeholder Requirements Register, assess scope and cost impact, then respond','Forward the email to the design team and ask them to incorporate it','Decline -- scope changes cannot be accepted by email'],
+   opts:['Reply to the email right away agreeing to the adjustment, since it sounds fairly minor','Log the request in the Stakeholder Requirements Register, assess scope and cost impact, then respond','Forward the email straight to the design team and ask them to quietly incorporate it','Decline the request outright, since scope changes of any kind can never be accepted by email'],
    correct:1},
 
   // 5 -- CF04 / PROC2030: Schedule baseline integrity [D]
   {tag:'D',text:'Once a schedule baseline is approved under PROC2030, its primary value is:',
-   opts:['As a legal record for contract disputes','As the fixed reference against which actual progress is measured throughout execution','As an input to the PDT Charter update process','As a summary for the sponsor\'s quarterly review'],
+   opts:['As a legal record kept mainly for use in contract disputes after the fact','As the fixed reference against which actual progress is measured throughout execution','As an input used only for the next scheduled PDT Charter update process','As a summary prepared mainly for the sponsor\'s quarterly review meeting'],
    correct:1},
 
   // 6 -- CF05 / PROC2040 + PROC1040: Funding ceiling reconciliation [D]
   {tag:'D',text:'When a resource estimate developed under PROC2040 reveals a gap between project cost and the program funding ceiling set under PROC1040, the PM\'s obligation is to:',
-   opts:['Adjust the estimate to fit within the ceiling before presenting it to leadership','Present the gap transparently and work with leadership to reconcile scope, contingency, or funding','Proceed with the project and address the funding gap after contract award','Notify the sponsor and ask them to cover the difference through a supplemental agreement'],
+   opts:['Adjust the estimate quietly to fit within the ceiling before ever presenting it to leadership','Present the gap transparently and work with leadership to reconcile scope, contingency, or funding','Proceed with the project as planned and address the funding gap sometime after contract award','Notify the sponsor and ask them to cover the difference through a supplemental agreement'],
    correct:1},
 
   // 7 -- CF05 / Managing up [J]
   {tag:'J',text:'Your updated resource estimate comes in 15% above the approved program ceiling. Leadership is expecting good news at next week\'s review. How do you handle the brief?',
-   opts:['Present the best-case number only and address the gap in a follow-up email','Lead with the gap, the drivers behind it, and two or three realistic options -- give leadership what they need to decide','Ask your DPM to present so the message comes from a more senior voice','Delay the brief until you can find a way to close the gap internally'],
+   opts:['Present only the best-case number at the review and address the real gap quietly afterward in a follow-up email','Lead with the gap, the drivers behind it, and two or three realistic options -- give leadership what they need to decide','Ask your DPM to present the numbers instead, so the message comes from a more senior voice','Delay the brief entirely until you can find some way to close the gap internally first'],
    correct:1},
 
   // 8 -- CF06 / PROC1020 + SBI: Feedback delivery [D]
   {tag:'D',text:'In the SBI feedback model, the "Impact" component should describe:',
-   opts:['What disciplinary action will follow if the behavior continues','How the behavior affected the project, the team, or the relationship','A general assessment of the person\'s overall performance','What the person should do differently going forward'],
+   opts:['What disciplinary action will follow if the behavior continues','How the behavior affected the project, the team, or the relationship','A general assessment of the person\'s overall performance','What the person should do differently going forward, without naming the specific behavior'],
    correct:1},
 
   // 9 -- CF06 / Performance conversation [J]
   {tag:'J',text:'A PDT member\'s work has been consistently late for two months. You have not addressed it directly. The member is well-liked and you are concerned about team morale. Your best path forward is:',
-   opts:['Continue to absorb the delays -- raising it now will seem like you have been keeping score','Have a private, specific conversation using the SBI model: name the behavior, the impact, and what on-time looks like','Ask another PDT member to informally coach the person','Send a group message reminding the whole PDT of deadline expectations'],
+   opts:['Continue to absorb the delays quietly -- raising it now will seem like you have been keeping score','Have a private, specific conversation using the SBI model: name the behavior, the impact, and what on-time looks like','Ask another PDT member to informally coach the person instead of addressing it yourself directly','Send a group message reminding the whole PDT of deadline expectations without naming anyone directly or individually'],
    correct:1},
 
   // 10 -- CF07 / PROC3000: EVM early warning [D]
   {tag:'D',text:'EVM is most valuable to a PM because it:',
-   opts:['Provides a legal record of contractor performance','Allows the PM to detect cost and schedule trends early -- before they become visible problems on site','Replaces the need for site visits during execution','Automatically generates PROMIS variance reports'],
+   opts:['Provides a legal record of contractor performance for use if a formal dispute arises later on','Allows the PM to detect cost and schedule trends early -- before they become visible problems on site','Replaces the need for site visits during execution entirely once it is set up','Automatically generates PROMIS variance reports without any need for PM review or interpretation'],
    correct:1},
 
   // 11 -- CF07 / EVM interpretation [J]
   {tag:'J',text:'Your EVM report shows SPI 0.78, CPI 0.95. Your chain of command asks for a status update. What do you tell them?',
-   opts:['The project is on track -- both indicators are still above 0.75','The project is behind schedule and slightly over budget; here are the drivers and my recovery options','The numbers reflect a data entry issue -- I need another cycle before I can confirm','The schedule variance is acceptable; only CPI matters for budget reporting'],
+   opts:['The project is entirely on track -- both indicators are still comfortably above 0.75','The project is behind schedule and slightly over budget; here are the drivers and my recovery options','The numbers likely reflect a data entry issue -- I need another cycle before I can confirm','The schedule variance is acceptable as is; only CPI really matters for budget reporting'],
    correct:1},
 
   // 12 -- CF08 / REF8007G: Risk ownership [D]
   {tag:'D',text:'Per REF8007G, each risk in the Risk Register must have:',
-   opts:['A probability score approved by the District Risk Management Office','An assigned owner who is accountable for monitoring it and executing the response strategy','A written contingency plan approved by the sponsor','A link to a PROC number before it can be tracked'],
+   opts:['A probability score that has been formally approved by the District Risk Management Office','An assigned owner who is accountable for monitoring it and executing the response strategy','A written contingency plan that has been formally approved by the sponsor in advance','A link to a specific PROC number before it can be entered and tracked at all'],
    correct:1},
 
   // 13 -- CF09 / Meeting management [J]
   {tag:'J',text:'You are facilitating a PDT meeting. A topic that was not on the agenda surfaces and quickly consumes 25 minutes. Three agenda items remain, one of which has a hard external deadline. What is your best move?',
-   opts:['Let the discussion continue -- productive conversation should not be shut down','Park the unplanned topic, address the deadline-driven item, then return to remaining items if time allows','End the meeting and reschedule -- the agenda has been compromised','Skip the remaining items and address them by email'],
+   opts:['Let the discussion continue exactly as is -- productive conversation of this kind should never be shut down','Park the unplanned topic, address the deadline-driven item, then return to remaining items if time allows','End the meeting outright and reschedule -- the agenda has already been compromised','Skip the remaining items entirely and address all of them afterward by email'],
    correct:1},
 
   // 14 -- CF10 / PROC3010: Change documentation [D]
   {tag:'D',text:'Under PROC3010, a scope change that the customer verbally accepts but that is never formally documented is best described as:',
-   opts:['An informal agreement -- acceptable if both parties understand the change','A risk -- undocumented changes create liability and baseline integrity problems','A minor deviation that does not require formal processing','An administrative oversight that can be corrected at project closeout'],
+   opts:['An informal agreement -- acceptable if both parties understand the change','A risk -- undocumented changes create liability and baseline integrity problems','A minor deviation that does not require any formal processing or documentation','An administrative oversight that can be corrected at project closeout'],
    correct:1},
 
   // 15 -- CF10 / Change decision [J]
   {tag:'J',text:'During a construction inspection you identify work that does not conform to the specification. The contractor says it is functionally equivalent. The sponsor says they can accept it. What is your obligation?',
-   opts:['Accept the sponsor\'s position -- the customer\'s preference is the final word','Require the contractor to correct it regardless of the sponsor\'s preference','Document the nonconformance, the sponsor\'s informed decision, and the technical basis in accordance with PROC3010','Escalate to the Contracting Officer and let them make the determination'],
+   opts:['Accept the sponsor\'s position outright -- the customer\'s stated preference is simply treated as the final word on the matter','Require the contractor to correct it regardless of the sponsor\'s stated preference in the matter','Document the nonconformance, the sponsor\'s informed decision, and the technical basis in accordance with PROC3010','Escalate to the Contracting Officer and let them make the final determination instead'],
    correct:2},
 
   // 16 -- CF11 / REF8007G: Threat response strategies [D]
@@ -273,17 +273,17 @@ var ALL_QUESTIONS = [
 
   // 17 -- CF12 / REF8006G + DPMAP: PM performance input [D]
   {tag:'D',text:'A PM\'s input on a PDT member\'s DPMAP appraisal is most useful when it:',
-   opts:['Focuses on personality and attitude rather than specific project contributions','Provides specific, observable examples of project contributions tied to the rating period','Rates the member on a numerical scale the PM defines independently of the official criteria','Is submitted only if the Resource Provider formally requests it'],
+   opts:['Focuses on personality and attitude rather than specific project contributions','Provides specific, observable examples of project contributions tied to the rating period','Rates the member on a numerical scale the PM defines independently of the official criteria','Is submitted only if the Resource Provider formally requests it in writing beforehand'],
    correct:1},
 
   // 18 -- CF13 / PROC4000: AAR timing [D]
   {tag:'D',text:'Under PROC4000, the After Action Review should be conducted:',
-   opts:['After PROMIS is closed and the team has dispersed, to allow time for reflection','Before the PDT disperses, while institutional knowledge is still accessible','Only if the project had cost or schedule overruns','At the sponsor\'s request following final acceptance'],
+   opts:['After PROMIS is closed and the team has dispersed, to allow time for reflection','Before the PDT disperses, while institutional knowledge is still accessible','Only if the project actually had cost or schedule overruns during execution','At the sponsor\'s request following final acceptance, if they choose to ask for one'],
    correct:1},
 
   // 19 -- CF13 / Closing well [J]
   {tag:'J',text:'Your AAR surfaces a process gap that contributed to rework during execution. No single person caused it -- it was a systemic issue in how your PDT shared information. When you document the lesson learned, the most useful approach is:',
-   opts:['Identify the team member who was closest to the gap so future PMs know who to watch','Describe the situation, the root cause, and a specific process change that would prevent recurrence','Note that the project ultimately succeeded and that the issue was minor in context','Record it as a general reminder to communicate better'],
+   opts:['Identify the team member who was closest to the gap so that future PMs know who to watch','Describe the situation, the root cause, and a specific process change that would prevent recurrence','Note simply that the project ultimately succeeded and that the issue was minor in context','Record it simply as a general reminder for the whole team to communicate better next time around'],
    correct:1}
 ];
 
