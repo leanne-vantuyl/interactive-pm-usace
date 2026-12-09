@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk Register &mdash; Example (Case Files 1&ndash;13)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8A84B;--gold-light:#E2C97E;--gold-dim:#8B7235;
+  --army-dark:#1A1F14;--army-mid:#252D1C;--army-green:#3D5229;
+  --white:#F5F2EB;--white-dim:#C8C4B8;
+  --accent:#7BA05B;--danger:#C0392B;--warn:#D4A017;
+  --border:rgba(200,168,75,0.2);--border-strong:rgba(200,168,75,0.5);
+  --rr-navy:#1B3A6B;--rr-navy-light:#3a64a8;
+  --rr-high:#C0392B;--rr-med:#D4A017;--rr-low:#3D8B52;--rr-opp:#2E7D8C;
+  --body-bg:var(--army-dark);--body-surface:var(--army-mid);
+  --text-main:var(--white);--text-dim:var(--white-dim);
+  --tbl-even:rgba(27,58,107,0.15);--tbl-odd:rgba(27,58,107,0.05);
+  --font-scale:1;
+}
+[data-theme="light"]{
+  --body-bg:#F0EDE5;--body-surface:#FDFAF4;
+  --text-main:#1A1F14;--text-dim:#4A4A40;
+  --border:rgba(139,114,53,0.25);--border-strong:rgba(139,114,53,0.5);
+  --tbl-even:#EEF3FA;--tbl-odd:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-serif;font-size:calc(15px * var(--font-scale));line-height:1.65;min-height:100vh;}
+
+.topbar{position:sticky;top:0;z-index:100;background:var(--army-dark);border-bottom:1px solid var(--border);padding:0 1.5rem;height:52px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo-seal{font-size:1.4rem}
+.logo-primary{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--gold);letter-spacing:.03em}
+.logo-sub{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--white-dim);letter-spacing:.08em;text-transform:uppercase}
+.topbar-controls{display:flex;align-items:center;gap:.5rem}
+.back-link{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--gold-dim);text-decoration:none;padding:.3rem .6rem;border:1px solid var(--border);border-radius:4px;transition:color .15s,border-color .15s;}
+.back-link:hover{color:var(--gold);border-color:var(--border-strong)}
+.theme-toggle,.font-toggle{background:none;border:1px solid var(--border);border-radius:4px;color:var(--text-dim);cursor:pointer;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.05em;padding:.3rem .55rem;transition:all .15s;}
+.theme-toggle:hover,.font-toggle:hover{color:var(--gold);border-color:var(--border-strong)}
+
+.page-wrap{max-width:1000px;margin:0 auto;padding:2.5rem 1rem 5rem}
+
+/* COVER BLOCK */
+.cover{border:2px solid var(--rr-navy);border-radius:8px;padding:2rem 2rem 1.5rem;margin-bottom:2.5rem;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--rr-navy);}
+.cover-program{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rr-navy-light);margin-bottom:.5rem;}
+.cover-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--gold);line-height:1.2;margin-bottom:.5rem;}
+.cover-subtitle{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:var(--white-dim);margin-bottom:1.5rem;}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem;font-size:.83rem;}
+.cover-field{display:flex;flex-direction:column;gap:.2rem;padding:.4rem 0;border-bottom:1px solid var(--border);}
+.cover-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);}
+.cover-value{color:var(--text-main);font-weight:500;}
+.cover-badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.25rem;background:rgba(27,58,107,0.2);border:1px solid rgba(27,58,107,0.4);border-radius:4px;padding:.35rem .75rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--rr-navy-light);}
+
+/* CALLOUT / DIFF BANNER */
+.callout{margin:1rem 0;padding:.75rem 1rem;border-left:3px solid var(--rr-navy-light);background:rgba(27,58,107,0.08);border-radius:0 4px 4px 0;font-size:.84rem;color:var(--text-dim);line-height:1.65;}
+.callout strong{color:var(--gold-light);}
+.diff-banner{background:rgba(200,168,75,0.07);border:1px solid rgba(200,168,75,0.25);border-radius:6px;padding:.9rem 1.1rem;margin-bottom:2.5rem;font-size:.84rem;color:var(--text-dim);line-height:1.7;}
+.diff-banner strong{color:var(--gold-light);display:block;margin-bottom:.4rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;}
+
+/* SECTIONS */
+.pmp-section{margin-bottom:3rem;scroll-margin-top:64px;}
+.section-hdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--rr-navy);}
+.section-num{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--rr-navy-light);background:rgba(27,58,107,0.15);border:1px solid rgba(27,58,107,0.3);border-radius:3px;padding:.2rem .5rem;white-space:nowrap;}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--gold);}
+
+.subsection{margin:1.25rem 0;}
+.sub-title{font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;color:var(--gold-light);margin-bottom:.5rem;letter-spacing:.01em;}
+.pmp-p{font-size:.88rem;color:var(--text-main);line-height:1.75;margin-bottom:.65rem;}
+.pmp-ul{margin:.4rem 0 .75rem 1.25rem;}
+.pmp-ul li{font-size:.88rem;color:var(--text-main);line-height:1.65;margin-bottom:.35rem;}
+
+/* TABLES */
+.pmp-table{width:100%;border-collapse:collapse;margin:.75rem 0 1.25rem;font-size:.82rem;}
+.pmp-table th{background:var(--rr-navy);color:#fff;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;padding:.5rem .6rem;text-align:left;}
+.pmp-table tr:nth-child(odd) td{background:var(--tbl-even);}
+.pmp-table tr:nth-child(even) td{background:var(--tbl-odd);}
+.pmp-table td{padding:.55rem .6rem;vertical-align:top;line-height:1.55;border-bottom:1px solid var(--border);}
+.pmp-table td:first-child{font-weight:600;color:var(--gold-light);}
+.pmp-table a{color:var(--rr-navy-light);text-decoration:underline;}
+[data-theme="dark"] .pmp-table a{color:#8db8ea;}
+
+/* RATING PILLS */
+.pill{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;}
+.pill-high{background:rgba(192,57,43,0.18);color:var(--rr-high);}
+.pill-med{background:rgba(212,160,23,0.18);color:var(--rr-med);}
+.pill-low{background:rgba(61,139,82,0.18);color:var(--rr-low);}
+.pill-opp{background:rgba(46,125,140,0.18);color:var(--rr-opp);}
+.pill-threat{background:rgba(139,114,53,0.18);color:var(--gold-dim);}
+
+/* RISK CARDS */
+.risk-card{border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1rem;}
+.risk-card-hdr{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.6rem;}
+.risk-num{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:var(--rr-navy-light);background:rgba(27,58,107,0.15);border:1px solid rgba(27,58,107,0.3);border-radius:3px;padding:.15rem .45rem;}
+.risk-title{font-family:'Inter',sans-serif;font-weight:600;font-size:.98rem;color:var(--text-main);flex:1;min-width:200px;}
+.risk-meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem .9rem;margin:.75rem 0;font-size:.78rem;}
+.risk-meta-field{display:flex;flex-direction:column;gap:.15rem;}
+.risk-meta-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim);}
+.risk-meta-value{color:var(--text-main);}
+.risk-row{font-size:.86rem;color:var(--text-dim);line-height:1.65;margin-top:.4rem;}
+.risk-row strong{color:var(--gold-light);}
+.risk-cf-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.6rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.04em;color:var(--rr-navy-light);text-decoration:none;}
+.risk-cf-link:hover{text-decoration:underline;}
+
+@media(max-width:640px){
+  .cover-grid{grid-template-columns:1fr;}
+  .risk-meta-grid{grid-template-columns:1fr 1fr;}
+  .pmp-table{font-size:.72rem;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="brand" href="index.html">
+    <span class="logo-seal">&#9881;</span>
+    <div>
+      <div class="logo-primary">PROSPECT 355</div>
+      <div class="logo-sub">Interactive Course &middot; USACE KMP-PPM</div>
+    </div>
+  </a>
+  <div class="topbar-controls">
+    <a class="back-link" href="index.html">&#8592; Home</a>
+    <button class="theme-toggle" onclick="toggleTheme()">&#9681;</button>
+    <button class="font-toggle" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-program">Risk Management &mdash; REF8007G &mdash; Example Document</div>
+    <div class="cover-title">Risk Register</div>
+    <div class="cover-subtitle">Building 4521 Renovation &mdash; compiled from Case Files 1&ndash;13</div>
+    <div class="cover-grid">
+      <div class="cover-field"><span class="cover-label">Project Manager</span><span class="cover-value">Maria Chen</span></div>
+      <div class="cover-field"><span class="cover-label">Sponsor</span><span class="cover-value">Col. Ashford</span></div>
+      <div class="cover-field"><span class="cover-label">Phase Coverage</span><span class="cover-value">Initiation through Closeout</span></div>
+      <div class="cover-field"><span class="cover-label">Source</span><span class="cover-value">Case Files 01&ndash;13, Interactive PM in USACE</span></div>
+    </div>
+    <div class="cover-badge">&#9632; FOR OFFICIAL TRAINING USE ONLY &mdash; EXAMPLE DOCUMENT</div>
+  </div>
+
+  <!-- INTRO BANNER -->
+  <div class="diff-banner">
+    <strong>What this document is</strong>
+    This is a worked Risk Register built entirely from the risks that actually surfaced across Maria Chen's Building 4521 Renovation &mdash; one entry per case file, Initiation through Closeout. It is meant to show what a <em>living</em> Risk Register looks like in practice: every entry carries an owner, a monitoring trigger, and a response strategy per REF8007G, and most were caught and managed <em>before</em> they became real damage &mdash; which is the entire point of keeping a register instead of carrying risk only in conversation. As Case File 08 puts it: a Risk Register built during planning and never revisited provides almost none of its value. Thirteen threats and one opportunity (Case File 11) are included, because REF8007G calls for tracking both.
+  </div>
+
+  <!-- S1: SUMMARY TABLE -->
+  <div class="pmp-section" id="s1">
+    <div class="section-hdr"><span class="section-num">Summary</span><span class="section-title">Register at a Glance</span></div>
+    <table class="pmp-table">
+      <tr><th>#</th><th>Case File</th><th>Phase</th><th>Type</th><th>Score</th><th>Rating</th><th>Status</th></tr>
+      <tr><td>1</td><td><a href="CaseFile01_NewPM_UnclearRoles.html">CF01 &middot; New PM, Unclear Roles</a></td><td>Initiation</td><td><span class="pill pill-threat">Threat</span></td><td>9</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>2</td><td><a href="CaseFile02_ScheduleVsScope.html">CF02 &middot; The Schedule vs. The Scope</a></td><td>Initiation &rarr; Planning</td><td><span class="pill pill-threat">Threat</span></td><td>9</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>3</td><td><a href="CaseFile03_TheNewHome.html">CF03 &middot; The New Home</a></td><td>Planning</td><td><span class="pill pill-threat">Threat</span></td><td>12</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>4</td><td><a href="CaseFile04_BuiltToSlip.html">CF04 &middot; Built to Slip</a></td><td>Planning</td><td><span class="pill pill-threat">Threat</span></td><td>16</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>5</td><td><a href="CaseFile05_TheNumberDoesntFit.html">CF05 &middot; The Number Doesn&rsquo;t Fit</a></td><td>Planning</td><td><span class="pill pill-threat">Threat</span></td><td>12</td><td><span class="pill pill-med">Medium</span></td><td>Open</td></tr>
+      <tr><td>6</td><td><a href="CaseFile06_FeedbackConversation.html">CF06 &middot; The Feedback Nobody Wants to Give</a></td><td>Planning</td><td><span class="pill pill-threat">Threat</span></td><td>12</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>7</td><td><a href="CaseFile07_PhantomSlip.html">CF07 &middot; The Phantom Slip</a></td><td>Execution</td><td><span class="pill pill-threat">Threat</span></td><td>12</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>8</td><td><a href="CaseFile08_RiskNobodyTracked.html">CF08 &middot; The Risk Nobody Tracked</a></td><td>Execution</td><td><span class="pill pill-threat">Threat</span></td><td>12</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>9</td><td><a href="CaseFile09_MeetingGotAway.html">CF09 &middot; The Meeting That Got Away</a></td><td>Execution</td><td><span class="pill pill-threat">Threat</span></td><td>9</td><td><span class="pill pill-med">Medium</span></td><td>Mitigated</td></tr>
+      <tr><td>10</td><td><a href="CaseFile10_WrongShadeOfGray.html">CF10 &middot; The Wrong Shade of Gray</a></td><td>Execution</td><td><span class="pill pill-threat">Threat</span></td><td>12</td><td><span class="pill pill-med">Medium</span></td><td>Closed</td></tr>
+      <tr><td>11</td><td><a href="CaseFile11_TwoFacesOfRisk.html">CF11 &middot; Two Faces of Risk</a></td><td>Execution</td><td><span class="pill pill-opp">Opportunity</span></td><td>9</td><td><span class="pill pill-med">Medium</span></td><td>Captured</td></tr>
+      <tr><td>12</td><td><a href="CaseFile12_TheFavor.html">CF12 &middot; The Favor</a></td><td>Execution</td><td><span class="pill pill-threat">Threat</span></td><td>4</td><td><span class="pill pill-low">Low</span></td><td>Mitigated</td></tr>
+      <tr><td>13</td><td><a href="CaseFile13_ClosingWell.html">CF13 &middot; Closing Well</a></td><td>Closeout</td><td><span class="pill pill-threat">Threat</span></td><td>6</td><td><span class="pill pill-low">Low</span></td><td>Closed</td></tr>
+    </table>
+    <div class="callout"><strong>Reading the score:</strong> Probability &times; Impact, each rated 1&ndash;5, per the Toolbelt's <a href="Toolbelt.html#risk" style="color:var(--rr-navy-light);">Rating a Risk job aid</a>. 17&ndash;25 is High, 9&ndash;16 is Medium, 8 or below is Low. Every score below is the risk <em>as identified</em> &mdash; not reduced in hindsight because the response worked.</div>
+  </div>
+
+  <!-- S2: FULL REGISTER -->
+  <div class="pmp-section" id="s2">
+    <div class="section-hdr"><span class="section-num">Register</span><span class="section-title">Full Entries</span></div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-01</span><span class="risk-title">Charter out of date at PM transition</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 9</span></div>
+      <div class="risk-row">The PDT Charter still listed the previous PM and had no current RACI when Maria took over an active project mid-stream; separately, Pat's resourcing conflict had been raised to the prior PM weeks earlier with no resolution.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Governance / Charter</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">3 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> PM turnover, or any gap since the Charter was last reviewed, on an active project.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; Charter and RACI corrected in week one; Pat's resourcing conflict opened as a formal PROC1020 issue instead of being left informal.</div>
+      <a class="risk-cf-link" href="CaseFile01_NewPM_UnclearRoles.html">CF01 &middot; New PM, Unclear Roles &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-02</span><span class="risk-title">Schedule baseline locked ahead of cost validation</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 9</span></div>
+      <div class="risk-row">Dana (Cost Engineer) needed until Friday to validate a key material cost; Marcus (Scheduler) needed the baseline locked today for the PROC2070 review window. Locking on an unvalidated placeholder risked a cost figure Dana already suspected was about 15% low.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Schedule / Cost Integration</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">3 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Dana &amp; Marcus, facilitated by PM</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> PROC2030 and PROC2040 deadlines colliding in the same planning session.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; schedule locked with the placeholder flagged and visible to the DPM, with a committed Friday revision date; the approach was documented as a standing working norm rather than re-litigated live next time.</div>
+      <a class="risk-cf-link" href="CaseFile02_ScheduleVsScope.html">CF02 &middot; The Schedule vs. The Scope &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-03</span><span class="risk-title">Unlogged sponsor scope requests</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 12</span></div>
+      <div class="risk-row">During a design walkthrough, Col. Ashford raised three informal "small" requests (including a coffee bar never priced into the PMP). Left uncaptured, these create undocumented scope drift days before PROC2070.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Scope / Stakeholder Requirements</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">4 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> Sponsor site walkthroughs or any verbal, in-the-moment request.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; all three requests logged the same day in the Stakeholder Requirements Register, with a confirming note back to Col. Ashford; two were scoped as a follow-on, one deferred.</div>
+      <a class="risk-cf-link" href="CaseFile03_TheNewHome.html">CF03 &middot; The New Home &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-04</span><span class="risk-title">Template-default duration entering the baseline</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 16</span></div>
+      <div class="risk-row">The draft P6 schedule carried HVAC Rough-In at 5 days &mdash; a standard template default that did not account for floors 2&ndash;3's heavier ductwork density. Left unexamined, this is exactly the kind of gap that shows up as a double-digit-day variance the moment the baseline is set.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Schedule &mdash; Basis of Estimate</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">4 &times; 4</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Priya Anand (Mech. Design) / Marcus</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> Any schedule review the night before a PROC2030 baseline meeting.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; duration corrected to 16 days before baseline, with Priya's basis-of-estimate note added to the schedule narrative so the "why" is documented, not just the number.</div>
+      <a class="risk-cf-link" href="CaseFile04_BuiltToSlip.html">CF04 &middot; Built to Slip &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-05</span><span class="risk-title">Resource estimate above the funding ceiling</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 12</span></div>
+      <div class="risk-row">The revised PROC2040 estimate came in 8% over the PROC1040 ceiling &mdash; about 5% from the Case File 04 HVAC correction and 3% from material escalation.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Cost / Funding</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">3 &times; 4</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM) / Dana (Cost Eng)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Open</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> Any updated resource estimate that exceeds the approved funding ceiling.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; a value-engineering option covers about 3%; the remaining 5% is pending a DPM decision between a funding action or a documented contingency draw against the Risk Register basis. Explicitly flagged as a real risk tradeoff, not a free option, if contingency is the path chosen.</div>
+      <a class="risk-cf-link" href="CaseFile05_TheNumberDoesntFit.html">CF05 &middot; The Number Doesn&rsquo;t Fit &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-06</span><span class="risk-title">Unresolved workload conflict resurfacing as quality defects</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 12</span></div>
+      <div class="risk-row">Pat's PROC1020 workload conflict from Case File 01 was never formally escalated. Two status cycles in a row, Pat's schedule updates were missing actual-start dates &mdash; forcing Dana to redo cost projections built on the incomplete data.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Resource / Workload</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">4 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM) / Marcus (interim check)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> A recurring quality defect on the same deliverable, from the same person, across more than one cycle.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; the PROC1020 conflict formally escalated this time, plus an interim mutual-review step (Marcus checks Pat's actual-start dates) while it gets resolved.</div>
+      <a class="risk-cf-link" href="CaseFile06_FeedbackConversation.html">CF06 &middot; The Feedback Nobody Wants to Give &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-07</span><span class="risk-title">Variance reaching the sponsor before the PDT reviews it</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 12</span></div>
+      <div class="risk-row">Col. Ashford learned of a reported two-week slip from a portfolio-level EVM rollup before the PDT had looked at the data itself. The real SV turned out to be about 9 working days, concentrated in the HVAC work package, traced to a permitting delay.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Performance Reporting / EVM</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">3 &times; 4</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM) / Marcus (Scheduler)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> A portfolio-level rollup flags SV outside threshold before the PDT's own internal review catches it.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; data verified before responding to the sponsor, root cause (permitting delay) explained with a recovery plan; biweekly internal SV/SPI check-ins established so the next variance is caught internally first.</div>
+      <a class="risk-cf-link" href="CaseFile07_PhantomSlip.html">CF07 &middot; The Phantom Slip &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-08</span><span class="risk-title">Known vendor history never entered in the Register</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 12</span></div>
+      <div class="risk-row">Marcus mentioned, almost in passing, that the chiller vendor typically runs about a month behind on delivery &mdash; a pattern from his experience on other projects that had never made it into this project's formal Risk Register.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Procurement / Process Gap</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">4 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Dana (Procurement)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> Vendor order confirmation date.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; formally logged on the spot with likelihood, impact, an owner, and a monitoring trigger; the trigger date caught an unconfirmed order with three weeks of buffer still available. The PDT also adopted a standing two-minute "anything not yet in the Register?" check at monthly schedule reviews.</div>
+      <a class="risk-cf-link" href="CaseFile08_RiskNobodyTracked.html">CF08 &middot; The Risk Nobody Tracked &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-09</span><span class="risk-title">Time-sensitive agenda item crowded out by a tangent</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 9</span></div>
+      <div class="risk-row">A technical tangent between two PDT members consumed 10+ minutes, threatening to crowd out a change decision with a CCB threshold deadline the next day.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Meeting Governance</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">3 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM, facilitation)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> An off-topic discussion running long enough to threaten remaining agenda time.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; tangent parked for after the meeting, full time protected for the CCB item, informational items deferred to next week. Future agendas now flag time-sensitive items in advance so the PDT can self-manage.</div>
+      <a class="risk-cf-link" href="CaseFile09_MeetingGotAway.html">CF09 &middot; The Meeting That Got Away &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-10</span><span class="risk-title">Delivered work not matching the approved submittal</span><span class="pill pill-threat">Threat</span><span class="pill pill-med">Medium &middot; 12</span></div>
+      <div class="risk-row">Admin-suite casework arrived in Chalk Gray against an approved submittal of Slate Gray. Root cause: the finish was specified by code on the submittal, with no physical sample chip required before fabrication.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Quality / Submittal Process</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">3 &times; 4</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Closed</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> Delivery / uncrating inspection against the approved submittal.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; deviation documented under PROC3010, real options (remake vs. accept as-is) laid out honestly for the affected tenant, who chose to accept it. Root cause addressed going forward with a physical-sample-chip requirement, which already caught a different discrepancy on the very next submittal.</div>
+      <a class="risk-cf-link" href="CaseFile10_WrongShadeOfGray.html">CF10 &middot; The Wrong Shade of Gray &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-11</span><span class="risk-title">Early chiller delivery opens a schedule-acceleration window</span><span class="pill pill-opp">Opportunity</span><span class="pill pill-med">Medium &middot; 9</span></div>
+      <div class="risk-row">The Case File 08 chiller arrived two weeks ahead of schedule. Because HVAC installation also depends on electrical rough-in in the same zone &mdash; which was running slightly ahead too &mdash; there was a real chance to pull HVAC installation forward by coordinating, not by unilaterally redirecting a crew.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Schedule &mdash; Opportunity</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">3 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM) / Marcus / Electrical Sub Lead</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Captured</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> Confirmed early vendor delivery with a dependent work package also tracking ahead.</div>
+      <div class="risk-row"><strong>Response:</strong> Enhance &mdash; verified the early date, confirmed electrical rough-in could flex this week without affecting its other commitments, then coordinated the sequencing. HVAC installation started 1.5 weeks early with no disruption elsewhere. Logged in the Risk Register as a captured Enhance opportunity, and risk reviews now explicitly ask "any opportunities, not just threats?"</div>
+      <a class="risk-cf-link" href="CaseFile11_TwoFacesOfRisk.html">CF11 &middot; Two Faces of Risk &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-12</span><span class="risk-title">Informal request competing with a hard deadline</span><span class="pill pill-threat">Threat</span><span class="pill pill-low">Low &middot; 4</span></div>
+      <div class="risk-row">Frank Liu (Mechanical Engineering Branch Chief, a friend and Priya's Resource Provider) asked for informal input on Priya's appraisal two hours before a fixed CCB package deadline.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Stakeholder / RP Relations</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">2 &times; 2</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Mitigated</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> An informal, relationship-based request arriving against a fixed PDT deadline.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; CCB package submitted on time; a brief, warm acknowledgment sent immediately, with full and specific input on Priya's work delivered later that evening. A lightweight written format for PM performance input was adopted going forward, so quality does not depend on who happens to ask.</div>
+      <a class="risk-cf-link" href="CaseFile12_TheFavor.html">CF12 &middot; The Favor &rarr;</a>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-card-hdr"><span class="risk-num">R-13</span><span class="risk-title">Hard-won lessons lost at closeout</span><span class="pill pill-threat">Threat</span><span class="pill pill-low">Low &middot; 6</span></div>
+      <div class="risk-row">The project's real friction points &mdash; especially the Pat/PROC1020 workload thread that ran from Case File 01 through Case File 06 &mdash; risked disappearing the moment the PDT dispersed, if the AAR and closeout summary were not handled deliberately.</div>
+      <div class="risk-meta-grid">
+        <div class="risk-meta-field"><span class="risk-meta-label">Category</span><span class="risk-meta-value">Closeout / Lessons Learned</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Probability &times; Impact</span><span class="risk-meta-value">2 &times; 3</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Owner</span><span class="risk-meta-value">Maria Chen (PM)</span></div>
+        <div class="risk-meta-field"><span class="risk-meta-label">Status</span><span class="risk-meta-value">Closed</span></div>
+      </div>
+      <div class="risk-row"><strong>Trigger:</strong> Project closeout and the AAR.</div>
+      <div class="risk-row"><strong>Response:</strong> Mitigate &mdash; AAR opened with "what went well" first, then documented the PROC1020 gap as a process lesson (not individual blame): "a workload conflict was raised early but not formally escalated." A concise closeout summary carried that one recommendation to the DPM, who forwarded it to the PPM Community of Practice as a model for other PDTs.</div>
+      <a class="risk-cf-link" href="CaseFile13_ClosingWell.html">CF13 &middot; Closing Well &rarr;</a>
+    </div>
+  </div>
+
+  <!-- S3: PATTERNS -->
+  <div class="pmp-section" id="s3">
+    <div class="section-hdr"><span class="section-num">Reading It</span><span class="section-title">What the Register Shows Across 13 Case Files</span></div>
+    <div class="subsection">
+      <p class="pmp-p">Two threads run across this register that a single case file, read alone, would not show:</p>
+      <ul class="pmp-ul">
+        <li><strong>R-01 &rarr; R-06 &rarr; R-13 (Pat's workload conflict):</strong> raised informally in week one, never escalated, resurfaces as recurring quality defects by Planning, and is finally captured as a named process lesson at Closeout. The risk was identifiable from the very first case file &mdash; it just was not tracked as one.</li>
+        <li><strong>R-08 &rarr; R-11 (the chiller vendor):</strong> the same vendor relationship that was a tracked <em>threat</em> in Case File 08 becomes a captured <em>opportunity</em> in Case File 11, once it actually delivered early. One Risk Register entry, two outcomes &mdash; which is exactly why REF8007G asks the PDT to watch for opportunities, not just threats.</li>
+      </ul>
+      <p class="pmp-p">Twelve of thirteen entries closed at Medium or Low, and only one (R-05, the funding gap) is still Open at the point this register was compiled. That is not luck &mdash; it is close to the entire argument for keeping a Risk Register at all: almost every entry here was caught early enough, by someone who had a place to put it, that the worse outcome never had to happen.</p>
+    </div>
+    <p class="pmp-p" style="margin-top:2rem;font-size:.78rem;color:var(--text-dim);text-align:center;">USACE KMP-PPM &nbsp;|&nbsp; FOR OFFICIAL TRAINING USE ONLY &nbsp;|&nbsp; PROSPECT 355 Example Document</p>
+  </div>
+
+</div>
+
+<script>
+function toggleTheme(){const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');try{localStorage.setItem('rr-theme',h.getAttribute('data-theme'))}catch(e){}}
+function cycleFont(){const r=document.documentElement;const c=parseFloat(r.style.getPropertyValue('--font-scale')||'1');const n=c>=1.2?0.9:c+0.15;r.style.setProperty('--font-scale',n.toFixed(2));try{localStorage.setItem('rr-font',n.toFixed(2))}catch(e){}}
+(function(){try{const t=localStorage.getItem('rr-theme');if(t)document.documentElement.setAttribute('data-theme',t);const f=localStorage.getItem('rr-font');if(f)document.documentElement.style.setProperty('--font-scale',f)}catch(e){}})();
+</script>
+</body>
+</html>
