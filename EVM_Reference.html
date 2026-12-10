@@ -521,7 +521,7 @@
   <p class="section-body">Picture ten equal work packages at $100,000 each. The <strong>BAC</strong> (Budget at Completion &mdash; the total approved budget) is $1,000,000. By the end of week 5 the plan called for five packages done, so PV is $500,000. The team actually finished four, so EV is $400,000 &mdash; and it has spent $450,000, so AC is $450,000.</p>
 
   <div class="chart-wrap">
-    <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Line chart of Planned Value, Earned Value, and Actual Cost over ten weeks, with a dotted Estimate at Completion forecast line from week 5 to week 10.">
+    <svg viewBox="0 -35 640 335" width="100%" role="img" aria-label="Line chart of Planned Value, Earned Value, and Actual Cost over ten weeks, with a dotted Estimate at Completion forecast line from week 5 to week 10.">
       <!-- gridlines -->
       <g stroke="var(--border)" stroke-width="1">
         <line x1="70" y1="240" x2="620" y2="240"></line>
@@ -534,9 +534,9 @@
         <text x="60" y="184" text-anchor="end">$250k</text>
         <text x="60" y="124" text-anchor="end">$500k</text>
         <text x="60" y="64" text-anchor="end">$750k</text>
-        <text x="60" y="34" text-anchor="end">$1.0M</text>
+        <text x="60" y="4" text-anchor="end">$1.0M</text>
       </g>
-      <line x1="70" y1="30" x2="620" y2="30" stroke="var(--border)" stroke-dasharray="3,3"></line>
+      <line x1="70" y1="0" x2="620" y2="0" stroke="var(--border)" stroke-dasharray="3,3"></line>
       <!-- x axis week labels -->
       <g font-family="DM Mono, monospace" font-size="11" fill="var(--ink-3)">
         <text x="70" y="262" text-anchor="middle">0</text>
@@ -552,18 +552,18 @@
         <text x="620" y="262" text-anchor="middle">10</text>
       </g>
       <text x="345" y="282" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--ink-3)" letter-spacing=".05em">WEEK (STATUS DATE: END OF WEEK 5)</text>
-      <line x1="345" y1="30" x2="345" y2="240" stroke="var(--ink-3)" stroke-dasharray="2,3"></line>
+      <line x1="345" y1="0" x2="345" y2="240" stroke="var(--ink-3)" stroke-dasharray="2,3"></line>
 
       <!-- PV line: 0 to 1,000,000 over 10 weeks -->
       <polyline points="70,240 345,120" fill="none" stroke="var(--ref-navy)" stroke-width="2.5" stroke-dasharray="6,4"></polyline>
-      <polyline points="345,120 620,2" fill="none" stroke="var(--ref-navy)" stroke-width="2.5" stroke-dasharray="6,4"></polyline>
+      <polyline points="345,120 620,0" fill="none" stroke="var(--ref-navy)" stroke-width="2.5" stroke-dasharray="6,4"></polyline>
 
       <!-- AC line: 0 to 450,000 over weeks 0-5 (steeper than EV) -->
       <polyline points="70,240 345,132" fill="none" stroke="var(--army-dark)" stroke-width="2.5"></polyline>
       <!-- EV line: 0 to 400,000 over weeks 0-5 -->
       <polyline points="70,240 345,144" fill="none" stroke="var(--ref-green)" stroke-width="2.5"></polyline>
-      <!-- EAC forecast: dotted from week5 EV/AC point to week10 at 1,125,000 -->
-      <polyline points="345,132 620,-15" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="2,3"></polyline>
+      <!-- EAC forecast: dotted from week5 EV/AC point to week10 at 1,125,000 (same $0.00024/px scale as PV/EV/AC) -->
+      <polyline points="345,132 620,-30" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="2,3"></polyline>
 
       <circle cx="345" cy="120" r="3.5" fill="var(--ref-navy)"></circle>
       <circle cx="345" cy="132" r="3.5" fill="var(--army-dark)"></circle>
@@ -573,7 +573,8 @@
         <text x="353" y="110" fill="var(--ref-navy)">PV $500k</text>
         <text x="353" y="145" fill="var(--army-dark)">AC $450k</text>
         <text x="300" y="165" fill="var(--ref-green)">EV $400k</text>
-        <text x="500" y="20" fill="var(--gold)">EAC $1,125k</text>
+        <rect x="465" y="18" width="92" height="16" fill="var(--surface)"></rect>
+        <text x="470" y="30" fill="var(--gold)">EAC $1,125k</text>
       </g>
     </svg>
     <div class="chart-legend">
@@ -708,7 +709,7 @@
   <div class="check-box">
     <ol>
       <li>A project has EV $300,000, PV $360,000, and AC $330,000. What are its SPI and CPI, and what do they say together?</li>
-      <li>True or false: a CPI of 1.15 means each dollar spent earned $1.15 of planned value.</li>
+      <li>True or false: a CPI of 1.15 means each dollar spent earned $1.15 of earned value.</li>
       <li>Which of the three inputs (PV, EV, AC) is the most subjective, and how do you protect against that?</li>
     </ol>
     <div class="check-answers">
