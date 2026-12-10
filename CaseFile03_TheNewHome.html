@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Case File 03 | The New Home | Interactive PM in USACE</title>
+<title>Case File 03 | The Renovation | Interactive PM in USACE</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#C8A84B;--gold-light:#E2C97E;--gold-dim:#8B7235;--army-dark:#1A1F14;--army-mid:#252D1C;--army-green:#3D5229;--white:#F5F2EB;--white-dim:#C8C4B8;--accent:#7BA05B;--danger:#C0392B;--warn:#D4A017;--border:rgba(200,168,75,0.2);--border-strong:rgba(200,168,75,0.5);}
@@ -410,10 +410,10 @@ function render(){
 var THEME_DOMAIN={'Analytical':'Strategic Thinking','Context':'Strategic Thinking','Futuristic':'Strategic Thinking','Ideation':'Strategic Thinking','Input':'Strategic Thinking','Intellection':'Strategic Thinking','Learner':'Strategic Thinking','Strategic':'Strategic Thinking','Adaptability':'Relationship Building','Connectedness':'Relationship Building','Developer':'Relationship Building','Empathy':'Relationship Building','Harmony':'Relationship Building','Includer':'Relationship Building','Individualization':'Relationship Building','Positivity':'Relationship Building','Relator':'Relationship Building','Activator':'Influencing','Command':'Influencing','Communication':'Influencing','Competition':'Influencing','Maximizer':'Influencing','Self-Assurance':'Influencing','Significance':'Influencing','Woo':'Influencing','Achiever':'Executing','Arranger':'Executing','Belief':'Executing','Consistency':'Executing','Deliberative':'Executing','Discipline':'Executing','Focus':'Executing','Responsibility':'Executing','Restorative':'Executing'};
 var CF_STRENGTHS_LENS={
   1:{
-    ST:'Your Strategic Thinking strengths likely recognized immediately that Col. Ashford\'s question -- asked in the moment, on a walkthrough -- was not the right forum for a scope decision. What was the cost of answering anyway versus redirecting?',
-    RB:'Relationship Building strengths tend to read the relationship alongside the request. Col. Ashford is not just a sponsor -- the relationship has real weight. How did that shape what felt like the right answer in the moment?',
-    IN:'Your Influencing strengths may have recognized this as a credibility moment: how you handle the first informal request sets the tone for every request that follows. What signal did your response send?',
-    EX:'Your Executing strengths wanted a clean answer that kept the walkthrough on track. Notice whether the fastest answer here was also the one that protected scope -- or whether it opened a door you will need to manage later.'
+    ST:'Your Strategic Thinking strengths likely recognized immediately that Col. Ashford\'s reaction to Room 118 -- raised in the moment, on a walkthrough -- was not the right forum for resolving a documentation gap on the spot. What was the cost of promising a fix anyway versus finding out what actually happened first?',
+    RB:'Relationship Building strengths tend to read the relationship alongside the gap. Col. Ashford is not just a sponsor, and he is not wrong that this is what he asked for at kickoff -- the relationship has real weight. How did that shape what felt like the right answer in the moment?',
+    IN:'Your Influencing strengths may have recognized this as a credibility moment: how you handle the first gap discovered on a walkthrough sets the tone for every item that follows today. What signal did your response send?',
+    EX:'Your Executing strengths wanted a clean answer that kept the walkthrough on track. Notice whether the fastest answer here was also the one that protected scope and schedule -- or whether it opened a commitment you will need to manage later.'
   },
   2:{
     ST:'Your Strategic Thinking strengths likely identified the pattern before the third request -- this is not three separate asks, it is one dynamic repeating. How early did you name it, and what did naming it make possible?',
@@ -533,8 +533,8 @@ function renderWelcome(){
   var resumeBtn=(saved&&CS.name)?'<button class="btn-secondary" onclick="resumeCase()" style="margin-left:10px;">Resume as '+CS.name+' &rarr;</button>':'';
   return '<div class="screen active">'
   +'<p class="eyebrow">Interactive PM in USACE &middot; Case File 03</p>'
-  +'<h1 class="title-main">The<br><em>New Home.</em></h1>'
-  +'<p class="lede">Your sponsor is walking the design with you. Every few minutes, another small request: "while we are at it, can we also\u2026" <strong>Each one sounds reasonable. Together, they are a different project than the one you scoped.</strong></p>'
+  +'<h1 class="title-main">The<br><em>Renovation.</em></h1>'
+  +'<p class="lede">Your sponsor is walking the design with you \u2014 and the first stop reveals a gap nobody caught: a space he expected to be a breakroom with a coffee bar, built instead exactly to the Scope Statement. Then, every few minutes, another small request: "while we are at it, can we also\u2026" <strong>None of it is in the project you scoped.</strong></p>'
   +'<div class="card"><div class="card-label">What This Case File Covers</div>'
   +'<p><strong>PDBP Doctrine:</strong> PROC2010 \u2014 the Scope Statement and Stakeholder Requirements Register, and why a documented scope boundary is the PM\u2019s primary defense against creep.</p>'
   +'<p><strong>People Skill:</strong> Saying no without damaging the relationship \u2014 separating "no to this request" from "no to you," and the "yes, and" reframe.</p>'
@@ -652,30 +652,30 @@ var CASE_STEPS=[
   {
     type:'scenario',
     label:'The Walkthrough',
-    text:'You are walking the near-final design for <strong>Building 4521</strong> with <strong>your sponsor, Colonel Ashford</strong>. The walkthrough has gone well \u2014 until you reach the second-floor break room. Col. Ashford pauses: "This looks great. Oh\u2014 while we are here, could we also add a small coffee bar counter along this wall? It is such a small thing, and it would really help morale." The PMP is two weeks from PROC2070 approval. This is not in the Scope Statement.'
+    text:'You are walking the near-final design for <strong>Building 4521</strong> with <strong>your sponsor, Colonel Ashford</strong>. The walkthrough has gone well \u2014 until you reach Room 118, the ground-floor space built out as four offices. Col. Ashford stops. "Wait \u2014 this was supposed to be the breakroom. With a coffee bar. I said that at the kickoff meeting, three months ago." You check: the Scope Statement lists Room 118 as a standard 4-office space, and the design in front of you matches it exactly. The PMP is two weeks from PROC2070 approval.'
   },
   {
     type:'decision',
     label:'Decision 1 of 3',
-    prompt:'Col. Ashford is looking at you, expecting a quick answer. What do you say?',
+    prompt:'Col. Ashford is looking at you, waiting. The design is right by the book \u2014 and completely wrong by what he expected. What do you say?',
     options:[
-      {letter:'A',text:'"Of course \u2014 that is a great idea. We can fold that in, it should not be a big deal."'},
-      {letter:'B',text:'"I do not think we can fit that in \u2014 we are too close to PROC2070 to add anything new."'},
-      {letter:'C',text:'"That is a great idea, sir. Let us capture it in the requirements register so we can scope and fund it properly \u2014 either as part of this project if there is room, or as a quick follow-on."'}
+      {letter:'A',text:'"You are right, sir \u2014 let us get that changed right now. I will have the architect revise it today."'},
+      {letter:'B',text:'"I am sorry, sir, but the Scope Statement says a 4-office space \u2014 there is nothing I can do about that now."'},
+      {letter:'C',text:'"You are right to expect that, sir \u2014 and I do not see it anywhere in our Scope Statement or Stakeholder Requirements Register. Let me find out today how that happened, and come back to you with real options."'}
     ],
     consequences:{
-      A:{text:'Col. Ashford is pleased, and the walkthrough continues smoothly. Two weeks later, when your cost engineer Dana flags that the coffee bar was never priced, you realize you made a verbal commitment to your sponsor that is not in the PMP \u2014 and now you either break that commitment or alter scope days before PROC2070.',
-         insight:'<strong>What this reveals:</strong> A quick informal yes feels good in the moment and costs nothing \u2014 until it does. The Scope Statement and Stakeholder Requirements Register exist specifically so that "sure, no big deal" moments do not silently become unfunded, unapproved scope.'},
-      B:{text:'Col. Ashford\u2019s expression shifts \u2014 not angry, but the warmth of the walkthrough cools noticeably. "Understood," he says, and the rest of the walkthrough is more formal. The idea itself was reasonable; what landed poorly was the flat no, with no path forward offered.',
-         insight:'<strong>What this reveals:</strong> The request was not actually a problem \u2014 the <em>process</em> for handling it was. A direct "no" with nothing else can feel like a closed door, even when the underlying reasoning (timing, scope) is completely valid. The sponsor hears "your idea does not matter here," even if that is not what you meant.'},
-      C:{text:'Col. Ashford nods, genuinely satisfied: "That makes sense \u2014 I just did not want it to get lost." The walkthrough continues warmly, and you have lost nothing \u2014 the idea is captured, and the project scope has not silently changed.',
-         insight:'<strong>What this reveals:</strong> "Yes, and" did real work here: it validated the idea, protected the current scope and timeline, and gave Col. Ashford a real path forward. Nothing was promised that was not true, and nothing was dismissed.'}
+      A:{text:'Col. Ashford is relieved \u2014 until, later that afternoon, your cost engineer Dana tells you a kitchenette build-out (plumbing, venting, cabinetry) cannot be designed, priced, and approved in two weeks without slipping PROC2070. You have promised something, on the spot, that you cannot deliver on the timeline you just promised it on.',
+         insight:'<strong>What this reveals:</strong> Agreeing immediately to a fix whose cost and schedule impact you have not checked turns a documentation gap into a broken promise. The Scope Statement exists precisely so that "obviously, this should happen" gets checked against reality before anyone commits to it.'},
+      B:{text:'Col. Ashford\u2019s face hardens. "I said this at the kickoff meeting. Somebody wrote it down wrong, or nobody wrote it down at all \u2014 and now you are telling me that is my problem?" The rest of the walkthrough is cold, and you still do not know how the gap happened.',
+         insight:'<strong>What this reveals:</strong> "The document says so" is true and still beside the point. Col. Ashford is not wrong to be upset \u2014 his stated requirement went missing somewhere in your process. Citing the Scope Statement with no ownership and no next step reads as deflection, not an answer.'},
+      C:{text:'Col. Ashford exhales. "Okay. I appreciate you not just telling me no \u2014 or yes, for that matter, before you actually know what that means." You end the walkthrough with a real commitment: find out what happened to his kickoff request, and bring back options, today.',
+         insight:'<strong>What this reveals:</strong> Owning the gap without over-promising a fix on the spot does three things at once: it validates that Col. Ashford\u2019s expectation was legitimate, it protects the project from an uninformed commitment, and it gives him something real \u2014 a same-day answer \u2014 instead of a guess.'}
     }
   },
   {
     type:'decision',
     label:'Decision 2 of 3',
-    prompt:'Twenty minutes later, in the third-floor offices, Col. Ashford makes a second request: relocating a doorway "just a few feet" for better flow. Then, near the stairwell, a third: adding exterior signage "while the contractor is already out there." A pattern is forming. What do you do?',
+    prompt:'Twenty minutes later, in the third-floor offices, Col. Ashford makes an informal request: relocating a doorway "just a few feet" for better flow. Then, near the stairwell, another: adding exterior signage "while the contractor is already out there." A pattern is forming — new ideas arriving the same informal, mid-walkthrough way the Room 118 gap first surfaced. What do you do?',
     options:[
       {letter:'A',text:'Pause the walkthrough briefly: "Sir, I want to make sure all three of these great ideas get the attention they deserve \u2014 can we take five minutes at the end to walk through how each one gets evaluated and what the path looks like?"'},
       {letter:'B',text:'Continue handling each request the same way, one at a time, as they come up \u2014 it is working fine so far.'},
@@ -693,10 +693,10 @@ var CASE_STEPS=[
   {
     type:'decision',
     label:'Decision 3 of 3',
-    prompt:'The walkthrough is over. You have three new requests captured informally. Before you do anything else, what is your next step?',
+    prompt:'The walkthrough is over. You have three items to deal with: the Room 118 gap, plus two new requests captured informally today. Before you do anything else, what is your next step?',
     options:[
-      {letter:'A',text:'Wait until the next scheduled PDT meeting to mention the requests \u2014 no need to do anything before then.'},
-      {letter:'B',text:'Log all three requests in the Stakeholder Requirements Register today, with source, date, and a proposed next step for each \u2014 then send Col. Ashford a short summary confirming what you captured.'},
+      {letter:'A',text:'Wait until the next scheduled PDT meeting to mention the items \u2014 no need to do anything before then.'},
+      {letter:'B',text:'Log all three items in the Stakeholder Requirements Register today, with source, date, and a proposed next step for each \u2014 then send Col. Ashford a short summary confirming what you captured.'},
       {letter:'C',text:'Quietly decide internally which of the three "make sense" and start incorporating those into the design without further discussion.'}
     ],
     consequences:{
@@ -754,11 +754,11 @@ function renderCaseStudy(){
   } else if(step.type==='debrief'){
     html+='<h2 class="title-main" style="font-size:1.625rem;">Case Debrief</h2>'
     +'<div class="card people-card"><div class="card-label">What This Walkthrough Showed</div>'
-    +'<p>None of Col. Ashford\u2019s three requests were unreasonable \u2014 a coffee bar, a doorway, signage. Each one, said quickly, would have been easy to grant. The risk was never any single request; it was the <strong>accumulation</strong> of informal yeses into undocumented scope, discovered too close to PROC2070 to absorb cleanly.</p>'
-    +'<p>"Yes, and" worked because it did three things every time: <strong>validated</strong> the idea, <strong>protected</strong> the current scope and schedule, and gave the sponsor a <strong>real path forward</strong>. The follow-through \u2014 logging it the same day \u2014 is what made the framing trustworthy rather than just polite.</p>'
+    +'<p>None of what came up today was unreasonable \u2014 a breakroom with a coffee bar Col. Ashford believed was always the plan, a doorway, some signage. The first one was not even a new idea; it was a kickoff-meeting expectation that never made it into the Scope Statement, discovered only when the finished design collided with it. The other two were genuinely new, said quickly, each easy to grant on its own. <strong>The risk is the same either way:</strong> anything a sponsor expects that is not in the Scope Statement and the Stakeholder Requirements Register does not exist yet, however real it feels to the person who said it.</p>'
+    +'<p>"Yes, and" \u2014 or, for Room 118, "you are right, and let me find out what happened" \u2014 worked because it did three things every time: <strong>validated</strong> the expectation, <strong>protected</strong> the current scope and schedule from an uninformed commitment, and gave the sponsor a <strong>real path forward</strong>. The follow-through \u2014 logging it the same day \u2014 is what made the framing trustworthy rather than just polite.</p>'
     +'</div>'
     +'<div class="card"><div class="card-label">PROC2010 Tie-In</div>'
-    +'<p>All three requests belong in the <strong>Stakeholder Requirements Register</strong>: source (Col. Ashford, design walkthrough), date, description, and proposed disposition (in current scope, follow-on, or deferred). This is also the foundation for <strong>PROC3010 Change Management</strong> \u2014 if any of these items later becomes a formal change, the register shows exactly where it came from and when, rather than appearing as an unexplained addition.</p></div>'
+    +'<p>All three items belong in the <strong>Stakeholder Requirements Register</strong>: source (Col. Ashford), date, description, and proposed disposition. For the doorway and the signage, that means capturing them for the first time, today. For Room 118, it means asking a harder question \u2014 the Register should have captured Col. Ashford\u2019s kickoff comment three months ago, so the real fix is not just resolving today\u2019s gap, it is finding out why a sponsor\u2019s stated requirement never made it into the Register or the Scope Statement in the first place. This is also the foundation for <strong>PROC3010 Change Management</strong> \u2014 if either new item later becomes a formal change, the register shows exactly where it came from and when, rather than appearing as an unexplained addition.</p></div>'
     +'<div class="nav-row"><span></span><button class="btn-primary" onclick="completeSection(\'casestudy\',\'kc\')">Continue to Knowledge Check &rarr;</button></div>';
   }
   html+='</div>';
@@ -977,7 +977,7 @@ function renderComplete(){
   +'<div class="complete-wrap">'
   +'<div class="complete-seal">&#10003;</div>'
   +'<div class="complete-title">Case File 03 Complete</div>'
-  +'<div class="complete-sub">'+CS.name+' &middot; The New Home &middot; Score: '+CS.kcScore+'/'+KC_QUESTIONS.length+'</div>'
+  +'<div class="complete-sub">'+CS.name+' &middot; The Renovation &middot; Score: '+CS.kcScore+'/'+KC_QUESTIONS.length+'</div>'
   +'<div style="text-align:left;max-width:480px;margin:0 auto 20px;">'
   +'<label class="field-label">What is one thing you will do differently this week, based on this case?</label>'
   +'<textarea class="reflect-input" id="commitment" placeholder="Type your commitment..."></textarea>'
