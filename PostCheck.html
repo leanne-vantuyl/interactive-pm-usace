@@ -292,7 +292,7 @@ body.light-mode .selected .answer-radio{border-color:#5A4010;background:#5A4010;
 <a class="ref-toplink" href="index.html">&larr; Course Home</a>
 <p class="eyebrow">Looking Back</p>
 <h1 class="title-main">Same Five<br><em>Scenarios.</em></h1>
-<p class="lede" id="intro-lede">Before Case File 01, you answered these five scenarios cold. Answer them again &mdash; then see both answers side by side. There is still no right answer; the point is simply to notice what, if anything, looks different now.</p>
+<p class="lede" id="intro-lede">Before Case File 01, you answered these five scenarios cold. Answer them again, then see both answers side by side. There is still no right answer; the point is simply to notice what, if anything, looks different now.</p>
 
 <div id="check-screen">
 <div id="vignette-container"></div>
@@ -330,7 +330,7 @@ try{
 }catch(e){}
 
 if(!preData){
-  document.getElementById('intro-lede').innerHTML='We don\'t have a \"before\" answer saved on this device \u2014 that\'s alright. Answer these five scenarios now to see where your thinking stands today. (If you completed the Module 0 check-in on a different device or browser, your \"before\" answers won\'t carry over here.)';
+  document.getElementById('intro-lede').innerHTML='We don\'t have a \"before\" answer saved on this device; that\'s alright. Answer these five scenarios now to see where your thinking stands today. (If you completed the Module 0 check-in on a different device or browser, your \"before\" answers won\'t carry over here.)';
 }
 
 function renderVignettes(){
@@ -395,7 +395,7 @@ function renderComparison(postRecord){
     html+='</div>';
   });
   html+='<div class="card people-card"><div class="card-label">One Last Reflection</div>'
-    +'<div class="reflect-block"><div class="reflect-q">Looking at these five scenarios together \u2014 same or different from before \u2014 what, if anything, do you notice about how you are thinking about these situations now?</div>'
+    +'<div class="reflect-block"><div class="reflect-q">Looking at these five scenarios together; same or different from before, what, if anything, do you notice about how you are thinking about these situations now?</div>'
     +'<textarea class="reflect-input" id="final-reflect" placeholder="Type your thoughts..."></textarea></div>'
     +'</div>'
     +'<div class="btn-row"><a href="index.html" class="btn-primary" style="text-decoration:none;display:inline-block;">Return to Course Home</a></div>';
