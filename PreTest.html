@@ -131,7 +131,7 @@ body.light-mode .se-btn.selected{background:#5A4010;border-color:#5A4010;color:#
     <div class="gate-card">
       <div class="gate-eyebrow">PROSPECT 355 &middot; Pre-Test</div>
       <div class="gate-title">Before We Begin</div>
-      <div class="gate-sub">Your instructor will provide a cohort password to unlock this assessment. This is not graded &mdash; it establishes your starting point so we can measure your learning across the course.</div>
+      <div class="gate-sub">Your instructor will provide a cohort password to unlock this assessment. This is not graded; it establishes your starting point so we can measure your learning across the course.</div>
       <label class="gate-label" for="gate-name">Your Name</label>
       <input class="gate-input" type="text" id="gate-name" placeholder="First Last" autocomplete="off">
       <label class="gate-label" for="gate-password">Cohort Password</label>
@@ -221,102 +221,102 @@ function restoreProgress(){
 // All 20 questions are scored. Pre and Post use parallel forms (same constructs, different questions).
 // Source: one D or J question per PDBP doctrine area taught in CF01-CF13.
 var ALL_QUESTIONS = [
-  // 0 — CF01 / PROC2020: Charter named individuals + decision authority [D]
+  // 0: CF01 / PROC2020: Charter named individuals + decision authority [D]
   {tag:'D',text:'Under PROC2020, the PDT Charter must include which of the following?',
    opts:['Named individuals for each PDT role, with their decision authority documented','General role titles only until the project reaches the design phase','Only the PM and sponsor signatures, added once the project reaches contract award','Whatever PROMIS populates automatically at project setup, regardless of who is actually on the team'],
    correct:0},
 
-  // 1 — CF01 / PROC2020: Charter as a living document [J]
+  // 1: CF01 / PROC2020: Charter as a living document [J]
   {tag:'J',text:'You have just taken over a project mid-stream. The PDT Charter still shows your predecessor\'s name as PM and has no RACI for the sponsor review scheduled next week. What do you do first?',
    opts:['Proceed with the review using the charter as a historical reference','Wait until after the review so you do not disrupt preparations','Update the charter and assign the RACI before the review','Ask your DPM whether updating the charter is really necessary at this stage'],
    correct:2},
 
-  // 2 — CF02 / PROC2030+PROC2040: Schedule and Resource Estimate interdependence [D]
+  // 2: CF02 / PROC2030+PROC2040: Schedule and Resource Estimate interdependence [D]
   {tag:'D',text:'PROC2030 (Schedule) and PROC2040 (Resource Estimate) are best understood as:',
    opts:['Sequential steps where the schedule is fully finalized before cost estimating begins','Independent products that can be developed by separate teams without any need for coordination','Interdependent -- an unrealistic schedule produces an unreliable cost estimate, and vice versa','Optional at the planning phase, if the sponsor has already approved a rough budget ceiling'],
    correct:2},
 
-  // 3 — CF03 / PROC2010: Stakeholder Requirements Register purpose [D]
+  // 3: CF03 / PROC2010: Stakeholder Requirements Register purpose [D]
   {tag:'D',text:'The Stakeholder Requirements Register under PROC2010 is designed to:',
    opts:['Track only requirements that have been formally approved for inclusion in scope once design starts','Replace the Scope of Work entirely once all stakeholder input has been gathered and reviewed','Capture all expressed requirements -- in scope, deferred, or out of scope -- with source and disposition','Document attendance at stakeholder meetings so the PDT has a record of who was present and when'],
    correct:2},
 
-  // 4 — CF03 / PROC2010: Sponsor scope addition [J]
+  // 4: CF03 / PROC2010: Sponsor scope addition [J]
   {tag:'J',text:'During a design walkthrough, your sponsor asks for three "small" additions. None has been logged. What is your most important next move?',
    opts:['Accommodate the requests on the spot to protect the sponsor relationship and keep the walkthrough moving','Log each request in the Stakeholder Requirements Register and assess scope, schedule, and cost impact before responding','Tell the sponsor directly that design is already too far along to accept any further changes','Verbally agree to the additions and handle the documentation sometime after the meeting wraps up'],
    correct:1},
 
-  // 5 — CF04 / PROC2030: Unrealistic schedule baseline [D]
+  // 5: CF04 / PROC2030: Unrealistic schedule baseline [D]
   {tag:'D',text:'Under PROC2030, once a schedule is baselined, an activity duration that was unrealistic from the start will most likely:',
    opts:['Correct itself naturally as the team simply works harder and more efficiently during execution','Trigger an automatic PROC2020 charter update that resets the baseline without PM involvement','Become visible only later, as a site walk observation, by which point it is too late to adjust','Surface as schedule variance during execution and undermine the baseline\'s credibility'],
    correct:3},
 
-  // 6 — CF05 / PROC2040 + PROC1040: Resource Estimate above funding ceiling [D]
+  // 6: CF05 / PROC2040 + PROC1040: Resource Estimate above funding ceiling [D]
   {tag:'D',text:'A PROC2040 Resource Estimate that exceeds the funding ceiling set under PROC1040 most directly means:',
    opts:['The project must be cancelled, since PDBP has no mechanism for exceeding an approved ceiling','The estimate should simply be revised downward until the total matches the funding ceiling','The scope, contingency, or both must be formally reconciled -- the ceiling cannot simply be exceeded','The sponsor must fund the difference immediately, without any further review of scope or contingency'],
    correct:2},
 
-  // 7 — CF05 / Managing up with difficult news [J]
+  // 7: CF05 / Managing up with difficult news [J]
   {tag:'J',text:'Your resource estimate comes in 12% above the approved program ceiling. When you bring this to leadership, the most effective approach is:',
    opts:['Present the gap with no further analysis and wait for leadership to tell you what to do','Quietly reduce the contingency reserve to close the gap on paper before the meeting even starts','Lead with what changed and why, then present two or three realistic options with trade-offs',"Recommend the single cheapest option only, in order to simplify leadership's decision"],
    correct:2},
 
-  // 8 — CF06 / PROC1020 + SBI feedback [D]
+  // 8: CF06 / PROC1020 + SBI feedback [D]
   {tag:'D',text:'In the SBI feedback model, the "Behavior" component should describe:',
    opts:['A general assessment of the team member\'s attitude or work ethic','What you personally believe is driving the performance issue, based on your own impression','A specific, observable action -- what you saw or heard, not an interpretation','The impact the issue has had on the project, the schedule, and the rest of the team overall'],
    correct:2},
 
-  // 9 — CF06 / Workload escalation [J]
+  // 9: CF06 / Workload escalation [J]
   {tag:'J',text:'A PDT member\'s deliverable quality has declined over three review cycles. When you raise it in a one-on-one, they reveal they have been carrying another team\'s work for six weeks with no relief in sight. Your best next step is:',
    opts:['Document the conversation and issue a formal warning for the missed quality standards','Accept the explanation as sufficient and extend all of their upcoming deadlines','Address the workload constraint through PROC1020 escalation while holding the quality expectation','Reassign the work entirely to another team member without any further discussion of the cause'],
    correct:2},
 
-  // 10 — CF07 / PROC3000: EVM and schedule variance [D]
+  // 10: CF07 / PROC3000: EVM and schedule variance [D]
   {tag:'D',text:'Under PROC3000, Schedule Variance measured through EVM can indicate a real project slip:',
    opts:['Only after a site walk confirms physical progress has stalled','Weeks before the problem is visible during a site inspection','Only when the CPI also happens to drop below 1.0 in that same reporting period','Only if the PM has manually flagged it in PROMIS'],
    correct:1},
 
-  // 11 — CF07 / EVM interpretation [J]
+  // 11: CF07 / EVM interpretation [J]
   {tag:'J',text:'Your EVM report shows SPI 0.81, CPI 1.06. Before bringing this to your chain of command, your first action is:',
    opts:['Escalate immediately -- any SPI below 1.0 requires same-day notification','Wait one more full reporting cycle to see whether the trend self-corrects on its own','Verify the schedule was recently updated and that percent-complete values reflect actual progress','Recalculate using only the last 30 days of data to smooth the variance'],
    correct:2},
 
-  // 12 — CF08 / REF8007G: Risk Register maintenance [D]
+  // 12: CF08 / REF8007G: Risk Register maintenance [D]
   {tag:'D',text:'Per REF8007G, risks identified during project planning must be:',
    opts:['Documented once in the Risk Register, then closed after the planning phase','Actively tracked, owned, and monitored throughout execution -- not just recorded once','Reported to the sponsor at each milestone, regardless of its probability or impact rating','Elevated to the District Risk Management Office before they can be tracked'],
    correct:1},
 
-  // 13 — CF09 / PDT meeting structure and prioritization [J]
+  // 13: CF09 / PDT meeting structure and prioritization [J]
   {tag:'J',text:'Twenty minutes into a PDT meeting, an unplanned discussion has consumed most of the agenda time. One item -- a CCB deadline due tomorrow -- has not been reached. What do you do?',
    opts:['Let the current discussion finish and handle the CCB item by email afterward','Interrupt and defer the unplanned discussion to a parking lot, then address the CCB item','Cancel the meeting entirely and reschedule all remaining items for later in the day','Skip the CCB item entirely, since it was never listed on the printed meeting agenda'],
    correct:1},
 
-  // 14 — CF10 / PROC3010: Change Management [D]
+  // 14: CF10 / PROC3010: Change Management [D]
   {tag:'D',text:'Under PROC3010, when delivered work does not match the approved submittal, the PM\'s first obligation is to:',
    opts:['Direct the contractor to fix it immediately at their own cost, without any further documentation','Notify the sponsor that the project is behind schedule and let them decide what happens next','Document the deviation, assess options, and present the decision to the appropriate authority','Wait for the contractor to submit a formal claim before taking action'],
    correct:2},
 
-  // 15 — CF10 / Change decision [J]
+  // 15: CF10 / Change decision [J]
   {tag:'J',text:'An inspection reveals that installed work does not match the approved specification. Correcting it will add two weeks to the schedule. The customer says they can live with the deviation. What is your best path?',
    opts:['Accept the customer\'s verbal preference as final and move the project forward','Document the deviation, the customer\'s informed decision, and the rationale in accordance with PROC3010','Require the contractor to correct it regardless of the customer\'s preference','Escalate to the District Commander before making any decision at all about the deviation'],
    correct:1},
 
-  // 16 — CF11 / REF8007G: Opportunity response strategies [D]
+  // 16: CF11 / REF8007G: Opportunity response strategies [D]
   {tag:'D',text:'Under REF8007G, the four opportunity response strategies are:',
    opts:['Avoid, Transfer, Mitigate, Accept','Exploit, Share, Enhance, Accept','Reject, Defer, Escalate, Document','Monitor, Flag, Assign, Close'],
    correct:1},
 
-  // 17 — CF12 / REF8006G + DPMAP: PM performance input [D]
+  // 17: CF12 / REF8006G + DPMAP: PM performance input [D]
   {tag:'D',text:'When a Resource Provider asks a PM for input on a PDT member\'s DPMAP appraisal, that input is best described as:',
    opts:['Outside the PM\'s role -- appraisals belong to the chain of command only','Legitimate and valuable, since the PM directly observed the member\'s project contributions',"Optional and informal, with no actual bearing on the member's official rating or outcome",'Required to be submitted in writing through the official DPMAP system by the PM'],
    correct:1},
 
-  // 18 — CF13 / PROC4000: After Action Review purpose [D]
+  // 18: CF13 / PROC4000: After Action Review purpose [D]
   {tag:'D',text:'Under PROC4000, the primary purpose of the After Action Review (AAR) at project closeout is to:',
    opts:['Assign accountability for any cost or schedule overruns','Satisfy a reporting requirement before PROMIS can be closed','Capture lessons learned in a structured way before the PDT disperses','Formally document the sponsor\'s satisfaction with the project outcome'],
    correct:2},
 
-  // 19 — CF13 / Closing well [J]
+  // 19: CF13 / Closing well [J]
   {tag:'J',text:'Your project is closing. The AAR surfaces a real process gap -- a workload conflict that was flagged informally but never escalated, which created quality problems in the middle of execution. When you brief leadership on closeout outcomes, how do you handle this?',
    opts:['Leave it out of the briefing entirely, since the project ultimately succeeded overall','Include it as a named, actionable lesson with a recommended process change -- not as blame','Attribute it directly to the team member who failed to escalate the workload concern','Present it only if leadership specifically asks about it during the briefing'],
    correct:1}
