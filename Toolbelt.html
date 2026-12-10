@@ -413,6 +413,7 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 <a class="tb-tile" href="#meetings" onclick="openFolder('meetings');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9201;</span><span class="tb-tile-title">Meetings</span><span class="tb-tile-count">5 items</span></a>
 <a class="tb-tile" href="#pdbp-lifecycle" onclick="openFolder('pdbp-lifecycle');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10227;</span><span class="tb-tile-title">PDBP Lifecycle</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#pdt-charter" onclick="openFolder('pdt-charter');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9873;</span><span class="tb-tile-title">PDT Charter</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#performance" onclick="openFolder('performance');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;&#65039;</span><span class="tb-tile-title">Performance Measurement</span><span class="tb-tile-count">1 item</span></a>
 <a class="tb-tile" href="#pmp" onclick="openFolder('pmp');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;</span><span class="tb-tile-title">Project Management Plan</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#risk" onclick="openFolder('risk');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9888;</span><span class="tb-tile-title">Risk</span><span class="tb-tile-count">5 items</span></a>
 <a class="tb-tile" href="#roles-raci" onclick="openFolder('roles-raci');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9741;</span><span class="tb-tile-title">Roles &amp; RACI</span><span class="tb-tile-count">3 items</span></a>
@@ -932,6 +933,20 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 </details>
 </div>
 </details>
+<details class="tb-folder" id="performance">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#9776;&#65039;</span><span class="tb-folder-text"><span class="tb-folder-title">Performance Measurement</span><span class="tb-folder-desc">Earned Value Management -- PV, EV, AC, the variances and indexes, and reading SPI/CPI together</span></span><span class="tb-count">1 item</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>PROC3000 keeps the schedule true every month; EVM is how that statusing turns into a defensible performance picture.</strong> Baselines and statusing mechanics live in the <a href="#scheduling" onclick="openFolder('scheduling');return false;" style="color:var(--gold);text-decoration:underline;">Scheduling folder</a> -- this folder is the cost/schedule performance math built on top of it.</p></div>
+<div class="tb-sub">Reference</div>
+<details class="proc-card" id="evm-reference">
+<summary><span class="tb-type">REF</span><span class="proc-card-title">Earned Value Management Reference</span></summary>
+<div class="proc-card-body">
+<p class="proc-card-desc">The three inputs (PV, EV, AC), the four measures built from them (SV, SPI, CV, CPI), how to read SPI and CPI together, the completion forecasts (EAC, VAC, ETC, TCPI), and the traps that catch new PMs -- with a worked example and a quick-reference lookup table.</p>
+<div class="proc-cf-links"><a class="proc-cf-link" href="EVM_Reference.html">Open EVM Reference &rarr;</a><a class="proc-cf-link" href="CaseFile07_PhantomSlip.html"><span class="cf-num">CF07</span>The Phantom Slip &rarr;</a></div>
+</div>
+</details>
+</div>
+</details>
 <details class="tb-folder" id="pmp">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#9776;</span><span class="tb-folder-text"><span class="tb-folder-title">Project Management Plan</span><span class="tb-folder-desc">PMP handout, PMP Builder, and annotated CW and MP example plans</span></span><span class="tb-count">4 items</span></summary>
 <div class="tb-folder-body">
@@ -1082,7 +1097,7 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 <details class="tb-folder" id="scheduling">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#9636;</span><span class="tb-folder-text"><span class="tb-folder-title">Scheduling</span><span class="tb-folder-desc">Reading a schedule, the PDBP schedule lifecycle, baselines, statusing, and the DCMA 14-point health check</span></span><span class="tb-count">1 item</span></summary>
 <div class="tb-folder-body">
-<div class="tb-context"><p><strong>PROC2030 builds the schedule; PROC3000 keeps it true every month.</strong> The system that runs it lives in the <a href="#systems" onclick="openFolder('systems');return false;" style="color:var(--gold);text-decoration:underline;">Systems of Record folder</a> (PROMIS / Primavera P6) -- this folder is the doctrine behind it.</p></div>
+<div class="tb-context"><p><strong>PROC2030 builds the schedule; PROC3000 keeps it true every month.</strong> The system that runs it lives in the <a href="#systems" onclick="openFolder('systems');return false;" style="color:var(--gold);text-decoration:underline;">Systems of Record folder</a> (PROMIS / Primavera P6) -- this folder is the doctrine behind it. For the cost/schedule performance math built on top of monthly statusing, see <a href="#performance" onclick="openFolder('performance');return false;" style="color:var(--gold);text-decoration:underline;">Performance Measurement</a> (EVM).</p></div>
 <div class="tb-sub">Reference</div>
 <details class="proc-card" id="schedule-reference">
 <summary><span class="proc-card-title">Scheduling Reference</span></summary>

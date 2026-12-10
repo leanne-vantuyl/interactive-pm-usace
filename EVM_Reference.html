@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earned Value Management Reference | PROSPECT 355</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #B8972A;
+      --gold-light: #F5EDD4;
+      --army-dark: #1B2B1E;
+      --army-mid: #2E4A34;
+      --army-pale: #F2F5F0;
+      --ink: #1A1A1A;
+      --ink-2: #3D3D3D;
+      --ink-3: #6B6B6B;
+      --border: #D8D8D8;
+      --bg: #FFFFFF;
+      --surface: #F7F7F5;
+      --tag-bg: #EEF0ED;
+      --ref-navy: #1B3A6B;
+      --ref-green: #1B5C2A;
+      --ref-cw: #1B5C7A;
+      --ref-mp: #5B2D8E;
+      --ref-orange: #8B4000;
+      --alert-bg: #FEF9EC;
+      --alert-border: #B8972A;
+      --warn-bg: #FDF2F2;
+      --warn-border: #C0392B;
+      --font-scale: 1;
+    }
+    [data-theme="dark"] {
+      --gold: #D4AA3A;
+      --gold-light: #3A2F10;
+      --army-dark: #E8EDE8;
+      --army-mid: #A8C4A8;
+      --army-pale: #1A1E1A;
+      --ink: #EAEAEA;
+      --ink-2: #C4C4C4;
+      --ink-3: #8A8A8A;
+      --border: #3A3A3A;
+      --bg: #121212;
+      --surface: #1E1E1C;
+      --tag-bg: #2A2E2A;
+      --ref-navy: #7AAAD4;
+      --ref-green: #7AC47A;
+      --ref-cw: #7AC4D4;
+      --ref-mp: #B47AE4;
+      --ref-orange: #D4884A;
+      --alert-bg: #2A2410;
+      --alert-border: #D4AA3A;
+      --warn-bg: #2A1A1A;
+      --warn-border: #E07070;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ---- topbar ---- */
+    .topbar {
+      background: var(--army-dark);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 1rem;
+    }
+    .topbar-left { display: flex; align-items: center; gap: .75rem; }
+    .topbar-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .topbar-sep { color: rgba(255,255,255,.25); font-size: 1.1rem; }
+    .topbar-title { font-size: .85rem; color: rgba(255,255,255,.8); }
+    .topbar-right { display: flex; align-items: center; gap: .5rem; }
+    .ctrl-btn {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.8);
+      border-radius: 4px;
+      padding: .3rem .65rem;
+      font-size: .75rem;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,.15); }
+    .back-link {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      padding: .3rem .65rem;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 4px;
+      transition: color .15s;
+    }
+    .back-link:hover { color: #fff; }
+
+    /* ---- page layout ---- */
+    .page-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem max(1rem, env(safe-area-inset-left, 0px)) 4rem max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* ---- page header ---- */
+    .page-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .4rem;
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--army-dark);
+      line-height: 1.2;
+      margin-bottom: .6rem;
+    }
+    [data-theme="dark"] .page-title { color: var(--gold); }
+    .page-lede {
+      font-size: .925rem;
+      color: var(--ink-2);
+      max-width: 680px;
+      line-height: 1.65;
+    }
+
+    /* ---- section headers ---- */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .4rem;
+      margin: 2rem 0 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--army-dark);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .section-title { color: var(--gold); }
+    .section-body {
+      font-size: .9rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    /* ---- reference tables ---- */
+    .ref-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .875rem;
+      min-width: 540px;
+    }
+    .ref-table th {
+      background: var(--surface);
+      text-align: left;
+      padding: .55rem .8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 2px solid var(--border);
+    }
+    .ref-table td {
+      padding: .6rem .8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .ref-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      width: 22%;
+      white-space: nowrap;
+    }
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    /* ---- alert / note boxes ---- */
+    .alert-box {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-left: 4px solid var(--alert-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .alert-box strong { color: var(--ink); }
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .warn-box strong { color: var(--ink); }
+
+    /* ---- three-col / two-col layout ---- */
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+    }
+    .col-card-hdr {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .6rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .col-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .col-card li {
+      font-size: .85rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+      padding: .3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+    }
+    .col-card li:last-child { border-bottom: none; }
+    .col-card li::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: .35rem;
+    }
+
+    /* ---- the three inputs: big letter cards ---- */
+    .input-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--army-dark);
+      border-radius: 6px;
+      padding: 1rem 1.1rem 1.1rem;
+    }
+    [data-theme="dark"] .input-card { border-top-color: var(--gold); }
+    .input-letter {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.1rem;
+      color: var(--army-dark);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    [data-theme="dark"] .input-letter { color: var(--gold); }
+    .input-name {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .input-name { color: var(--ref-green); }
+    .input-desc { font-size: .85rem; color: var(--ink-2); line-height: 1.55; }
+
+    /* ---- divider ---- */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* ---- EVM line chart ---- */
+    .chart-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem 1.2rem 1rem;
+      background: var(--surface);
+      margin-bottom: .6rem;
+    }
+    .chart-caption {
+      font-size: .78rem;
+      color: var(--ink-3);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .01em;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: .7rem;
+      font-size: .76rem;
+      color: var(--ink-2);
+    }
+    .chart-legend span { display: flex; align-items: center; gap: .35rem; }
+    .legend-swatch { width: 14px; height: 3px; display: inline-block; border-radius: 2px; }
+
+    /* ---- quadrant grid (SPI x CPI) ---- */
+    .quad-grid {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      grid-template-rows: auto 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .quad-cell {
+      background: var(--bg);
+      padding: .8rem .9rem;
+      font-size: .82rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .quad-cell.hdr {
+      background: var(--surface);
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+    }
+    .quad-cell.corner { background: var(--surface); }
+    .quad-cell.rowlabel {
+      background: var(--surface);
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      justify-content: center;
+      text-align: center;
+    }
+    .quad-cell strong { display: block; color: var(--ink); font-size: .85rem; margin-bottom: .2rem; }
+    .quad-cell.flag { border-left: 3px solid var(--warn-border); }
+    .quad-cell.ok { border-left: 3px solid var(--ref-green); }
+
+    /* ---- check-yourself box ---- */
+    .check-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--army-dark);
+      border-radius: 4px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+    }
+    [data-theme="dark"] .check-box { border-left-color: var(--gold); }
+    .check-box ol { padding-left: 1.2rem; margin-bottom: .8rem; }
+    .check-box li { margin-bottom: .5rem; line-height: 1.55; }
+    .check-answers {
+      border-top: 1px dashed var(--border);
+      padding-top: .7rem;
+      font-size: .82rem;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+    .check-answers strong { color: var(--ink-2); }
+
+    .proc-cf-link-row { margin-top: .4rem; }
+    .proc-cf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .8rem;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--alert-border);
+      border-radius: 4px;
+      padding: .35rem .7rem;
+      font-family: 'DM Mono', monospace;
+    }
+    .proc-cf-link:hover { background: var(--gold-light); }
+
+    @media (max-width: 640px) {
+      .two-col, .three-col { grid-template-columns: 1fr; }
+      .quad-grid { grid-template-columns: auto 1fr; }
+      .quad-cell.rowlabel { writing-mode: horizontal-tb; transform:none; padding:.4rem; }
+      .page-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">PROSPECT 355</span>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-title">Earned Value Management Reference</span>
+  </div>
+  <div class="topbar-right">
+    <a class="back-link" href="Toolbelt.html#performance">&#8592; Toolbelt</a>
+    <button class="ctrl-btn" onclick="toggleTheme()">&#9680; Theme</button>
+    <button class="ctrl-btn" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="eyebrow">PROSPECT 355 &middot; Reference</div>
+    <h1 class="page-title">Earned Value Management</h1>
+    <p class="page-lede">A primer on the three numbers that show where a project really stands: how much work was planned, how much actually got done, and what it cost. EVM is how PROC3000 performance measurement turns "percent complete" from a feeling into a number everyone can check.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: WHY IT MATTERS                                     -->
+  <!-- ============================================================ -->
+  <div class="section-label">Section 1</div>
+  <h2 class="section-title">Why It Matters</h2>
+  <p class="section-body">Earned Value Management answers three plain questions about any project, at any moment: how much work did we plan to have finished by now, how much did we actually finish, and what did it cost? EVM puts all three in the same currency &mdash; dollars &mdash; so they can be compared directly.</p>
+
+  <div class="alert-box"><strong>Knowing you've spent 45% of the budget tells you little</strong> unless you know how much work that money bought. EVM compares what was spent with what was actually gotten, so trouble shows up while there is still time to act. It also gives the whole PDT one shared language and a forecast that can be explained all the way up the chain. Use the numbers to ask better questions &mdash; not to assign blame.</div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: THE THREE INPUTS                                   -->
+  <!-- ============================================================ -->
+  <div class="section-label">Section 2</div>
+  <h2 class="section-title">The Three Inputs</h2>
+  <p class="section-body">Every EVM calculation is built from three numbers, all measured in dollars as of the same status (data) date.</p>
+
+  <div class="three-col">
+    <div class="input-card">
+      <div class="input-letter">PV</div>
+      <div class="input-name">Planned Value</div>
+      <div class="input-desc">The budgeted value of the work that was <em>scheduled</em> to be done by today.</div>
+    </div>
+    <div class="input-card">
+      <div class="input-letter">EV</div>
+      <div class="input-name">Earned Value</div>
+      <div class="input-desc">The budgeted value of the work that has <em>actually been completed</em> by today.</div>
+    </div>
+    <div class="input-card">
+      <div class="input-letter">AC</div>
+      <div class="input-name">Actual Cost</div>
+      <div class="input-desc">What has really been <em>spent</em> to do the work completed so far.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: A WORKED EXAMPLE                                   -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 3</div>
+  <h2 class="section-title">A Small Project, End of Week 5</h2>
+  <p class="section-body">Picture ten equal work packages at $100,000 each. The <strong>BAC</strong> (Budget at Completion &mdash; the total approved budget) is $1,000,000. By the end of week 5 the plan called for five packages done, so PV is $500,000. The team actually finished four, so EV is $400,000 &mdash; and it has spent $450,000, so AC is $450,000.</p>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Line chart of Planned Value, Earned Value, and Actual Cost over ten weeks, with a dotted Estimate at Completion forecast line from week 5 to week 10.">
+      <!-- gridlines -->
+      <g stroke="var(--border)" stroke-width="1">
+        <line x1="70" y1="240" x2="620" y2="240"></line>
+        <line x1="70" y1="180" x2="620" y2="180"></line>
+        <line x1="70" y1="120" x2="620" y2="120"></line>
+        <line x1="70" y1="60" x2="620" y2="60"></line>
+      </g>
+      <g font-family="DM Mono, monospace" font-size="11" fill="var(--ink-3)">
+        <text x="60" y="244" text-anchor="end">$0</text>
+        <text x="60" y="184" text-anchor="end">$250k</text>
+        <text x="60" y="124" text-anchor="end">$500k</text>
+        <text x="60" y="64" text-anchor="end">$750k</text>
+        <text x="60" y="34" text-anchor="end">$1.0M</text>
+      </g>
+      <line x1="70" y1="30" x2="620" y2="30" stroke="var(--border)" stroke-dasharray="3,3"></line>
+      <!-- x axis week labels -->
+      <g font-family="DM Mono, monospace" font-size="11" fill="var(--ink-3)">
+        <text x="70" y="262" text-anchor="middle">0</text>
+        <text x="125" y="262" text-anchor="middle">1</text>
+        <text x="180" y="262" text-anchor="middle">2</text>
+        <text x="235" y="262" text-anchor="middle">3</text>
+        <text x="290" y="262" text-anchor="middle">4</text>
+        <text x="345" y="262" text-anchor="middle">5</text>
+        <text x="400" y="262" text-anchor="middle">6</text>
+        <text x="455" y="262" text-anchor="middle">7</text>
+        <text x="510" y="262" text-anchor="middle">8</text>
+        <text x="565" y="262" text-anchor="middle">9</text>
+        <text x="620" y="262" text-anchor="middle">10</text>
+      </g>
+      <text x="345" y="282" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--ink-3)" letter-spacing=".05em">WEEK (STATUS DATE: END OF WEEK 5)</text>
+      <line x1="345" y1="30" x2="345" y2="240" stroke="var(--ink-3)" stroke-dasharray="2,3"></line>
+
+      <!-- PV line: 0 to 1,000,000 over 10 weeks -->
+      <polyline points="70,240 345,120" fill="none" stroke="var(--ref-navy)" stroke-width="2.5" stroke-dasharray="6,4"></polyline>
+      <polyline points="345,120 620,2" fill="none" stroke="var(--ref-navy)" stroke-width="2.5" stroke-dasharray="6,4"></polyline>
+
+      <!-- AC line: 0 to 450,000 over weeks 0-5 (steeper than EV) -->
+      <polyline points="70,240 345,132" fill="none" stroke="var(--army-dark)" stroke-width="2.5"></polyline>
+      <!-- EV line: 0 to 400,000 over weeks 0-5 -->
+      <polyline points="70,240 345,144" fill="none" stroke="var(--ref-green)" stroke-width="2.5"></polyline>
+      <!-- EAC forecast: dotted from week5 EV/AC point to week10 at 1,125,000 -->
+      <polyline points="345,132 620,-15" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="2,3"></polyline>
+
+      <circle cx="345" cy="120" r="3.5" fill="var(--ref-navy)"></circle>
+      <circle cx="345" cy="132" r="3.5" fill="var(--army-dark)"></circle>
+      <circle cx="345" cy="144" r="3.5" fill="var(--ref-green)"></circle>
+
+      <g font-family="DM Mono, monospace" font-size="11" font-weight="600">
+        <text x="353" y="110" fill="var(--ref-navy)">PV $500k</text>
+        <text x="353" y="145" fill="var(--army-dark)">AC $450k</text>
+        <text x="300" y="165" fill="var(--ref-green)">EV $400k</text>
+        <text x="500" y="20" fill="var(--gold)">EAC $1,125k</text>
+      </g>
+    </svg>
+    <div class="chart-legend">
+      <span><span class="legend-swatch" style="background:var(--ref-navy);"></span>Planned Value (PV)</span>
+      <span><span class="legend-swatch" style="background:var(--army-dark);"></span>Actual Cost (AC)</span>
+      <span><span class="legend-swatch" style="background:var(--ref-green);"></span>Earned Value (EV)</span>
+      <span><span class="legend-swatch" style="background:var(--gold);"></span>Forecast (EAC)</span>
+    </div>
+  </div>
+  <p class="chart-caption">PV is the plan, EV is the value earned, AC is the money spent. The gold dotted line is the forecast &mdash; see Section 5.</p>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: TURN THE NUMBERS INTO ANSWERS                      -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 4</div>
+  <h2 class="section-title">Turn the Numbers Into Answers</h2>
+  <p class="section-body">PV, EV, and AC become useful once they're compared. Four measures do that &mdash; two variances (subtraction) and two indexes (division).</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr><th>Measure</th><th>Formula</th><th>This example</th><th>What it says</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Schedule Variance (SV)</td><td>SV = EV &minus; PV</td><td>&minus;$100,000</td><td>Behind schedule</td></tr>
+        <tr><td>Schedule Performance Index (SPI)</td><td>SPI = EV &divide; PV</td><td>0.80</td><td>80 cents of planned work done per planned dollar</td></tr>
+        <tr><td>Cost Variance (CV)</td><td>CV = EV &minus; AC</td><td>&minus;$50,000</td><td>Over budget</td></tr>
+        <tr><td>Cost Performance Index (CPI)</td><td>CPI = EV &divide; AC</td><td>0.89</td><td>89 cents of value earned per dollar spent</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert-box"><strong>Rule of thumb:</strong> 1.0 means on plan. Above 1.0 is favorable. Below 1.0 is unfavorable.</div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: WHERE WILL WE FINISH                               -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 5</div>
+  <h2 class="section-title">Where Will We Finish?</h2>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Forecast</th><th>Formula</th><th>This example</th></tr></thead>
+      <tbody>
+        <tr><td>EAC &mdash; Estimate at Completion</td><td>EAC = BAC &divide; CPI</td><td>$1,125,000, if today's cost efficiency continues</td></tr>
+        <tr><td>VAC &mdash; Variance at Completion</td><td>VAC = BAC &minus; EAC</td><td>&minus;$125,000</td></tr>
+        <tr><td>ETC &mdash; Estimate to Complete</td><td>ETC = EAC &minus; AC</td><td>$675,000 still to spend</td></tr>
+        <tr><td>TCPI &mdash; To-Complete Performance Index</td><td>TCPI = (BAC &minus; EV) &divide; (BAC &minus; AC)</td><td>1.09</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert-box">To finish on the <strong>original</strong> budget, the team in this example must now earn $1.09 of value per dollar spent for the rest of the project &mdash; against the 89 cents per dollar it has managed so far. TCPI is a gut-check on whether the original budget is still realistic, not just a formula.</div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: READ THE TWO INDEXES TOGETHER                      -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 6</div>
+  <h2 class="section-title">Read SPI and CPI Together</h2>
+  <p class="section-body">Neither index means much alone. Read them as a pair.</p>
+
+  <div class="quad-grid">
+    <div class="quad-cell corner"></div>
+    <div class="quad-cell hdr">SPI below 1.0 (behind)</div>
+    <div class="quad-cell hdr">SPI above 1.0 (ahead)</div>
+
+    <div class="quad-cell rowlabel">CPI below 1.0 (over budget)</div>
+    <div class="quad-cell flag"><strong>Behind and over budget</strong>Find the causes now &mdash; this is the combination that gets escalated.</div>
+    <div class="quad-cell flag"><strong>Ahead, but overspending</strong>Check whether the extra speed is costing more than it's worth.</div>
+
+    <div class="quad-cell rowlabel">CPI above 1.0 (under budget)</div>
+    <div class="quad-cell ok"><strong>Behind, but efficient</strong>Find out what's slowing the work &mdash; a resourcing or sequencing problem, not a cost problem.</div>
+    <div class="quad-cell ok"><strong>Ahead and under budget</strong>Make sure the progress claims actually hold up before celebrating.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: COMMON TRAPS                                       -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 7</div>
+  <h2 class="section-title">Common Traps for New PMs</h2>
+
+  <div class="col-card">
+    <ul>
+      <li><strong>Progress claims need rules.</strong> EV is only as honest as the test for calling work "done" &mdash; agree on completion criteria before the work starts, not while arguing about this month's number.</li>
+      <li><strong>Watch the baseline.</strong> Approved changes update the PMB (see the Scheduling reference); unapproved ones do not. Otherwise the numbers describe a plan nobody actually agreed to.</li>
+      <li><strong>Be careful with SPI near the end.</strong> It drifts toward 1.0 as a project finishes &mdash; even a late one &mdash; because there's less and less planned work left to be "behind" on. Check the actual dates too, not just the index.</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 8: WHERE THIS FITS                                    -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 8</div>
+  <h2 class="section-title">Where This Fits in the PDBP</h2>
+  <p class="section-body">EVM is how PROC3000 &mdash; monthly schedule updates and statusing &mdash; turns into a defensible performance picture, not just an updated bar chart. It runs on the same systems and the same PMB discipline covered in the <a href="Schedule_Reference.html" style="color:var(--gold);">Scheduling reference</a>: statusing happens in Primavera against the current data date, and nothing about EV changes the baseline itself.</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-hdr">Who touches it</div>
+      <ul>
+        <li>PM &mdash; owns the performance picture and the forecast conversation with the sponsor</li>
+        <li>Scheduler &mdash; keeps PV and EV current against the PMB</li>
+        <li>Resource/cost lead &mdash; keeps AC current against actual obligations and expenditures</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-card-hdr">Where it surfaces</div>
+      <ul>
+        <li>Monthly schedule statusing (PROC3000)</li>
+        <li>MP19 and dashboard reporting (see the Scheduling reference, Section 9)</li>
+        <li>Change requests, when EAC shows the current PMB is no longer realistic</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="proc-cf-link-row">
+    <a class="proc-cf-link" href="CaseFile07_PhantomSlip.html"><span>CF07</span> The Phantom Slip &rarr;</a>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 9: CHECK YOURSELF                                     -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 9</div>
+  <h2 class="section-title">Check Yourself</h2>
+
+  <div class="check-box">
+    <ol>
+      <li>A project has EV $300,000, PV $360,000, and AC $330,000. What are its SPI and CPI, and what do they say together?</li>
+      <li>True or false: a CPI of 1.15 means each dollar spent earned $1.15 of planned value.</li>
+      <li>Which of the three inputs (PV, EV, AC) is the most subjective, and how do you protect against that?</li>
+    </ol>
+    <div class="check-answers">
+      <strong>Answers</strong> &mdash; 1. SPI 0.83 and CPI 0.91: behind schedule and over budget. 2. True, and favorable. 3. EV, because it depends on how progress is judged &mdash; protect it with objective completion criteria agreed in advance, not a percent-complete guess.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 10: QUICK REFERENCE                                   -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 10</div>
+  <h2 class="section-title">Quick Reference</h2>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr><th>If you need to know...</th><th>Look at...</th><th>Ask...</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Are we actually on track, or does it just look that way?</td>
+          <td>SPI and CPI together, not percent-complete alone</td>
+          <td>Scheduler: "What's our current SPI and CPI against the PMB?"</td>
+        </tr>
+        <tr>
+          <td>Where will we end up if nothing changes?</td>
+          <td>EAC and VAC</td>
+          <td>DPM or Scheduler: "What's our EAC at today's cost efficiency?"</td>
+        </tr>
+        <tr>
+          <td>Can we still hit the original budget?</td>
+          <td>TCPI, compared with the CPI achieved so far</td>
+          <td>"What CPI would we need for the rest of the project to land on BAC?"</td>
+        </tr>
+        <tr>
+          <td>Why does the schedule look fine but the numbers don't?</td>
+          <td>EV versus milestone status &mdash; see Case File 07, The Phantom Slip</td>
+          <td>"Is this milestone actually earned, or just not yet flagged late?"</td>
+        </tr>
+        <tr>
+          <td>Where can I learn more than this page covers?</td>
+          <td>The Standard for Earned Value Management (PMI, 2019)</td>
+          <td>Your district training office, or HQ PROMIS training resources</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+  function toggleTheme() {
+    var html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('prospect355-theme', html.getAttribute('data-theme')); } catch(e) {}
+  }
+  function cycleFont() {
+    var root = document.documentElement;
+    var current = parseFloat(getComputedStyle(root).getPropertyValue('--font-scale')) || 1;
+    var next = current >= 1.2 ? 0.9 : current + 0.1;
+    root.style.setProperty('--font-scale', next.toFixed(1));
+    try { localStorage.setItem('prospect355-font', next.toFixed(1)); } catch(e) {}
+  }
+  (function() {
+    try {
+      var t = localStorage.getItem('prospect355-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var f = localStorage.getItem('prospect355-font');
+      if (f) document.documentElement.style.setProperty('--font-scale', f);
+    } catch(e) {}
+  })();
+</script>
+</body>
+</html>
