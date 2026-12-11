@@ -196,6 +196,7 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
   <div class="tab" onclick="showTab('prepost')">Pre / Post Test</div>
   <div class="tab" onclick="showTab('passwords')">Passwords</div>
   <div class="tab" onclick="showTab('testresults')">Test Results</div>
+  <div class="tab" onclick="showTab('instructors')">Instructors</div>
   <div class="tab" onclick="showTab('export')">Export &amp; Setup</div>
 </div>
 
@@ -290,6 +291,48 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
   <div id="tab-testresults" style="display:none">
     <div class="section-hdr">TEST RESULTS -- PARALLEL-FORM PRE / POST (20 QUESTIONS)</div>
     <div id="tr-content"><div class="loading">Select a cohort to load data.</div></div>
+  </div>
+
+  <div id="tab-instructors" style="display:none">
+    <div class="section-hdr">FY27 INSTRUCTOR SCHEDULE</div>
+    <div class="export-card" style="margin-bottom:16px;">
+      <p>The national FY27 instructor roster: who is CW/MP/SF certified, and who is assigned to each scheduled session, by date and location. Not cohort-specific -- this list applies across the whole fiscal year.</p>
+    </div>
+    <div class="tr-tabs" style="background:#F4F4F0;">
+      <div class="tr-subtab active" id="instr-t-session" onclick="instrSwitch('session')">By Session</div>
+      <div class="tr-subtab" id="instr-t-instr" onclick="instrSwitch('instr')">By Instructor</div>
+    </div>
+    <div id="instr-content"><div class="loading">Loading&hellip;</div></div>
+
+    <div class="section-hdr" style="margin-top:24px;">ADD AN ENTRY</div>
+    <div class="export-card">
+      <p>Add one row per instructor per session they are assigned to teach. An instructor with no FY27 session yet still needs one row, with the session fields left blank.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+        <div><div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">First Name</div>
+          <input id="instr-first" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:130px;"></div>
+        <div><div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Last Name</div>
+          <input id="instr-last" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:150px;"></div>
+        <div><div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Org</div>
+          <input id="instr-org" placeholder="e.g. HQ" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:80px;"></div>
+        <div style="display:flex;gap:10px;padding-bottom:9px;">
+          <label style="font-size:.8rem;"><input type="checkbox" id="instr-cw"> CW</label>
+          <label style="font-size:.8rem;"><input type="checkbox" id="instr-mp"> MP</label>
+          <label style="font-size:.8rem;"><input type="checkbox" id="instr-sf"> SF</label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px;">
+        <div><div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Session Code</div>
+          <input id="instr-code" placeholder="e.g. 27-05" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:90px;"></div>
+        <div><div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Dates</div>
+          <input id="instr-date" placeholder="e.g. 26-29 Apr 2027" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:150px;"></div>
+        <div><div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Location</div>
+          <input id="instr-loc" placeholder="e.g. Los Angeles, LA" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:160px;"></div>
+        <div><div style="font-size:.7rem;color:var(--gray-dk);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Note</div>
+          <input id="instr-note" placeholder="e.g. PROSPECT 402, Observing" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:170px;"></div>
+        <button class="btn-gold" onclick="addInstructorEntry()">+ Add Entry</button>
+      </div>
+      <div id="instr-err" style="font-size:.78rem;color:var(--red);margin-top:8px;min-height:16px;"></div>
+    </div>
   </div>
 
   <div id="tab-export" style="display:none">
@@ -739,11 +782,12 @@ function renderEmpty() {
 // ── TABS ──────────────────────────────────────────────────────────────────────
 function showTab(name) {
   activeTab = name;
-  const names = ['groups','decisions','kc','prepost','passwords','testresults','export'];
+  const names = ['groups','decisions','kc','prepost','passwords','testresults','instructors','export'];
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
   names.forEach(n=>document.getElementById('tab-'+n).style.display=n===name?'':'none');
   if (name === 'passwords' || name === 'export') { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); }
   else if (name === 'testresults') renderTestResults();
+  else if (name === 'instructors') renderInstructors();
   else if (currentCohort) renderAll();
 }
 
@@ -1493,8 +1537,171 @@ function trMissChart(rows,qs){
   return html;
 }
 
+// ── INSTRUCTOR SCHEDULE (FY27) ─────────────────────────────────────────────────
+const INSTR_SEED = [{"first_name":"Rebecca","last_name":"Albert","org":"HQ","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Joey","last_name":"Behr","org":"SWM","cw":false,"mp":true,"sf":false,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Rebecca","last_name":"Bennett","org":"LRH","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Joshua","last_name":"Biggers","org":"POD","cw":true,"mp":true,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Keli","last_name":"Broadstock","org":"HQ","cw":false,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Christopher","last_name":"Carson","org":"POF","cw":true,"mp":true,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Zachary","last_name":"Cook","org":null,"cw":true,"mp":false,"sf":false,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Keysha","last_name":"Cutts","org":"NAB","cw":false,"mp":true,"sf":true,"session_code":"27-05","session_date":"26-29 Apr 2027","session_location":"Los Angeles, LA","assignment_note":"PROSPECT 402"},{"first_name":"Keysha","last_name":"Cutts","org":"NAB","cw":false,"mp":true,"sf":true,"session_code":"27-07","session_date":"17-20 May 2027","session_location":"Albuquerque NM","assignment_note":"PROSPECT 402"},{"first_name":"Rob","last_name":"Giacomozzi","org":"SWF","cw":false,"mp":true,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Janet","last_name":"Harrington","org":"NAE","cw":true,"mp":false,"sf":false,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Christine","last_name":"Hendzlik","org":"NWK","cw":false,"mp":true,"sf":false,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"James","last_name":"Homann","org":"MVR","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"\"Nicole\"","last_name":"Jackson-Crespo","org":"SPL","cw":false,"mp":true,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Gwen","last_name":"Kelly","org":"ULC","cw":false,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Anastasiya","last_name":"Kononova","org":"HQ","cw":true,"mp":false,"sf":true,"session_code":"27-01","session_date":"1-04 Mar 2026","session_location":"Huntsville, AL","assignment_note":"PROSPECT 402"},{"first_name":"Regine","last_name":"Maier","org":"NWD","cw":true,"mp":true,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Robert","last_name":"Maroney","org":"MVR","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Nikole","last_name":"May","org":"SPK","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Jennifer","last_name":"Moore","org":"POH","cw":false,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Lisa","last_name":"Morgan","org":"LRH","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Amanda","last_name":"Payne","org":"LRH","cw":true,"mp":false,"sf":true,"session_code":"27-01","session_date":"1-04 Mar 2026","session_location":"Huntsville, AL","assignment_note":"PROSPECT 402"},{"first_name":"Richard","last_name":"Resler","org":"HNC","cw":false,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Michael","last_name":"Schuster","org":"NAB","cw":false,"mp":false,"sf":true,"session_code":"27-05","session_date":"26-29 Apr 2027","session_location":"Los Angeles, LA","assignment_note":"PROSPECT 402"},{"first_name":"Michael","last_name":"Schuster","org":"NAB","cw":false,"mp":false,"sf":true,"session_code":"27-06","session_date":"3-6 May 2027","session_location":"Huntsville, AL","assignment_note":"Support"},{"first_name":"Michael","last_name":"Schuster","org":"NAB","cw":false,"mp":false,"sf":true,"session_code":"27-09","session_date":"21-24 Jun 2027","session_location":"Ft. Worth, TX","assignment_note":"PROSPECT 402"},{"first_name":"Damon","last_name":"Slaughter","org":"NWK","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Derrick","last_name":"Smith","org":"MVM","cw":true,"mp":false,"sf":false,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Evan","last_name":"Stewart","org":"MVN","cw":false,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Clayton","last_name":"Tallman","org":"MVP","cw":true,"mp":true,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Leanne","last_name":"Van Tuyl","org":"HQ","cw":true,"mp":false,"sf":true,"session_code":"27-11","session_date":"25-28 Jan 2027","session_location":"St. Louis, MO","assignment_note":"Observing"},{"first_name":"Leanne","last_name":"Van Tuyl","org":"HQ","cw":true,"mp":false,"sf":true,"session_code":"27-01","session_date":"1-04 Mar 2026","session_location":"Huntsville, AL","assignment_note":"PROSPECT 402"},{"first_name":"Leanne","last_name":"Van Tuyl","org":"HQ","cw":true,"mp":false,"sf":true,"session_code":"27-05","session_date":"26-29 Apr 2027","session_location":"Los Angeles, LA","assignment_note":"PROSPECT 402"},{"first_name":"Dan","last_name":"Vogler","org":"LRD","cw":true,"mp":false,"sf":true,"session_code":null,"session_date":null,"session_location":null,"assignment_note":null},{"first_name":"Genny","last_name":"Walters","org":"NWK","cw":true,"mp":true,"sf":true,"session_code":"27-01","session_date":"1-04 Mar 2026","session_location":"Huntsville, AL","assignment_note":"PROSPECT 402"}];
+
+var instrData = null;      // null = not loaded / table missing, [] = empty, [...] = loaded rows
+var instrSubTab = 'session';
+
+async function loadInstructorSchedule() {
+  try {
+    instrData = await sbGet('instructor_schedule', '?select=*&order=last_name.asc,first_name.asc');
+  } catch(e) {
+    instrData = null;
+  }
+}
+
+async function renderInstructors() {
+  const container = document.getElementById('instr-content');
+  container.innerHTML = '<div class="loading">Loading&hellip;</div>';
+  await loadInstructorSchedule();
+
+  if (instrData === null) {
+    container.innerHTML = '<p style="font-size:.85rem;color:var(--red);">Could not load the instructor schedule. The instructor_schedule table may not exist yet -- run the setup SQL first.</p>';
+    return;
+  }
+  if (!instrData.length) {
+    container.innerHTML = '<p style="font-size:.85rem;color:var(--gray-dk);margin-bottom:12px;">No instructor schedule entries yet.</p>'
+      + '<button class="btn-navy" onclick="importInstructorRoster()">Import FY27 Roster (' + INSTR_SEED.length + ' entries)</button>'
+      + '<div id="instr-import-err" style="font-size:.78rem;color:var(--red);margin-top:8px;"></div>';
+    return;
+  }
+
+  container.innerHTML = instrSubTab === 'session' ? buildInstrBySession(instrData) : buildInstrByInstructor(instrData);
+}
+
+function instrSwitch(which) {
+  instrSubTab = which;
+  document.getElementById('instr-t-session').classList.toggle('active', which==='session');
+  document.getElementById('instr-t-instr').classList.toggle('active', which==='instr');
+  if (instrData && instrData.length) {
+    document.getElementById('instr-content').innerHTML = which==='session' ? buildInstrBySession(instrData) : buildInstrByInstructor(instrData);
+  }
+}
+
+function buildInstrBySession(rows) {
+  var bySession = {};
+  var order = [];
+  rows.forEach(function(r){
+    if (!r.session_code) return;
+    if (!bySession[r.session_code]) { bySession[r.session_code] = { date:r.session_date, loc:r.session_location, people: [] }; order.push(r.session_code); }
+    bySession[r.session_code].people.push(r);
+  });
+  order.sort();
+  var html = '<table class="pw-table"><thead><tr><th>Session</th><th>Dates</th><th>Location</th><th style="text-align:left">Instructors Assigned</th></tr></thead><tbody>';
+  order.forEach(function(code){
+    var s = bySession[code];
+    var names = s.people.map(function(r){
+      return '<div style="margin-bottom:4px;">'+trEsc(r.first_name+' '+r.last_name)+' <span style="color:var(--gray-dk);font-size:.78rem;">('+trEsc(r.org||'unassigned org')+')</span>'
+        + (r.assignment_note ? ' <span class="tr-tag" style="background:#EEE;color:var(--gray-dk);border-radius:2px;padding:1px 5px;font-size:.68rem;">'+trEsc(r.assignment_note)+'</span>' : '')
+        + ' <button class="btn-sm btn-deact" style="margin-left:6px;" onclick="deleteInstructorEntry('+r.id+')">Remove</button>'
+        + '</div>';
+    }).join('');
+    html += '<tr><td style="font-weight:700;color:var(--navy);font-family:Cambria,serif;">'+trEsc(code)+'</td><td>'+trEsc(s.date||'')+'</td><td>'+trEsc(s.loc||'')+'</td><td style="text-align:left;">'+names+'</td></tr>';
+  });
+  html += '</tbody></table>';
+  var unassigned = rows.filter(function(r){return !r.session_code;});
+  if (unassigned.length) {
+    html += '<div class="section-hdr" style="margin-top:20px;">NOT YET ASSIGNED TO A SESSION</div>';
+    html += unassigned.map(function(r){
+      return '<div class="export-card" style="padding:8px 14px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">'
+        + '<span>'+trEsc(r.first_name+' '+r.last_name)+' <span style="color:var(--gray-dk);font-size:.8rem;">('+trEsc(r.org||'unassigned org')+')</span></span>'
+        + '<button class="btn-sm btn-deact" onclick="deleteInstructorEntry('+r.id+')">Remove</button></div>';
+    }).join('');
+  }
+  return html;
+}
+
+function buildInstrByInstructor(rows) {
+  var byPerson = {};
+  var order = [];
+  rows.forEach(function(r){
+    var key = r.last_name+'|'+r.first_name;
+    if (!byPerson[key]) { byPerson[key] = { first:r.first_name, last:r.last_name, org:r.org, cw:r.cw, mp:r.mp, sf:r.sf, rows: [] }; order.push(key); }
+    byPerson[key].rows.push(r);
+  });
+  order.sort();
+  var certMark = function(flag){ return flag ? '<span style="color:var(--green);font-weight:700;">&#10003;</span>' : '<span style="color:var(--gray-dk);">&#8212;</span>'; };
+  var html = '<table class="pw-table"><thead><tr><th style="text-align:left">Name</th><th>Org</th><th>CW</th><th>MP</th><th>SF</th><th style="text-align:left">FY27 Sessions</th></tr></thead><tbody>';
+  order.forEach(function(key){
+    var p = byPerson[key];
+    var assigned = p.rows.filter(function(r){return r.session_code;});
+    var sessionsHtml;
+    if (!assigned.length) {
+      sessionsHtml = '<span style="color:var(--gray-dk);font-style:italic;">No FY27 session assigned yet.</span> <button class="btn-sm btn-deact" onclick="deleteInstructorEntry('+p.rows[0].id+')">Remove</button>';
+    } else {
+      sessionsHtml = assigned.map(function(r){
+        return '<div style="margin-bottom:4px;">'+trEsc(r.session_date)+' &middot; '+trEsc(r.session_location)
+          + (r.assignment_note ? ' <span class="tr-tag" style="background:#EEE;color:var(--gray-dk);border-radius:2px;padding:1px 5px;font-size:.68rem;">'+trEsc(r.assignment_note)+'</span>' : '')
+          + ' <button class="btn-sm btn-deact" style="margin-left:6px;" onclick="deleteInstructorEntry('+r.id+')">Remove</button></div>';
+      }).join('');
+    }
+    html += '<tr><td style="text-align:left;">'+trEsc(p.first+' '+p.last)+'</td><td>'+trEsc(p.org||'unassigned')+'</td>'
+      + '<td>'+certMark(p.cw)+'</td><td>'+certMark(p.mp)+'</td><td>'+certMark(p.sf)+'</td>'
+      + '<td style="text-align:left;">'+sessionsHtml+'</td></tr>';
+  });
+  html += '</tbody></table>';
+  return html;
+}
+
+async function addInstructorEntry() {
+  const errEl = document.getElementById('instr-err');
+  errEl.textContent = '';
+  const first = document.getElementById('instr-first').value.trim();
+  const last  = document.getElementById('instr-last').value.trim();
+  if (!first || !last) { errEl.textContent = 'First and last name are required.'; return; }
+  const org  = document.getElementById('instr-org').value.trim() || null;
+  const cw   = document.getElementById('instr-cw').checked;
+  const mp   = document.getElementById('instr-mp').checked;
+  const sf   = document.getElementById('instr-sf').checked;
+  const code = document.getElementById('instr-code').value.trim() || null;
+  const date = document.getElementById('instr-date').value.trim() || null;
+  const loc  = document.getElementById('instr-loc').value.trim() || null;
+  const note = document.getElementById('instr-note').value.trim() || null;
+  try {
+    await sbPost('instructor_schedule', { first_name:first, last_name:last, org:org, cw:cw, mp:mp, sf:sf, session_code:code, session_date:date, session_location:loc, assignment_note:note });
+    ['instr-first','instr-last','instr-org','instr-code','instr-date','instr-loc','instr-note'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('instr-cw').checked=false;
+    document.getElementById('instr-mp').checked=false;
+    document.getElementById('instr-sf').checked=false;
+    await renderInstructors();
+  } catch(e) {
+    errEl.textContent = 'Could not save entry: ' + e.message;
+  }
+}
+
+async function deleteInstructorEntry(id) {
+  if (!confirm('Remove this entry?')) return;
+  try {
+    await fetch(`${SB_URL}/rest/v1/instructor_schedule?id=eq.${id}`, {
+      method: 'DELETE',
+      headers: { 'apikey': SB_KEY, 'Authorization': `Bearer ${SB_KEY}` }
+    });
+    await renderInstructors();
+  } catch(e) {
+    alert('Could not remove: ' + e.message);
+  }
+}
+
+async function importInstructorRoster() {
+  const errEl = document.getElementById('instr-import-err');
+  try {
+    await sbPost('instructor_schedule', INSTR_SEED);
+    await renderInstructors();
+  } catch(e) {
+    if (errEl) errEl.textContent = 'Import failed: ' + e.message;
+  }
+}
+
 // ── BOOT ──────────────────────────────────────────────────────────────────────
 init().then(() => { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); }).catch(() => { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); });
+
+// Deep link support, e.g. PM_CourseTracker.html#instructors
+(function(){
+  var hash = (location.hash || '').replace('#','');
+  var valid = ['groups','decisions','kc','prepost','passwords','testresults','instructors','export'];
+  if (hash && valid.indexOf(hash) !== -1) showTab(hash);
+})();
 </script>
 <script src="group-slides.js"></script>
 </body>
