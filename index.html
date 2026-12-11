@@ -69,6 +69,8 @@ body.light-mode .font-toggle{color:#5A4010;border-color:#5A4010;}
 .ref-link-card:hover{border-color:var(--border-strong);}
 .ref-link-title{font-family:'DM Serif Display',serif;font-size:0.9375rem;color:var(--white);margin-bottom:3px;}
 .ref-link-meta{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:.1em;color:var(--gold-dim);text-transform:uppercase;}
+.ref-link-card.locked-card{opacity:.45;cursor:not-allowed;pointer-events:none;}
+.ref-link-card.locked-card .ref-link-meta{color:var(--white-dim);}
 
 </style>
 </head>
@@ -132,9 +134,9 @@ body.light-mode .font-toggle{color:#5A4010;border-color:#5A4010;}
       <div class="ref-link-title">Post-Test</div>
       <div class="ref-link-meta">End of Course &middot; Instructor Password Required</div>
     </a>
-    <a class="ref-link-card" href="https://forms.osi.apps.mil/r/QrTNLb6Fvr" target="_blank" rel="noopener noreferrer" style="border-color:var(--gold);background:rgba(200,168,75,.06);">
+    <a class="ref-link-card" id="eocq-link" href="https://forms.osi.apps.mil/r/QrTNLb6Fvr" target="_blank" rel="noopener noreferrer" style="border-color:var(--gold);background:rgba(200,168,75,.06);">
       <div class="ref-link-title">End-of-Course Questionnaire</div>
-      <div class="ref-link-meta">Official FY27 Form &middot; Anonymous &middot; Opens in a New Tab</div>
+      <div class="ref-link-meta" id="eocq-meta">Official FY27 Form &middot; Anonymous &middot; Opens in a New Tab</div>
     </a>
     <a class="ref-link-card" href="IG.html" style="border-color:#2C3E6B;background:rgba(44,62,107,.08);">
       <div class="ref-link-title" style="color:#2C3E6B;">Instructor View</div>
@@ -349,6 +351,22 @@ function toggleFontSize(){
   }
 })();
 
+// Lock the EOCQ link until this browser has finished the Post-Test.
+// Best-effort, per-browser, same limitation as the case file progress above.
+(function(){
+  var done = false;
+  try{ done = localStorage.getItem('pm-posttest-complete') === '1'; }catch(e){}
+  if(done) return;
+  var card = document.getElementById('eocq-link');
+  var meta = document.getElementById('eocq-meta');
+  if(!card) return;
+  card.removeAttribute('href');
+  card.removeAttribute('target');
+  card.removeAttribute('rel');
+  card.classList.add('locked-card');
+  if(meta) meta.textContent = 'Locked \u00b7 Available After You Finish the Post-Test';
+})();
+
 function showResetConfirm(){
   document.getElementById('reset-all-btn').style.display='none';
   document.getElementById('reset-all-confirm').style.display='inline';
@@ -361,7 +379,7 @@ function resetAllProgress(){
   var keys=['casefile01_v1','casefile02_v1','casefile03_v1','casefile04_v1',
             'casefile05_v1','casefile06_v1','casefile07_v1','casefile08_v1',
             'casefile09_v1','casefile10_v1','casefile11_v1','casefile12_v1',
-            'casefile13_v1','pm-learner-profile'];
+            'casefile13_v1','pm-learner-profile','pm-posttest-complete'];
   keys.forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
   location.reload();
 }

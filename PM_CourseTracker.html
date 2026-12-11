@@ -196,7 +196,6 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
   <div class="tab" onclick="showTab('prepost')">Pre / Post Test</div>
   <div class="tab" onclick="showTab('passwords')">Passwords</div>
   <div class="tab" onclick="showTab('testresults')">Test Results</div>
-  <div class="tab" onclick="showTab('eocq')">EOCQ (Legacy)</div>
   <div class="tab" onclick="showTab('export')">Export &amp; Setup</div>
 </div>
 
@@ -272,7 +271,6 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
           <select id="pw-type" style="border:1px solid #DDD;padding:7px 10px;font-size:.85rem;border-radius:3px;width:110px;background:#fff;">
             <option value="pre">Pre-Test</option>
             <option value="post">Post-Test</option>
-            <option value="eocq">EOCQ (legacy)</option>
           </select>
         </div>
         <div>
@@ -292,14 +290,6 @@ body{background:var(--bg);font-family:Calibri,sans-serif;color:var(--dark);min-h
   <div id="tab-testresults" style="display:none">
     <div class="section-hdr">TEST RESULTS -- PARALLEL-FORM PRE / POST (20 QUESTIONS)</div>
     <div id="tr-content"><div class="loading">Select a cohort to load data.</div></div>
-  </div>
-
-  <div id="tab-eocq" style="display:none">
-    <div class="section-hdr">END-OF-COURSE QUESTIONNAIRE (LEGACY ARCHIVE)</div>
-    <div class="export-card" style="margin-bottom:16px;">
-      <p><strong>This pipeline is retired.</strong> Course feedback now runs through the official Training Center FY27 EOCQ form, not this site. Data below is a read-only archive of cohorts who used the in-house questionnaire before the switch -- nothing new will land here. Live results for current cohorts are viewed directly in the official form's instructor/results page (ask Leanne or Brenda for that link).</p>
-    </div>
-    <div id="eocq-content"><div class="loading">Select a cohort to load data.</div></div>
   </div>
 
   <div id="tab-export" style="display:none">
@@ -749,12 +739,11 @@ function renderEmpty() {
 // ── TABS ──────────────────────────────────────────────────────────────────────
 function showTab(name) {
   activeTab = name;
-  const names = ['groups','decisions','kc','prepost','passwords','testresults','eocq','export'];
+  const names = ['groups','decisions','kc','prepost','passwords','testresults','export'];
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
   names.forEach(n=>document.getElementById('tab-'+n).style.display=n===name?'':'none');
   if (name === 'passwords' || name === 'export') { loadCohortPasswords(); loadPwCohortSelect(); loadPwFilterSelect(); }
   else if (name === 'testresults') renderTestResults();
-  else if (name === 'eocq') renderEocqResults();
   else if (currentCohort) renderAll();
 }
 
@@ -1013,7 +1002,7 @@ function updatePwPreview() {
 
 // Cohort dropdown for the password form: list real cohorts, oldest-dated-class first.
 // USACE2700 is Leanne's own test cohort. It is included here (not hidden) since it is
-// actively used to test new features -- e.g. the EOCQ and Post-Test passwords below.
+// actively used to test new features -- e.g. the Pre-Test and Post-Test passwords below.
 const PW_HIDDEN_COHORTS = [];
 const MON = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
 function pwStartOf(c) {
@@ -1088,7 +1077,7 @@ function renderPwTable() {
   const filterEl = document.getElementById('pw-filter');
   const filter = filterEl ? filterEl.value : '';
   if (!filter) {
-    el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">Select a cohort above to see its pre-test, post-test, and EOCQ passwords.</p>';
+    el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">Select a cohort above to see its pre-test and post-test passwords.</p>';
     return;
   }
   const rows = filter === '__ALL__' ? PW_ROWS : PW_ROWS.filter(r => String(r.cohort_code).toUpperCase() === filter);
@@ -1096,8 +1085,8 @@ function renderPwTable() {
     el.innerHTML = '<p style="font-size:.8rem;color:var(--gray-dk);">No passwords set yet for this cohort. Add one below.</p>';
     return;
   }
-  // Within one cohort: PRE before POST before EOCQ, active before inactive, most recent first within each.
-  const PW_TYPE_ORDER = { pre: 0, post: 1, eocq: 2 };
+  // Within one cohort: PRE before POST, active before inactive, most recent first within each.
+  const PW_TYPE_ORDER = { pre: 0, post: 1 };
   if (filter !== '__ALL__') {
     rows.sort((a, b) => {
       if (a.test_type !== b.test_type) return (PW_TYPE_ORDER[a.test_type] ?? 9) - (PW_TYPE_ORDER[b.test_type] ?? 9);
@@ -1114,8 +1103,6 @@ function renderPwTable() {
     const created = r.created_at ? r.created_at.slice(0,10) : '';
     const testLabel = r.test_type === 'post'
       ? '<span style="color:#5A4010;font-size:.75rem;font-weight:700;">POST</span>'
-      : r.test_type === 'eocq'
-      ? '<span style="color:#2C3E6B;font-size:.75rem;font-weight:700;">EOCQ</span>'
       : '<span style="color:#1A4A10;font-size:.75rem;font-weight:700;">PRE</span>';
     html += `<tr class="${inactive?'inactive':''}">
       ${filter === '__ALL__' ? `<td style="font-weight:700;font-family:Cambria,serif;letter-spacing:.06em;">${r.cohort_code}</td>` : ''}
@@ -1228,101 +1215,6 @@ async function loadTestResults() {
   } catch(e) {
     trData = [];
   }
-}
-
-// ── EOCQ (END-OF-COURSE QUESTIONNAIRE) ────────────────────────────────────────
-const EOCQ_LIKERT = [
-  {field:'q02',label:'Instructor(s) encouraged my input and questions'},
-  {field:'q03',label:'Positive interactions between instructor(s) and students'},
-  {field:'q04',label:'Instructor(s) related the course content to my job'},
-  {field:'q05',label:'Instructor(s) encouraged critical thinking / advanced concepts'},
-  {field:'q06',label:'I had meaningful interactions with the instructor(s)'},
-  {field:'q07',label:'Learning objectives were easy to understand'},
-  {field:'q08',label:'Course materials enabled me to meet the learning objectives'},
-  {field:'q09',label:'Recent developments in the field were discussed/presented'},
-  {field:'q10',label:'I will be able to improve my work because of this course'},
-  {field:'q11',label:'Course activities kept me engaged'},
-  {field:'q12',label:'I had meaningful interactions with fellow students'},
-  {field:'q13',label:'Assessments allowed me to demonstrate what I had learned'},
-  {field:'q14',label:'Assessments were based on job related scenarios/practices'},
-  {field:'q15',label:'Assessment questions were easy to understand'},
-  {field:'q16',label:'Adequate time was allowed for assessments'},
-  {field:'q17',label:'I was able to get help/support for course technologies'},
-  {field:'q18',label:'I was able to easily find online course materials'},
-  {field:'q19',label:'The overall course design was made clear at the start'},
-  {field:'q20',label:'Course technologies facilitated my interactions with others/materials'}
-];
-
-var eocqData = [];
-
-async function loadEocqResults() {
-  if (!currentCohort) return;
-  try {
-    eocqData = await sbGet('eocq_responses',
-      `?cohort_code=eq.${encodeURIComponent(currentCohort)}&select=*&order=submitted_at.desc&limit=500`);
-  } catch(e) {
-    eocqData = [];
-  }
-}
-
-async function renderEocqResults() {
-  const container = document.getElementById('eocq-content');
-  if (!currentCohort) {
-    container.innerHTML = '<div class="loading">Select a cohort to load data.</div>';
-    return;
-  }
-  container.innerHTML = '<div class="loading">Loading questionnaire results&hellip;</div>';
-  await loadEocqResults();
-
-  if (!eocqData.length) {
-    container.innerHTML = '<p style="font-size:.85rem;color:var(--gray-dk);">No end-of-course questionnaire responses yet for this cohort.</p>';
-    return;
-  }
-
-  function avg(field) {
-    const vals = eocqData.map(r=>r[field]).filter(v=>v!=null);
-    return vals.length ? vals.reduce((s,v)=>s+v,0)/vals.length : null;
-  }
-  const itemAvgs = EOCQ_LIKERT.map(item => ({...item, avg: avg(item.field)}));
-  const overallVals = itemAvgs.filter(i=>i.avg!=null).map(i=>i.avg);
-  const overallAvg = overallVals.length ? overallVals.reduce((s,v)=>s+v,0)/overallVals.length : null;
-
-  var html = '<div class="tr-stat-row" style="grid-template-columns:repeat(3,1fr);">'
-    + '<div class="scard"><div class="val">'+eocqData.length+'</div><div class="lbl">Responses</div></div>'
-    + '<div class="scard"><div class="val">'+(overallAvg!==null?overallAvg.toFixed(2):'--')+'</div><div class="lbl">Overall Avg (1&ndash;5)</div></div>'
-    + '<div class="scard"><div class="val">19</div><div class="lbl">Scale Questions</div><div class="sub">1=strongly disagree &middot; 5=strongly agree</div></div>'
-    + '</div>';
-
-  html += '<table class="pw-table" style="margin-bottom:24px;"><thead><tr><th>Question</th><th style="text-align:center;">Avg</th><th style="text-align:center;">n</th></tr></thead><tbody>';
-  itemAvgs.forEach(item => {
-    const n = eocqData.filter(r=>r[item.field]!=null).length;
-    const barPct = item.avg!=null ? Math.round((item.avg-1)/4*100) : 0;
-    html += '<tr><td>'+item.label+'<div style="background:#EEE;height:5px;border-radius:3px;margin-top:5px;max-width:220px;"><div style="background:var(--gold);height:5px;border-radius:3px;width:'+barPct+'%;"></div></div></td>'
-      + '<td style="text-align:center;font-weight:700;color:var(--navy);">'+(item.avg!=null?item.avg.toFixed(2):'--')+'</td>'
-      + '<td style="text-align:center;color:var(--gray-dk);">'+n+'</td></tr>';
-  });
-  html += '</tbody></table>';
-
-  function escapeHtml(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
-
-  html += '<div class="section-hdr" style="margin-top:4px;">WHAT COULD WE IMPROVE?</div>';
-  html += '<div style="margin-bottom:20px;">' + eocqData.map(r =>
-    '<div class="export-card" style="padding:12px 16px;margin-bottom:8px;"><p style="margin:0;font-size:.85rem;color:var(--dark);">'+escapeHtml(r.improve_suggestion)+'</p></div>'
-  ).join('') + '</div>';
-
-  html += '<div class="section-hdr">WHAT WAS DONE WELL?</div>';
-  html += '<div style="margin-bottom:20px;">' + eocqData.map(r =>
-    '<div class="export-card" style="padding:12px 16px;margin-bottom:8px;"><p style="margin:0;font-size:.85rem;color:var(--dark);">'+escapeHtml(r.liked_most)+'</p></div>'
-  ).join('') + '</div>';
-
-  html += '<div class="section-hdr">RESPONDENT DEMOGRAPHICS</div>';
-  html += '<table class="pw-table"><thead><tr><th>Career Program &amp; Series</th><th>Position Title</th><th>Pay Schedule</th><th>Level</th><th>Years at Level</th></tr></thead><tbody>';
-  eocqData.forEach(r => {
-    html += '<tr><td>'+escapeHtml(r.career_program_series)+'</td><td>'+escapeHtml(r.position_title)+'</td><td>'+escapeHtml(r.pay_schedule)+'</td><td>'+escapeHtml(r.pay_level)+'</td><td>'+escapeHtml(r.years_at_level)+'</td></tr>';
-  });
-  html += '</tbody></table>';
-
-  container.innerHTML = html;
 }
 
 async function renderTestResults() {

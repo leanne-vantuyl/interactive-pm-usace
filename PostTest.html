@@ -403,6 +403,7 @@ function goBack(){if(currentQ>0){currentQ--;saveProgress();renderQuestion();}}
 
 function submitTest(){
   clearProgress();
+  try{localStorage.setItem('pm-posttest-complete','1');}catch(e){}
   document.getElementById('test-screen').style.display='none';
   document.getElementById('complete-screen').style.display='block';
 
