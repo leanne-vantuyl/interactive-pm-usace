@@ -422,7 +422,7 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 <h1 class="title-main">The PM&#39;s Toolbelt</h1>
 <p class="lede">Everything a USACE PM reaches for, organized into folders: the PDBP lifecycle, the real systems PMs use day to day, the planning documents a PDT builds, worksheets for roles, meetings, risk, and closeout, and the people-side tools for strengths, conflict, and feedback. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
 <nav class="tb-grid" aria-label="Toolbelt folders">
-<a class="tb-tile" href="#ai-pm" onclick="openFolder('ai-pm');return false;"><span class="tb-tile-icon" aria-hidden="true">&#129302;</span><span class="tb-tile-title">AI for Project Managers</span><span class="tb-tile-count">1 item</span></a>
+<a class="tb-tile" href="#ai-pm" onclick="openFolder('ai-pm');return false;"><span class="tb-tile-icon" aria-hidden="true">&#129302;</span><span class="tb-tile-title">AI for Project Managers</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#cliftonstrengths" onclick="openFolder('cliftonstrengths');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9733;</span><span class="tb-tile-title">CliftonStrengths</span><span class="tb-tile-count">11 items</span></a>
 <a class="tb-tile" href="#closeout" onclick="openFolder('closeout');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10004;</span><span class="tb-tile-title">Closeout &amp; Lessons Learned</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#communication" onclick="openFolder('communication');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9993;</span><span class="tb-tile-title">Communication</span><span class="tb-tile-count">5 items</span></a>
@@ -443,7 +443,7 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 <a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">4 items</span></a></nav>
 <div class="tb-backbar" id="tb-backbar"><button type="button" class="tb-link-btn" onclick="showAllFolders()">&larr; All Toolbelt folders</button><span class="tb-backbar-nav"><button type="button" class="tb-link-btn" id="tb-prev" onclick="stepFolder(-1)"></button><button type="button" class="tb-link-btn" id="tb-next" onclick="stepFolder(1)"></button></span></div>
 <details class="tb-folder" id="ai-pm">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#129302;</span><span class="tb-folder-text"><span class="tb-folder-title">AI for Project Managers</span><span class="tb-folder-desc">Using an AI assistant for planning, drafting, and analysis, and the guardrails for doing it safely in a government role</span></span><span class="tb-count">1 item</span></summary>
+<summary><span class="tb-folder-icon" aria-hidden="true">&#129302;</span><span class="tb-folder-text"><span class="tb-folder-title">AI for Project Managers</span><span class="tb-folder-desc">Using an AI assistant for planning, drafting, and analysis, and the guardrails for doing it safely in a government role</span></span><span class="tb-count">4 items</span></summary>
 <div class="tb-folder-body">
 <div class="tb-context">
 <p><strong>An AI assistant is a tool, not a teammate, and it does not change who is accountable for the work.</strong> Used well, it can take a blank page off the table: a first-pass schedule, a rough draft, a summary of a long document, a second opinion on a hard call. Used carelessly, it can leak information that should never leave the building, or hand a sponsor confident-sounding numbers that are simply wrong.</p>
@@ -472,6 +472,56 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 <div class="tb-box"><span class="tb-box-num">8</span><div class="tb-box-body"><div class="tb-box-h">Reclaim Your Time</div><p>Prioritize a long to-do list, summarize a long document, or turn scattered notes into clear action items.</p></div></div>
 </div>
 <div class="tb-say"><strong>Reminder:</strong> validate first, trust second. Fact-check what an AI assistant gives you before you act on it or pass it along.</div>
+</div>
+</details>
+<details class="proc-card" id="ai-prompting">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">Writing a Good Prompt for PM Work</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Four-Part Prompt</p>
+<p class="proc-card-desc">A vague prompt gets a generic answer. A specific one gets something you can actually use. Four things turn a weak prompt into a strong one:</p>
+<ol class="tb-steps">
+<li><strong>Context.</strong> What does it need to know about the project, the audience, or the situation to help for real, not in the abstract?</li>
+<li><strong>Task.</strong> The exact thing you want done, stated as an instruction, not a topic.</li>
+<li><strong>Format.</strong> How you want the output shaped: a table, a 5-bullet summary, a memo, a specific length.</li>
+<li><strong>Constraints.</strong> What to leave out, what tone to use, and what must never go in, including anything CUI, PII, procurement-sensitive, or pre-decisional.</li>
+</ol>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Weak</div><p>&ldquo;Summarize this report.&rdquo;</p></div>
+<div class="tb-box"><div class="tb-box-h">Strong</div><p>&ldquo;Summarize this status report for a district commander in 5 bullet points: schedule status, cost status, top risk, and one decision we need from them. Flag anything that changed since last month.&rdquo;</p></div>
+</div>
+<div class="tb-two" style="margin-top:10px;">
+<div class="tb-box"><div class="tb-box-h">Weak</div><p>&ldquo;Write me a risk.&rdquo;</p></div>
+<div class="tb-box"><div class="tb-box-h">Strong</div><p>&ldquo;Based on these meeting notes, draft one risk register entry: risk statement, probability (H/M/L), impact (H/M/L), and one mitigation action, in the format of our standard risk register template.&rdquo;</p></div>
+</div>
+</div>
+</details>
+<details class="proc-card" id="ai-verify-checklist">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">A Verification Checklist Before You Send It</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Pre-Send Checklist</p>
+<p class="proc-card-desc">The &ldquo;validate first, trust second&rdquo; reminder only works if it is something you can actually run through. Before anything an AI assistant helped produce leaves your hands, ask:</p>
+<ol class="tb-steps">
+<li>Has every number been checked against its source document, not just against itself for internal consistency?</li>
+<li>Does every name, date, citation, or regulation reference actually exist, and does it say what it is credited with saying?</li>
+<li>Is there anything CUI, PII, procurement-sensitive, or pre-decisional in the input or the output that should never have been there?</li>
+<li>Is the tone and level of detail right for the person actually receiving it?</li>
+<li>Would you be comfortable explaining and defending this, in a meeting, as your own work?</li>
+</ol>
+<p class="proc-card-desc" style="margin-top:4px;">If the answer to any of these is no, or you are not sure, that is the fix before you send it, not after.</p>
+</div>
+</details>
+<details class="proc-card" id="ai-human-led">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">Tasks to Keep Human-Led</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Where AI Stops and the PM Starts</p>
+<p class="proc-card-desc">The eight use cases above are genuinely useful. These are not use cases, no matter how good the output looks:</p>
+<ul>
+<li><strong>Source selection and procurement-sensitive material.</strong> Before award, nothing about an evaluation goes through an AI tool.</li>
+<li><strong>Personnel actions.</strong> Performance narratives, disciplinary matters, and anything EEO-related stay with the PM, the supervisor, and HR.</li>
+<li><strong>Pre-decisional budget or program positions.</strong> Numbers and positions that have not been cleared to leave the building do not go into a tool that is not approved to receive them.</li>
+<li><strong>Final numbers in a contract action or legal document.</strong> A PM verifies these personally, every time, no matter who or what drafted the first pass.</li>
+<li><strong>A judgment call that is yours to own.</strong> A recommendation to a sponsor, a risk acceptance decision, a call on conflicting stakeholder needs: &ldquo;the AI said so&rdquo; is not an acceptable answer for any of these.</li>
+</ul>
 </div>
 </details>
 </div>
