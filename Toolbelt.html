@@ -346,7 +346,9 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 .tb-box-h{font-family:'DM Mono',monospace;font-size:0.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
 .tb-box ul{margin:0 0 0 16px;padding:0;line-height:1.6;font-size:0.875rem;}
 .tb-say{border-left:3px solid var(--gold);padding:8px 14px;margin:8px 0;font-style:italic;line-height:1.6;}
-.tb-six{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0;}
+.tb-six{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0;}
+@media(max-width:700px){.tb-six{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.tb-six{grid-template-columns:1fr;}}
 .tb-six .tb-box{display:flex;flex-direction:column;gap:6px;}
 .tb-six .tb-box-icon{font-size:1.125rem;color:var(--gold);}
 .tb-six .tb-box-h{margin-bottom:0;}
