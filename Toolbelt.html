@@ -353,6 +353,17 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 .tb-six .tb-box-icon{font-size:1.125rem;color:var(--gold);}
 .tb-six .tb-box-h{margin-bottom:0;}
 .tb-six .tb-box p{margin:0;line-height:1.6;font-size:0.8125rem;color:var(--white-dim);}
+.tb-eight{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0;}
+@media(max-width:620px){.tb-eight{grid-template-columns:1fr;}}
+.tb-eight .tb-box{display:flex;gap:12px;align-items:flex-start;}
+.tb-eight .tb-box-num{flex-shrink:0;width:26px;height:26px;border:1px solid var(--gold);color:var(--gold);font-family:'DM Mono',monospace;font-size:0.8125rem;display:flex;align-items:center;justify-content:center;}
+.tb-eight .tb-box-body{display:flex;flex-direction:column;gap:4px;}
+.tb-eight .tb-box-h{margin-bottom:0;}
+.tb-eight .tb-box p{margin:0;line-height:1.6;font-size:0.8125rem;color:var(--white-dim);}
+.tb-caution{border:1px solid var(--gold);background:rgba(200,168,75,.06);padding:12px 16px;margin:10px 0;}
+body.light-mode .tb-caution{background:#F4F0E4;}
+.tb-caution p{margin:0 0 6px;line-height:1.6;font-size:0.8125rem;}
+.tb-caution p:last-child{margin-bottom:0;}
 .pi-grid{display:grid;grid-template-columns:24px repeat(5,minmax(44px,64px));gap:4px;margin:10px 0 2px;font-family:'DM Mono',monospace;font-size:0.8125rem;text-align:center;}
 .pi-grid div{padding:12px 0;}
 .pi-grid .pi-ax{padding:12px 0;align-self:center;}
@@ -411,6 +422,7 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 <h1 class="title-main">The PM&#39;s Toolbelt</h1>
 <p class="lede">Everything a USACE PM reaches for, organized into folders: the PDBP lifecycle, the real systems PMs use day to day, the planning documents a PDT builds, worksheets for roles, meetings, risk, and closeout, and the people-side tools for strengths, conflict, and feedback. Where a tool appears in a case file, the card links to the moment a PM is shown using it.</p>
 <nav class="tb-grid" aria-label="Toolbelt folders">
+<a class="tb-tile" href="#ai-pm" onclick="openFolder('ai-pm');return false;"><span class="tb-tile-icon" aria-hidden="true">&#129302;</span><span class="tb-tile-title">AI for Project Managers</span><span class="tb-tile-count">1 item</span></a>
 <a class="tb-tile" href="#cliftonstrengths" onclick="openFolder('cliftonstrengths');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9733;</span><span class="tb-tile-title">CliftonStrengths</span><span class="tb-tile-count">11 items</span></a>
 <a class="tb-tile" href="#closeout" onclick="openFolder('closeout');return false;"><span class="tb-tile-icon" aria-hidden="true">&#10004;</span><span class="tb-tile-title">Closeout &amp; Lessons Learned</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#communication" onclick="openFolder('communication');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9993;</span><span class="tb-tile-title">Communication</span><span class="tb-tile-count">5 items</span></a>
@@ -430,6 +442,39 @@ body.light-mode .ws-calc.ok{color:#2E6B2E}body.light-mode .ws-calc.mid{color:#7A
 <a class="tb-tile" href="#teaming" onclick="openFolder('teaming');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8635;</span><span class="tb-tile-title">Team Development</span><span class="tb-tile-count">2 items</span></a>
 <a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">4 items</span></a></nav>
 <div class="tb-backbar" id="tb-backbar"><button type="button" class="tb-link-btn" onclick="showAllFolders()">&larr; All Toolbelt folders</button><span class="tb-backbar-nav"><button type="button" class="tb-link-btn" id="tb-prev" onclick="stepFolder(-1)"></button><button type="button" class="tb-link-btn" id="tb-next" onclick="stepFolder(1)"></button></span></div>
+<details class="tb-folder" id="ai-pm">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#129302;</span><span class="tb-folder-text"><span class="tb-folder-title">AI for Project Managers</span><span class="tb-folder-desc">Using an AI assistant for planning, drafting, and analysis, and the guardrails for doing it safely in a government role</span></span><span class="tb-count">1 item</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context">
+<p><strong>An AI assistant is a tool, not a teammate, and it does not change who is accountable for the work.</strong> Used well, it can take a blank page off the table: a first-pass schedule, a rough draft, a summary of a long document, a second opinion on a hard call. Used carelessly, it can leak information that should never leave the building, or hand a sponsor confident-sounding numbers that are simply wrong.</p>
+<div class="tb-caution">
+<p><strong>Before you use one on the job:</strong></p>
+<p>&bull; Use only the AI tools your command has approved for work use. A personal account on a public consumer tool is not the same as an approved, government-sanctioned one, even if the product name is the same.</p>
+<p>&bull; Never enter CUI, PII, procurement-sensitive information, or pre-decisional deliberations into any AI tool that is not explicitly approved to receive that category of information.</p>
+<p>&bull; Treat every output as a first draft from a junior team member: useful, but unverified. Check facts, figures, and citations before they reach a PDT, a sponsor, or a contractor, since AI tools can state something false with complete confidence.</p>
+<p>&bull; You own what you send. Reviewing and correcting an AI-drafted document before it goes out is part of the job, not optional polish.</p>
+</div>
+</div>
+<div class="tb-sub">Job Aid</div>
+<details class="proc-card" id="ai-use-cases">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">Eight Ways PMs Use an AI Assistant</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Eight Use Cases</p>
+<p class="proc-card-desc">None of this depends on which assistant your organization has approved; the use cases are the same whether the tool behind it is one product or another.</p>
+<div class="tb-eight">
+<div class="tb-box"><span class="tb-box-num">1</span><div class="tb-box-body"><div class="tb-box-h">Plan and Organize</div><p>Draft a first-pass schedule, WBS, or action plan in minutes, then shape it to the real project.</p></div></div>
+<div class="tb-box"><span class="tb-box-num">2</span><div class="tb-box-body"><div class="tb-box-h">Draft and Improve Documents</div><p>Produce a first draft of a charter, report, SOP, or template, then tighten the language before it goes out.</p></div></div>
+<div class="tb-box"><span class="tb-box-num">3</span><div class="tb-box-body"><div class="tb-box-h">Analyze Data and Spot Patterns</div><p>Summarize a dataset, surface trends, and flag what is worth a second look.</p></div></div>
+<div class="tb-box"><span class="tb-box-num">4</span><div class="tb-box-body"><div class="tb-box-h">Think Through a Problem</div><p>Use it as a sounding board: lay out a challenge, compare options, pressure-test an approach before you commit to it.</p></div></div>
+<div class="tb-box"><span class="tb-box-num">5</span><div class="tb-box-body"><div class="tb-box-h">Sharpen Communication</div><p>Draft an email, agenda, or stakeholder update, then adjust the tone for the audience reading it.</p></div></div>
+<div class="tb-box"><span class="tb-box-num">6</span><div class="tb-box-body"><div class="tb-box-h">Learn Something Fast</div><p>Ask it to explain a concept, methodology, or unfamiliar term in plain language before a meeting.</p></div></div>
+<div class="tb-box"><span class="tb-box-num">7</span><div class="tb-box-body"><div class="tb-box-h">Automate the Repetitive</div><p>Build a checklist, tracker format, or meeting-summary template you can reuse every week.</p></div></div>
+<div class="tb-box"><span class="tb-box-num">8</span><div class="tb-box-body"><div class="tb-box-h">Reclaim Your Time</div><p>Prioritize a long to-do list, summarize a long document, or turn scattered notes into clear action items.</p></div></div>
+</div>
+</div>
+</details>
+</div>
+</details>
 <details class="tb-folder" id="cliftonstrengths">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#9733;</span><span class="tb-folder-text"><span class="tb-folder-title">CliftonStrengths</span><span class="tb-folder-desc">Debrief handout, Gallup video, audio, team deck, and 7 worksheets</span></span><span class="tb-count">11 items</span></summary>
 <div class="tb-folder-body">
