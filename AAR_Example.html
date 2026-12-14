@@ -104,6 +104,7 @@ body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-s
   .cover-grid{grid-template-columns:1fr;}
   .pmp-table{font-size:.72rem;}
 }
+@media print{.topbar{display:none!important}}
 </style>
 </head>
 <body>
@@ -120,6 +121,7 @@ body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-s
     <a class="back-link" href="index.html">&#8592; Home</a>
     <button class="theme-toggle" onclick="toggleTheme()">&#9681;</button>
     <button class="font-toggle" onclick="cycleFont()">Aa</button>
+    <button class="theme-toggle" onclick="window.print()">Print</button>
   </div>
 </nav>
 
