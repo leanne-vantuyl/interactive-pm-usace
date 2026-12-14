@@ -436,13 +436,15 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 <a class="tb-tile" href="#performance" onclick="openFolder('performance');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;&#65039;</span><span class="tb-tile-title">Performance Measurement</span><span class="tb-tile-count">1 item</span></a>
 <a class="tb-tile" href="#pmp" onclick="openFolder('pmp');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9776;</span><span class="tb-tile-title">Project Management Plan</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#quality-management" onclick="openFolder('quality-management');return false;"><span class="tb-tile-icon" aria-hidden="true">&#128269;</span><span class="tb-tile-title">Quality Management</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#resource-management" onclick="openFolder('resource-management');return false;"><span class="tb-tile-icon" aria-hidden="true">&#128202;</span><span class="tb-tile-title">Resource Management</span><span class="tb-tile-count">2 items</span></a>
 <a class="tb-tile" href="#risk" onclick="openFolder('risk');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9888;</span><span class="tb-tile-title">Risk</span><span class="tb-tile-count">5 items</span></a>
 <a class="tb-tile" href="#roles-raci" onclick="openFolder('roles-raci');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9741;</span><span class="tb-tile-title">Roles &amp; RACI</span><span class="tb-tile-count">3 items</span></a>
 <a class="tb-tile" href="#scheduling" onclick="openFolder('scheduling');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9636;</span><span class="tb-tile-title">Scheduling</span><span class="tb-tile-count">1 item</span></a>
 <a class="tb-tile" href="#scope-management" onclick="openFolder('scope-management');return false;"><span class="tb-tile-icon" aria-hidden="true">&#127919;</span><span class="tb-tile-title">Scope Management</span><span class="tb-tile-count">2 items</span></a>
 <a class="tb-tile" href="#stakeholders" onclick="openFolder('stakeholders');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9737;</span><span class="tb-tile-title">Stakeholder Engagement</span><span class="tb-tile-count">5 items</span></a>
 <a class="tb-tile" href="#systems" onclick="openFolder('systems');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9881;</span><span class="tb-tile-title">Systems of Record</span><span class="tb-tile-count">11 items</span></a>
-<a class="tb-tile" href="#teaming" onclick="openFolder('teaming');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8635;</span><span class="tb-tile-title">Team Development</span><span class="tb-tile-count">3 items</span></a>
+<a class="tb-tile" href="#systems-thinking" onclick="openFolder('systems-thinking');return false;"><span class="tb-tile-icon" aria-hidden="true">&#128260;</span><span class="tb-tile-title">Systems Thinking</span><span class="tb-tile-count">2 items</span></a>
+<a class="tb-tile" href="#teaming" onclick="openFolder('teaming');return false;"><span class="tb-tile-icon" aria-hidden="true">&#8635;</span><span class="tb-tile-title">Team Development</span><span class="tb-tile-count">4 items</span></a>
 <a class="tb-tile" href="#priorities" onclick="openFolder('priorities');return false;"><span class="tb-tile-icon" aria-hidden="true">&#9719;</span><span class="tb-tile-title">Time &amp; Priorities</span><span class="tb-tile-count">4 items</span></a></nav>
 <div class="tb-backbar" id="tb-backbar"><button type="button" class="tb-link-btn" onclick="showAllFolders()">&larr; All Toolbelt folders</button><span class="tb-backbar-nav"><button type="button" class="tb-link-btn" id="tb-prev" onclick="stepFolder(-1)"></button><button type="button" class="tb-link-btn" id="tb-next" onclick="stepFolder(1)"></button></span></div>
 <details class="tb-folder" id="ai-pm">
@@ -668,6 +670,7 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 <div class="tb-box"><div class="tb-box-h">Before</div><ul><li>Schedule it before the PDT disperses.</li><li>Walk the project by phase: Initiation, Planning, Execution, Closeout.</li><li>Set the ground rule: we discuss the process, not the person.</li></ul></div>
 <div class="tb-box"><div class="tb-box-h">After</div><ul><li>Write each lesson so a stranger could act on it.</li><li>Record it in the lessons learned system your program uses.</li><li>Share the recommendations with whoever leads the next project.</li></ul></div>
 </div>
+<div class="tb-say"><strong>Reminder:</strong> a lesson filed in a system nobody checks before kickoff is documentation, not learning. If your program has a way to pull past lessons into the next PDT Charter, use it. If it does not, say so in the AAR itself, as its own recommendation.</div>
 <div class="tb-actions"><button type="button" class="tb-btn tb-btn-ghost" onclick="tbPrintCard('aar-guide')">Print This Job Aid</button></div>
 <div class="proc-cf-links" style="margin-top:10px;"><a class="proc-cf-link" href="CaseFile13_ClosingWell.html"><span class="cf-num">CF13</span>Closing Well &rarr;</a></div>
 </div>
@@ -1206,6 +1209,40 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 </details>
 </div>
 </details>
+<details class="tb-folder" id="resource-management">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#128202;</span><span class="tb-folder-text"><span class="tb-folder-title">Resource Management</span><span class="tb-folder-desc">Leveling vs. smoothing the schedule to fit your people, and finding the one bottleneck that is actually slowing the project</span></span><span class="tb-count">2 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Most schedules are built as if every resource is infinitely available.</strong> They are not. Resource management is the discipline of reconciling the schedule with the people, equipment, and reviewing offices who actually have to do the work, and of knowing which one of them is limiting everything else.</p></div>
+<div class="tb-sub">Job Aid</div>
+<details class="proc-card" id="leveling-vs-smoothing">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">Resource Leveling vs. Resource Smoothing</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Two Resource Optimization Techniques</p>
+<p class="proc-card-desc">Both techniques fix the same problem, a resource that is overcommitted, but they trade off different things. The PMBOK Guide treats them as distinct techniques, not synonyms.</p>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Resource Leveling</div><p>Adjusts start and finish dates based on resource constraints, to balance demand against the supply that actually exists. It can use up float and, if there is not enough float, can push out the end date. Use it when the resource limit is firm and the date has some give.</p></div>
+<div class="tb-box"><div class="tb-box-h">Resource Smoothing</div><p>Adjusts activities only within their existing float, so the project's finish date and critical path do not move. Use it when the date is firm and the resource can absorb some unevenness.</p></div>
+</div>
+<p class="tb-fine">A quick test: if the fix might move the finish date, it is leveling. If the finish date is off the table and only the workload curve changes, it is smoothing.</p>
+</div>
+</details>
+<details class="proc-card" id="bottleneck-management">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">Finding and Managing Your Bottleneck</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Theory of Constraints (Goldratt)</p>
+<p class="proc-card-desc">Every project has one resource, review, or approval that limits how fast everything else can move, often a specialty review office or a single subject-matter expert shared across projects. The Theory of Constraints, from Eliyahu Goldratt's <em>The Goal</em>, gives five steps for managing around it instead of treating every resource as equally urgent.</p>
+<ol class="tb-steps">
+<li><strong>Identify the constraint.</strong> Find the one resource that everything else is waiting on. It is usually obvious once you look for it: work piles up in front of it and sits idle behind it.</li>
+<li><strong>Exploit the constraint.</strong> Get the most out of it before spending money to expand it. Make sure it is never idle, never working on the wrong priority, and never blocked by something a different resource could have prepared in advance.</li>
+<li><strong>Subordinate everything else to it.</strong> Schedule every other resource around keeping the constraint fed and moving, even if that means another resource sits idle sometimes. An hour lost at the constraint is an hour lost for the whole project; an hour lost anywhere else usually is not.</li>
+<li><strong>Elevate the constraint.</strong> If the first two steps are not enough, invest to increase its capacity: more staff, delegated authority, or a parallel review path.</li>
+<li><strong>Repeat.</strong> Once that constraint is resolved, a new one will emerge somewhere else. Go back to step one and do not let complacency become the new constraint.</li>
+</ol>
+<p class="tb-fine">For a PDT, the constraint is rarely the PM's own time. It is far more often a single specialty branch, a legal review, or a Change Control Board cycle that every path through the project has to pass through.</p>
+</div>
+</details>
+</div>
+</details>
 <details class="tb-folder" id="risk">
 <summary><span class="tb-folder-icon" aria-hidden="true">&#9888;</span><span class="tb-folder-text"><span class="tb-folder-title">Risk</span><span class="tb-folder-desc">Probability &times; Impact, threat and opportunity responses, a risk register worksheet, and a filled-in example register</span></span><span class="tb-count">5 items</span></summary>
 <div class="tb-folder-body">
@@ -1506,8 +1543,41 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 </details>
 </div>
 </details>
+<details class="tb-folder" id="systems-thinking">
+<summary><span class="tb-folder-icon" aria-hidden="true">&#128260;</span><span class="tb-folder-text"><span class="tb-folder-title">Systems Thinking</span><span class="tb-folder-desc">Seeing a project as an interconnected system instead of a checklist, so a fix in one place does not create a new problem somewhere else</span></span><span class="tb-count">2 items</span></summary>
+<div class="tb-folder-body">
+<div class="tb-context"><p><strong>Not to be confused with the Systems of Record folder,</strong> which covers the software tools a PDT uses. This folder is about a way of thinking: seeing a project as a set of interconnected parts that act on each other over time, rather than a line of independent steps.</p></div>
+<div class="tb-sub">Job Aid</div>
+<details class="proc-card" id="feedback-loops">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">Seeing Feedback Loops, Not Just Steps</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Peter Senge, <em>The Fifth Discipline</em></p>
+<p class="proc-card-desc">Most schedules are drawn as a straight line: do this, then this, then this. Real projects behave more like a web, where an action in one place changes conditions somewhere else, which then changes conditions back. Peter Senge's <em>The Fifth Discipline</em> calls this systems thinking and treats it as the discipline that ties organizational learning together.</p>
+<div class="tb-two">
+<div class="tb-box"><div class="tb-box-h">Reinforcing Loops</div><p>Changes that amplify themselves. A PDT that hits early milestones gains credibility, which gets it more support and resources, which helps it hit the next milestone too. The same loop runs in reverse: early slips erode confidence, which can cost the PDT the support it needs to recover.</p></div>
+<div class="tb-box"><div class="tb-box-h">Balancing Loops</div><p>Changes that work against themselves to find equilibrium. Adding review layers to catch more errors can slow throughput enough that rushed work downstream introduces new errors, pulling quality back toward where it started.</p></div>
+</div>
+<p class="tb-fine">Before acting on a problem, ask what this action changes elsewhere in the project, not just whether it fixes the symptom in front of you.</p>
+</div>
+</details>
+<details class="proc-card" id="unintended-consequences">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">When the Obvious Fix Makes Things Worse</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; A Classic Example</p>
+<p class="proc-card-desc">The most cited case of a fix backfiring comes from software project management, but the underlying dynamic applies to any PDT: adding people to a team that is already behind schedule can make the delay worse, not better. The effect, known as Brooks's Law after Fred Brooks's <em>The Mythical Man-Month</em>, happens because new people need ramp-up time and someone experienced has to provide it, while the number of communication paths on the team grows faster than the number of people added.</p>
+<p class="proc-card-desc">Brooks himself called this an outrageous oversimplification, not an absolute rule. It does not mean never add help to a struggling team. It means ask what the added capacity actually costs the team before assuming more hands is automatically faster.</p>
+<ul>
+<li>Will the new person need significant ramp-up time from someone who is already stretched?</li>
+<li>Does the delay come from a true capacity shortage, or from a single constraint that more people cannot speed up (see Resource Management)?</li>
+<li>Would the same effort be better spent removing a blocker than adding a body?</li>
+</ul>
+<p class="tb-fine">The general lesson is broader than staffing: the fix that seems obvious at first glance is worth testing against the whole system before committing to it.</p>
+</div>
+</details>
+</div>
+</details>
 <details class="tb-folder" id="teaming">
-<summary><span class="tb-folder-icon" aria-hidden="true">&#8635;</span><span class="tb-folder-text"><span class="tb-folder-title">Team Development</span><span class="tb-folder-desc">Tuckman's Stages, how a PM leads through each, and leading a team you rarely see in person</span></span><span class="tb-count">3 items</span></summary>
+<summary><span class="tb-folder-icon" aria-hidden="true">&#8635;</span><span class="tb-folder-text"><span class="tb-folder-title">Team Development</span><span class="tb-folder-desc">Tuckman's Stages, leading a team you rarely see in person, and servant leadership</span></span><span class="tb-count">4 items</span></summary>
 <div class="tb-folder-body">
 <div class="tb-context"><p><strong>Every PDT moves through predictable stages, and the PM's job changes at each one.</strong> A team that looks dysfunctional in Storming may simply be on schedule. This folder collects the course resources on recognizing the stage a team is in and leading it accordingly.</p></div>
 <div class="tb-sub">Video</div>
@@ -1544,6 +1614,20 @@ body.light-mode .tb-caution{background:#F4F0E4;}
 <li><strong>Build trust through reliability before you build it through rapport.</strong> On a distributed team, doing what you said you would do, on time, carries more weight than it would for a team that sees each other daily.</li>
 </ol>
 <p class="tb-fine">The goal is not to replicate an in-person team over video. It is to replace the informal signals an in-person team gets for free with deliberate ones.</p>
+</div>
+</details>
+<details class="proc-card" id="servant-leadership">
+<summary><span class="tb-type">JA</span><span class="proc-card-title">Servant Leadership: Flipping the Question</span></summary>
+<div class="proc-card-body">
+<p class="tb-meta">Job Aid &middot; Robert K. Greenleaf, 1970</p>
+<p class="proc-card-desc">Robert Greenleaf coined the term in his 1970 essay &ldquo;The Servant as Leader.&rdquo; The idea reframes the PM's basic question from <em>how do I get the team to deliver</em> to <em>what does the team need from me in order to succeed</em>.</p>
+<p class="proc-card-desc">Greenleaf offered a test for whether leadership is actually serving the people on the team: do the people being led grow as a result, becoming healthier, wiser, more autonomous, and more capable of leading others themselves. It is a demanding test, and it does not mean a servant leader avoids hard calls or direction; it means the PM's authority is used to remove obstacles and build capability, not just to extract output.</p>
+<ol class="tb-steps">
+<li><strong>Ask what is in the way</strong> before asking for more output. Often the team does not need pressure; it needs a blocker removed that only the PM has the authority to remove.</li>
+<li><strong>Develop people, not just deliverables.</strong> A PDT member who grows more capable on this project is worth more to every future project, including the ones you are not on.</li>
+<li><strong>Keep the authority, change the use of it.</strong> Servant leadership is not an absence of direction. It means direction is used in service of the team's ability to succeed, not the other way around.</li>
+</ol>
+<p class="tb-fine">This pairs directly with the RACI and RAPID job aids elsewhere in the Toolbelt: knowing who owns what is how a PM actually clears a path, rather than just saying they will.</p>
 </div>
 </details>
 </div>
