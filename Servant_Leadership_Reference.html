@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servant Leadership Reference | PROSPECT 355</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #B8972A;
+      --gold-light: #F5EDD4;
+      --army-dark: #1B2B1E;
+      --army-mid: #2E4A34;
+      --army-pale: #F2F5F0;
+      --ink: #1A1A1A;
+      --ink-2: #3D3D3D;
+      --ink-3: #6B6B6B;
+      --border: #D8D8D8;
+      --bg: #FFFFFF;
+      --surface: #F7F7F5;
+      --tag-bg: #EEF0ED;
+      --ref-navy: #1B3A6B;
+      --ref-green: #1B5C2A;
+      --ref-cw: #1B5C7A;
+      --ref-mp: #5B2D8E;
+      --ref-orange: #8B4000;
+      --alert-bg: #FEF9EC;
+      --alert-border: #B8972A;
+      --warn-bg: #FDF2F2;
+      --warn-border: #C0392B;
+      --font-scale: 1;
+    }
+    [data-theme="dark"] {
+      --gold: #D4AA3A;
+      --gold-light: #3A2F10;
+      --army-dark: #E8EDE8;
+      --army-mid: #A8C4A8;
+      --army-pale: #1A1E1A;
+      --ink: #EAEAEA;
+      --ink-2: #C4C4C4;
+      --ink-3: #8A8A8A;
+      --border: #3A3A3A;
+      --bg: #121212;
+      --surface: #1E1E1C;
+      --tag-bg: #2A2E2A;
+      --ref-navy: #7AAAD4;
+      --ref-green: #7AC47A;
+      --ref-cw: #7AC4D4;
+      --ref-mp: #B47AE4;
+      --ref-orange: #D4884A;
+      --alert-bg: #2A2410;
+      --alert-border: #D4AA3A;
+      --warn-bg: #2A1A1A;
+      --warn-border: #E07070;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ---- topbar ---- */
+    .topbar {
+      background: var(--army-dark);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 1rem;
+    }
+    .topbar-left { display: flex; align-items: center; gap: .75rem; }
+    .topbar-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .topbar-sep { color: rgba(255,255,255,.25); font-size: 1.1rem; }
+    .topbar-title { font-size: .85rem; color: rgba(255,255,255,.8); }
+    .topbar-right { display: flex; align-items: center; gap: .5rem; }
+    .ctrl-btn {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.8);
+      border-radius: 4px;
+      padding: .3rem .65rem;
+      font-size: .75rem;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,.15); }
+    .back-link {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      padding: .3rem .65rem;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 4px;
+      transition: color .15s;
+    }
+    .back-link:hover { color: #fff; }
+
+    /* ---- page layout ---- */
+    .page-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem max(1rem, env(safe-area-inset-left, 0px)) 4rem max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* ---- page header ---- */
+    .page-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .4rem;
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--army-dark);
+      line-height: 1.2;
+      margin-bottom: .6rem;
+    }
+    [data-theme="dark"] .page-title { color: var(--gold); }
+    .page-lede {
+      font-size: .925rem;
+      color: var(--ink-2);
+      max-width: 680px;
+      line-height: 1.65;
+    }
+
+    /* ---- section headers ---- */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .4rem;
+      margin: 2rem 0 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--army-dark);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .section-title { color: var(--gold); }
+    .section-body {
+      font-size: .9rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    /* ---- reference tables ---- */
+    .ref-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .875rem;
+      min-width: 540px;
+    }
+    .ref-table th {
+      background: var(--surface);
+      text-align: left;
+      padding: .55rem .8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 2px solid var(--border);
+    }
+    .ref-table td {
+      padding: .6rem .8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .ref-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      width: 22%;
+      white-space: nowrap;
+    }
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    /* ---- alert / note boxes ---- */
+    .alert-box {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-left: 4px solid var(--alert-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .alert-box strong { color: var(--ink); }
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .warn-box strong { color: var(--ink); }
+
+    /* ---- two-col layout ---- */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+    }
+    .col-card-hdr {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: .6rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .col-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .col-card li {
+      font-size: .85rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+      padding: .3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+    }
+    .col-card li:last-child { border-bottom: none; }
+    .col-card li::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: .35rem;
+    }
+
+    /* ---- divider ---- */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">PROSPECT 355</span>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-title">Servant Leadership Reference</span>
+  </div>
+  <div class="topbar-right">
+    <a class="back-link" href="Toolbelt.html#teaming">&#8592; Toolbelt</a>
+    <button class="ctrl-btn" onclick="toggleTheme()">&#9680; Theme</button>
+    <button class="ctrl-btn" onclick="cycleFont()">Aa</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="eyebrow">PROSPECT 355 &middot; Reference</div>
+    <h1 class="page-title">Servant Leadership</h1>
+    <p class="page-lede">Robert Greenleaf's 1970 reframing of the basic leadership question: not how do I get the team to deliver, but what does the team need from me in order to succeed. Where the idea came from, what it actually asks of a PM, what it is not, and how it shows up on a PDT.</p>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: WHERE IT CAME FROM                                 -->
+  <!-- ============================================================ -->
+  <div class="section-label">Section 1</div>
+  <h2 class="section-title">Where It Came From</h2>
+  <p class="section-body">Robert K. Greenleaf coined the term in his 1970 essay &ldquo;The Servant as Leader,&rdquo; the first of four essays on the role of servant that he wrote following a long career in management research, development, and education at AT&amp;T. He credited the idea partly to Hermann Hesse's 1932 novel <em>Journey to the East</em>, whose central figure, Leo, turns out to have been the true leader of the group all along precisely because he served it first.</p>
+  <p class="section-body">Greenleaf's claim is that the servant-leader is servant first: the desire to serve comes before the choice to lead, not after. That ordering is the whole idea. A manager who leads first and serves when convenient is doing something else.</p>
+
+  <div class="alert-box"><strong>This is not just a 1970 management essay; it is current PMI doctrine.</strong> PMI first named servant leadership in the Agile Practice Guide accompanying the PMBOK Guide, 6th Edition, then made it central to the PMBOK Guide, 7th Edition: it appears in the Team performance domain and under the Leadership principle as PMI's preferred leadership model for project teams. A PM holding a PMP credential has already been tested on this concept, whether or not it was ever tied back to Greenleaf's name.</div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: THE GREENLEAF TEST                                 -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 2</div>
+  <h2 class="section-title">The Greenleaf Test</h2>
+  <p class="section-body">Greenleaf offered a deliberately demanding test for whether a leader is actually serving the people they lead, rather than just saying so. He asked whether those served grow as people: whether they come out of the relationship healthier, wiser, freer, more autonomous, and more likely themselves to become servant-leaders in turn. He added a second, harder question most leadership frameworks skip: what effect does this have on the people with the least power in the organization, the ones usually furthest from the decisions that affect them?</p>
+
+  <div class="alert-box"><strong>This is a test of outcomes, not intentions.</strong> A PM can believe they are serving the team and still fail Greenleaf's test if the people on the PDT are not actually growing, more capable, or more able to make decisions without the PM in the room. Good intentions do not pass the test. Visible growth in the people being led does.</div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: WHAT IT IS NOT                                     -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 3</div>
+  <h2 class="section-title">What It Is Not</h2>
+  <p class="section-body">Servant leadership gets misread almost as often as it gets practiced. Three misreadings cause real damage on a PDT if a PM adopts them believing they are being a servant-leader.</p>
+
+  <div class="warn-box"><strong>It is not an absence of direction.</strong> Greenleaf still expected servant-leaders to lead: to set direction, make the hard call, and hold people accountable. The difference is what that authority is used for. A PM who stops making decisions because &ldquo;servant leadership means not imposing&rdquo; has confused service with abdication, and the PDT pays for it in ambiguity.</div>
+  <div class="warn-box"><strong>It is not unconditional self-sacrifice.</strong> A PM who absorbs every extra task, works every weekend, and never says no in the name of serving the team is not modeling servant leadership; they are modeling a pace nobody else can sustain, and they are usually not growing the people around them, which fails Greenleaf's own test.</div>
+  <div class="warn-box"><strong>It is not the same as being liked.</strong> Removing a blocker, coaching someone through a hard skill gap, or giving direct feedback about a missed deadline can all be exactly what a team needs to grow, and none of them feel good in the moment. Service is measured by the test in Section 2, not by whether the team is happy with the PM today.</div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: TEN CHARACTERISTICS                                -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 4</div>
+  <h2 class="section-title">Ten Characteristics (Spears)</h2>
+  <p class="section-body">Greenleaf's own writing described servant leadership more as a philosophy than a checklist. Larry Spears, a former president of the Greenleaf Center for Servant Leadership, later distilled ten characteristics from Greenleaf's writing that are now the standard working list. The right column applies each one to a PDT.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Characteristic</th><th>On a PDT</th></tr></thead>
+      <tbody>
+        <tr><td>Listening</td><td>Hearing out a PDT member's concern fully before responding, rather than listening for the pause where you can give your answer.</td></tr>
+        <tr><td>Empathy</td><td>Accepting that a team member's frustration or anxiety about a deadline is real and worth understanding, even when the deadline itself is not moving.</td></tr>
+        <tr><td>Healing</td><td>Helping a PDT recover its footing after a bad review, a missed milestone, or a conflict between members, rather than moving straight to the next task as though nothing happened.</td></tr>
+        <tr><td>Awareness</td><td>Staying alert to the PDT's own dynamics, not just the schedule: who has gone quiet, who is overloaded, where tension is building before it surfaces in a meeting.</td></tr>
+        <tr><td>Persuasion</td><td>Bringing a sponsor, a specialty branch, or a resistant team member along through the strength of the case, not by invoking the PM's title.</td></tr>
+        <tr><td>Conceptualization</td><td>Being able to step back from the current milestone and see how this project fits the District's or the program's larger goals, then help the team see it too.</td></tr>
+        <tr><td>Foresight</td><td>Sensing a risk or a schedule slip before it is visible in the data, from the pattern of smaller signals the PDT has already been giving off.</td></tr>
+        <tr><td>Stewardship</td><td>Treating the PDT's budget, schedule, and the trust placed in the PM by the District as things held in trust for the mission, not as the PM's personal assets to spend as they like.</td></tr>
+        <tr><td>Commitment to growth</td><td>Investing time in a team member's development even when it is not the fastest way to get this deliverable out the door.</td></tr>
+        <tr><td>Building community</td><td>Working to make the PDT feel like a team with shared purpose, not just a set of individuals who happen to report into the same schedule.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: HOW IT SHOWS UP ON A PDT                           -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 5</div>
+  <h2 class="section-title">How It Shows Up on a PDT</h2>
+  <p class="section-body">The characteristics above are dispositions. This is what they look like translated into the ordinary moments of running a PDT.</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-hdr">Servant Leadership</div>
+      <ul>
+        <li>Ask what is in the team's way before asking for more output</li>
+        <li>Spend your own authority clearing a blocker only you can clear</li>
+        <li>Delegate a decision along with the authority to make it, not just the task</li>
+        <li>Give a team member the harder assignment because it grows them, with support to succeed at it</li>
+        <li>Ask &ldquo;what do you need from me&rdquo; in a 1:1, and mean it</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-card-hdr">Not Servant Leadership</div>
+      <ul>
+        <li>Doing the task yourself because it is faster than explaining it</li>
+        <li>Avoiding a hard conversation because it might upset someone</li>
+        <li>Saying yes to every request so the team is never frustrated with you</li>
+        <li>Keeping a decision because letting go of it feels like losing control</li>
+        <li>Asking what the team needs, then not changing anything based on the answer</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert-box"><strong>A Change Control Board cycle is a real test of this.</strong> A servant-leader PM pushes a legitimate change through the CCB on the team's behalf and shields the PDT from unnecessary churn while it is pending, rather than passing every bit of uncertainty straight down to the team as it arrives.</div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: PAIRS WITH                                         -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 6</div>
+  <h2 class="section-title">Pairs With</h2>
+  <p class="section-body">Servant leadership is a disposition, not a substitute for structure. It works best alongside job aids that make roles and ownership explicit, so that clearing a path is based on real information, not guesswork.</p>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <tbody>
+        <tr><td>RACI</td><td>Knowing who is actually Accountable and Responsible is how a PM finds the real blocker to clear, instead of guessing at what the team needs.</td></tr>
+        <tr><td>RAPID</td><td>Servant leadership does not mean every decision becomes consensus. RAPID keeps clear who Decides, so the PM can serve the team without dissolving ownership.</td></tr>
+        <tr><td>Your First 30 Days on an Existing PDT</td><td>Listening and awareness, the first two characteristics above, are most of what the first 30 days on a new team actually are.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: QUICK REFERENCE                                    -->
+  <!-- ============================================================ -->
+  <hr class="divider">
+  <div class="section-label">Section 7</div>
+  <h2 class="section-title">Quick Reference</h2>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>If you're wondering...</th>
+          <th>Ask yourself...</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Am I actually serving this team, or just saying I am?</td>
+          <td>Greenleaf's test: are the people I lead growing, healthier, wiser, more autonomous, because of how I lead them?</td>
+        </tr>
+        <tr>
+          <td>Is stepping back here servant leadership or avoidance?</td>
+          <td>Am I withholding a decision because the team needs the room to grow, or because the decision is uncomfortable to make?</td>
+        </tr>
+        <tr>
+          <td>Where do I start if this is new to me?</td>
+          <td>Pick one characteristic from Section 4 you are weakest at, and practice it this week in one real PDT interaction.</td>
+        </tr>
+        <tr>
+          <td>Where can I read the original?</td>
+          <td>Greenleaf's 1970 essay &ldquo;The Servant as Leader,&rdquo; available through the Robert K. Greenleaf Center for Servant Leadership.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+  function toggleTheme() {
+    var html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('prospect355-theme', html.getAttribute('data-theme')); } catch(e) {}
+  }
+  function cycleFont() {
+    var root = document.documentElement;
+    var current = parseFloat(getComputedStyle(root).getPropertyValue('--font-scale')) || 1;
+    var next = current >= 1.2 ? 0.9 : current + 0.1;
+    root.style.setProperty('--font-scale', next.toFixed(1));
+    try { localStorage.setItem('prospect355-font', next.toFixed(1)); } catch(e) {}
+  }
+  (function() {
+    try {
+      var t = localStorage.getItem('prospect355-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var f = localStorage.getItem('prospect355-font');
+      if (f) document.documentElement.style.setProperty('--font-scale', f);
+    } catch(e) {}
+  })();
+</script>
+</body>
+</html>
