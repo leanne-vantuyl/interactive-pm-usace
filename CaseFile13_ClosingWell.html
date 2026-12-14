@@ -299,7 +299,7 @@ body.light-mode .bf-question{color:#111111;}
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
-      <span class="case-badge">PROC4000 &middot; Closeout &amp; AAR</span>
+      <span class="case-badge">PROC3020 / PROC4000 &middot; AAR &amp; Closeout</span>
       <button class="back-btn" onclick="caseBack()" title="Go back one step">&#8592; Back</button><button class="font-toggle" id="font-toggle" onclick="toggleFontSize()">Text: M</button>
       <button class="reset-btn" id="reset-btn" onclick="restartCase()" title="Clear your progress and restart this case file">&#8635; Reset</button>
       <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">&#9790; Dark</button>
@@ -324,7 +324,7 @@ body.light-mode .bf-question{color:#111111;}
 <footer>
   <div class="footer-inner">
     <span class="footer-attr">Interactive PM in USACE &middot; PPM Community of Practice</span>
-    <span class="footer-doc">EM 5-1-11 &middot; PROC4000 &middot; Case File 13 v2026.11.04</span>
+    <span class="footer-doc">EM 5-1-11 &middot; PROC3020 / PROC4000 &middot; Case File 13 v2026.12.13</span>
   </div>
 </footer>
 
@@ -536,7 +536,7 @@ function renderWelcome(){
   +'<h1 class="title-main">Closing<br><em>Well.</em></h1>'
   +'<p class="lede">Building 4521 has reached substantial completion. <strong>What you do in the next two weeks determines whether everything this PDT learned helps the next project, or disappears the moment everyone moves on.</strong></p>'
   +'<div class="card"><div class="card-label">What This Case File Covers</div>'
-  +'<p><strong>PDBP Doctrine:</strong> PROC4000; Closeout, and the After Action Review (AAR) as a structured tool for capturing lessons learned before a PDT disperses.</p>'
+  +'<p><strong>PDBP Doctrine:</strong> PROC3020, the After Action Review/Lessons Learned process, run here alongside PROC4000 Closeout, as a structured tool for capturing lessons learned before a PDT disperses.</p>'
   +'<p><strong>People Skill:</strong> Running an AAR that is genuinely useful; balanced, honest, and constructive, and communicating outcomes up the chain concisely.</p>'
   +'</div>'
   +'<div class="card"><div class="card-label">How This Works</div>'
@@ -587,10 +587,10 @@ function renderTraining(){
   +'<p class="eyebrow">Training &middot; 5 Minutes</p>'
   +'<h2 class="title-main" style="font-size:1.625rem;">The AAR Is Not a Blame Session</h2>'
   +'<div class="card">'
-  +'<div class="card-label">PROC4000; Closeout &amp; the After Action Review</div>'
-  +'<p>PROC4000 closeout includes capturing <strong>lessons learned</strong>, and the After Action Review (AAR) is the structured tool for doing that while the PDT is still together and memories are fresh. A good AAR examines <strong>what went well</strong> (so it can be repeated), <strong>what did not go well</strong> (so it can be improved), and <strong>what the PDT would do differently</strong>; in roughly that order.</p>'
+  +'<div class="card-label">PROC3020; the After Action Review, Run Here at Closeout</div>'
+  +'<p>The After Action Review is its own PDBP process, <strong>PROC3020</strong>, under Execution, Monitor, and Control; it is held at the end of each critical phase of a project, not only here. At <strong>PROC4000</strong> closeout, it is the structured tool for capturing <strong>lessons learned</strong> while the PDT is still together and memories are fresh, documented per the local Quality Management Plan (REF8008G). A good AAR examines <strong>what went well</strong> (so it can be repeated), <strong>what did not go well</strong> (so it can be improved), and <strong>what the PDT would do differently</strong>; in roughly that order.</p>'
   +'<p>An AAR that starts with "what went wrong" tends to set a defensive tone before anyone has a chance to also name what worked. Structure matters as much as content.</p>'
-  +'<span class="proc-tag">PROC4000</span><span class="proc-tag">AAR</span><span class="proc-tag">Lessons Learned</span>'
+  +'<span class="proc-tag">PROC3020</span><span class="proc-tag">AAR</span><span class="proc-tag">Lessons Learned</span>'
   +'</div>'
   +'<div class="card people-card">'
   +'<div class="card-label">People Skill; Honest Without Being Personal</div>'
@@ -755,7 +755,7 @@ function renderCaseStudy(){
     +'<p>The structure of the AAR, starting with genuine successes; made room for the harder topics to be discussed constructively rather than defensively. The Pat/PROC1020 lesson, framed around process rather than people, became something Pat was glad to see captured, not something to avoid.</p>'
     +'<p>And the concise summary up the chain meant that lesson had a real chance of reaching the next PDT, closing a loop that started all the way back in Case File 01, in a way that might help someone who has not even been assigned to a project yet.</p>'
     +'</div>'
-    +'<div class="card"><div class="card-label">PROC4000 Tie-In</div>'
+    +'<div class="card"><div class="card-label">PROC3020 &amp; PROC4000 Tie-In</div>'
     +'<p>Closeout is not just administrative; it is the PDT\u2019s one chance, while everyone is still together and the details are still fresh, to turn a year or more of experience into something the NEXT team can use. An AAR that is honest, balanced, and well-communicated is one of the few things a PDT produces that outlives the PDT itself.</p>'
     +'<p>Worth saying plainly: today\u2019s AAR and the administrative closeout are not the same timeline. Facility acceptance documentation (<strong>DD Form 1354</strong>), final account reconciliation, and any open contractor claims or unliquidated obligations may take weeks or months longer to fully close; separately from today\u2019s conversation. "Closing well" as a team and "fully closed" on paper are related, but they are not the same moment.</p>'
     +'<p>One more thing belongs in this AAR, easy to skip when the agenda is full of process lessons: <strong>naming what each person did well.</strong> Recognition does not need to be elaborate; specific and genuine is enough ("Dana, the way you tracked that risk trigger is exactly the habit we want going forward"). For a team about to disperse to new assignments, this may be the last time this specific group is in a room together. That is worth using.</p></div>'
@@ -839,12 +839,12 @@ function postCFResponse(kcAnswerBools,kcScore){
 
 // ===== KNOWLEDGE CHECK =====
 var KC_QUESTIONS=[
-  {tag:'Doctrine',text:'Under PROC4000, the primary purpose of the After Action Review (AAR) is to:',
+  {tag:'Doctrine',text:'Under PROC3020, the primary purpose of the After Action Review (AAR) is to:',
    options:["Assign responsibility for any issues that occurred during the project","Replace the need for closeout documentation","Document only successes for leadership reporting","Capture lessons learned while the PDT is still together and memories are fresh, for the benefit of future projects"],
    correct:3,
    explain:'The AAR exists to capture institutional knowledge, what worked, what did not, and what to do differently, while the PDT that lived it is still available to discuss it. This benefits future projects, not just this one\u2019s record.'},
   {tag:'People Skill',text:'Structuring an AAR to begin with "what went well," before "what did not go as planned," primarily helps because:',
-   options:["It shortens the overall discussion","It ensures only positive items are discussed","It is required by PROC4000 regardless of content","It establishes a balanced, collaborative tone before harder topics are raised, making those topics easier to discuss constructively"],
+   options:["It shortens the overall discussion","It ensures only positive items are discussed","It is required by PROC3020 regardless of content","It establishes a balanced, collaborative tone before harder topics are raised, making those topics easier to discuss constructively"],
    correct:3,
    explain:'Order affects tone. Starting with genuine positives does not avoid harder topics; it establishes the conversation as balanced before those topics come up, which tends to make them easier to discuss constructively rather than defensively.'},
   {tag:'Judgment',text:'An AAR lesson documents a process gap (e.g., an unescalated workload conflict). Compared to a version that names specific individuals, a version framed around the process gap itself is:',
@@ -852,7 +852,7 @@ var KC_QUESTIONS=[
    correct:2,
    explain:'Process-framed lessons describe gaps in the SYSTEM, something any future PDT could act on. Naming individuals shifts the focus to who-did-what, which can make an AAR feel risky to contribute to and obscures the systemic lesson underneath.'},
   {tag:'People Skill',text:'When communicating closeout outcomes to leadership, a concise summary with key outcomes and standout lessons; with the full AAR available on request; is generally preferable to sending the full raw AAR because:',
-   options:["The full AAR is confidential and cannot be shared","Leadership is not interested in lessons learned","A concise summary respects the reader’s time and makes key lessons more likely to be seen and acted upon, while the full detail remains available","Raw AAR notes are not permitted under PROC4000"],
+   options:["The full AAR is confidential and cannot be shared","Leadership is not interested in lessons learned","A concise summary respects the reader’s time and makes key lessons more likely to be seen and acted upon, while the full detail remains available","Raw AAR notes are not permitted under PROC3020"],
    correct:2,
    explain:'A long, unsynthesized document asks the reader to find what matters themselves; work the PM, who was present for the AAR, is better positioned to do. A concise summary surfaces the lessons most likely to be useful, without losing access to full detail for anyone who wants it.'},
   {tag:'Doctrine',text:'A project encountered real friction (e.g., an unresolved workload conflict, a funding gap) but ultimately succeeded. For the AAR and closeout summary, this project history is best treated as:',
