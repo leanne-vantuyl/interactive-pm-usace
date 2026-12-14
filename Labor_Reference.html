@@ -634,7 +634,7 @@
   <div class="page-header">
     <div class="eyebrow">PROSPECT 355 &middot; Reference</div>
     <h1 class="page-title">Labor and Obligations</h1>
-    <p class="page-lede">How funds move from appropriation to cost on a USACE project. This page explains the difference between committed, obligated, expended, and costed funds; how labor charges hit your project; and how to read the numbers on a business report without calling Finance first.</p>
+    <p class="page-lede">How funds move from appropriation to cost on a USACE project. This page explains the difference between committed, obligated, costed, and expended funds; how labor charges impact your project; and how to read the numbers on a business report without calling Finance first.</p>
   </div>
 
 
@@ -657,14 +657,14 @@
       <div class="sf-def">A legal obligation exists. The government must pay. Obligating creates a binding commitment by contract, order, or payroll action. Cannot be un-obligated without a modification.</div>
     </div>
     <div class="sf-step">
-      <div class="sf-label expended">Expended</div>
-      <div class="sf-name">Expended</div>
-      <div class="sf-def">Payment has been disbursed. The check has been sent, the contractor has been paid, or the government has transferred funds. Obligation is now a cash outflow.</div>
-    </div>
-    <div class="sf-step">
       <div class="sf-label costed">Costed</div>
       <div class="sf-name">Costed (Accrued)</div>
       <div class="sf-def">The cost has been recorded against the project in the accounting system. For labor, costing occurs when timesheets post. For contracts, when an invoice is accepted and processed.</div>
+    </div>
+    <div class="sf-step">
+      <div class="sf-label expended">Expended</div>
+      <div class="sf-name">Expended</div>
+      <div class="sf-def">Payment has been disbursed. The check has been sent, the contractor has been paid, or the government has transferred funds. Obligation is now a cash outflow.</div>
     </div>
   </div>
 
@@ -692,16 +692,16 @@
           <td>Only by formal modification or de-obligation action</td>
         </tr>
         <tr>
+          <td>Costed</td>
+          <td>Cost recorded in project accounting</td>
+          <td>Timesheet posting cycle; invoice acceptance in CEFMS</td>
+          <td>Through journal entry correction only (a manual accounting adjustment); rare</td>
+        </tr>
+        <tr>
           <td>Expended</td>
           <td>Cash disbursed to vendor or employee</td>
           <td>Payment processing; paycheck issued</td>
           <td>No -- only adjustments through accounts payable corrections</td>
-        </tr>
-        <tr>
-          <td>Costed</td>
-          <td>Cost recorded in project accounting</td>
-          <td>Timesheet posting cycle; invoice acceptance in CEFMS</td>
-          <td>Through journal entry correction only; rare</td>
         </tr>
       </tbody>
     </table>
@@ -717,11 +717,11 @@
 
 
   <!-- ============================================================ -->
-  <!-- SECTION 2: HOW LABOR CHARGES HIT YOUR PROJECT               -->
+  <!-- SECTION 2: HOW LABOR CHARGES IMPACT YOUR PROJECT            -->
   <!-- ============================================================ -->
   <hr class="divider">
   <div class="section-label">Section 2</div>
-  <h2 class="section-title">How Labor Charges Hit Your Project</h2>
+  <h2 class="section-title">How Labor Charges Impact Your Project</h2>
   <p class="section-body">Labor is the most common source of confusion on a USACE project report because the charge does not appear the moment someone works on your project. There is a lag between work, timesheet submission, supervisor approval, and posting. Understanding the lag prevents the PM from making decisions based on a report that is days or weeks behind actual consumption.</p>
 
   <div class="ref-table-wrap">
@@ -737,7 +737,7 @@
         <tr class="section-row"><td colspan="3">The Labor Posting Cycle</td></tr>
         <tr>
           <td>1. Work performed</td>
-          <td>Employee works hours charged to your project WBS or account number</td>
+          <td>Employee works hours charged to your project's Labor Code or account number</td>
           <td>Real time</td>
         </tr>
         <tr>
@@ -763,7 +763,7 @@
         <tr class="section-row"><td colspan="3">What this means for your report</td></tr>
         <tr>
           <td>Report lag</td>
-          <td>A labor cost report you pull today may not reflect work performed in the last 1 to 3 weeks</td>
+          <td>A labor cost report you pull today may not reflect work performed in the last 1 to 3 weeks -- similar to how an employee's own paycheck arrives roughly two weeks after the work is performed</td>
           <td>Know the report's "as of" date</td>
         </tr>
         <tr>
@@ -807,7 +807,7 @@
   <hr class="divider">
   <div class="section-label">Section 3</div>
   <h2 class="section-title">Reading a Business Report</h2>
-  <p class="section-body">The specific fields you will see depend on whether you are looking at a P2 program management view, a CEFMS financial report, or a district-generated cost summary. The vocabulary below applies across all of them. Know these terms and you can read any USACE cost report without a translator.</p>
+  <p class="section-body">The specific fields you will see depend on whether you are looking at a P2 program management view, a CEFMS financial report, or a district-generated cost summary. The vocabulary below applies across all of them. Know these terms and you will be able to understand any USACE cost report.</p>
 
   <div class="ref-table-wrap">
     <table class="ref-table">
@@ -822,7 +822,7 @@
         <tr class="section-row"><td colspan="3">Funding fields</td></tr>
         <tr>
           <td>Authorized / Appropriated</td>
-          <td>Total funds appropriated by Congress and authorized for this project. The ceiling.</td>
+          <td>Total funds appropriated by Congress and authorized for this project (the ceiling).</td>
           <td>This can change mid-year by reprogramming or supplemental</td>
         </tr>
         <tr>
@@ -869,8 +869,8 @@
         <tr class="section-row"><td colspan="3">Labor-specific fields</td></tr>
         <tr>
           <td>Direct Labor</td>
-          <td>Hours and cost charged directly to your project WBS element. The employee's time is 100% on your project.</td>
-          <td>Verify the WBS element is correct -- mischarged labor is common and hard to correct after posting</td>
+          <td>Hours and cost charged directly to your project Labor Code. The employee's time is 100% on your project.</td>
+          <td>Verify the Labor Code is correct -- mischarged labor is common and hard to correct after posting</td>
         </tr>
         <tr>
           <td>Overhead / Indirect</td>
@@ -884,7 +884,7 @@
         </tr>
         <tr>
           <td>As-of Date</td>
-          <td>The date through which the report data is current. Data after this date has not yet posted.</td>
+          <td>The date through which the report data is current. Data after this date has not yet posted. Even newer report types (for example, EWR-style reports) typically lag a day or two behind real time.</td>
           <td>Always check this before quoting a number to leadership or a sponsor</td>
         </tr>
       </tbody>
@@ -924,7 +924,7 @@
     <div class="labor-table-wrap">
       <div class="labor-table-hdr">Direct Labor Detail: Pay Period 28-FEB-2026</div>
       <table class="labor-table">
-        <tr><th>Employee / Role</th><th>WBS Element</th><th>Hours</th><th>Direct Labor Cost</th><th>Status</th></tr>
+        <tr><th>Employee / Role</th><th>Labor Code</th><th>Hours</th><th>Direct Labor Cost</th><th>Status</th></tr>
         <tr><td>Maria Chen: Project Manager</td><td>01-PM</td><td>80.0</td><td>$6,840.00</td><td><span class="status-pill costed">Costed</span></td></tr>
         <tr><td>Priya Anand: Mechanical Engineer</td><td>03-MECH</td><td>80.0</td><td>$6,120.00</td><td><span class="status-pill costed">Costed</span></td></tr>
         <tr><td>Dana: Cost Engineer</td><td>00-PM</td><td>40.0</td><td>$3,050.00</td><td><span class="status-pill costed">Costed</span></td></tr>
@@ -1022,9 +1022,9 @@
           <td>Contracting: "Are there uninvoiced delivery orders?" Finance: "Are there unprocessed invoices?"</td>
         </tr>
         <tr>
-          <td>Is labor hitting the right account?</td>
-          <td>Direct labor detail by WBS element in CEFMS</td>
-          <td>Finance: "Can you pull a labor detail report by employee for my WBS?"</td>
+          <td>Is labor being charged to the right account?</td>
+          <td>Direct labor detail by Labor Code in CEFMS</td>
+          <td>Finance: "Can you pull a labor detail report by employee for my Labor Code?"</td>
         </tr>
         <tr>
           <td>What is my overhead rate this year?</td>
