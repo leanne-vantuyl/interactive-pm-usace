@@ -567,6 +567,23 @@ h2.section-heading {
 .ref-table tr:last-child td { border-bottom: none; }
 .ref-table tr:nth-child(even) td { background: var(--cream); }
 .table-scroll { overflow-x: auto; }
+
+.hdr-print-btn {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff;
+  border-radius: 4px;
+  padding: .3rem .7rem;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hdr-print-btn:hover { background: rgba(255,255,255,.18); }
+@media print {
+  .page-header, .sidebar { display: none !important; }
+  .shell { grid-template-columns: 1fr !important; }
+  body::before { display: none !important; }
+}
 </style>
 
 <!-- Intro -->
@@ -602,6 +619,7 @@ h2.section-heading {
     <span class="header-badge">SF</span>
     <span class="header-title">Strengths Facilitator Guide: PROSPECT 355</span>
     <span class="header-meta">CliftonStrengths &middot; All 13 Case Files</span>
+    <button class="hdr-print-btn" onclick="window.print()">Print</button>
   </div>
 </div>
 

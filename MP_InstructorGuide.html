@@ -561,6 +561,23 @@ h2.section-heading {
   margin: 12px 0;
 }
 .evm-formula span { color: var(--green); font-weight: 700; }
+
+.hdr-print-btn {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff;
+  border-radius: 4px;
+  padding: .3rem .7rem;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hdr-print-btn:hover { background: rgba(255,255,255,.18); }
+@media print {
+  .page-header, .sidebar { display: none !important; }
+  .shell { grid-template-columns: 1fr !important; }
+  body::before { display: none !important; }
+}
 </style>
 
 <!-- Intro band -->
@@ -596,6 +613,7 @@ h2.section-heading {
     <span class="header-badge">MP</span>
     <span class="header-title">Military Programs Instructor Guide: PROSPECT 355</span>
     <span class="header-meta">EM 5-1-11 &middot; ER 5-1-11 &middot; PMBOK 8th Ed</span>
+    <button class="hdr-print-btn" onclick="window.print()">Print</button>
   </div>
 </div>
 

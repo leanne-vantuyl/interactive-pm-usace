@@ -103,6 +103,7 @@ body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-s
   .toc-list{grid-template-columns:1fr;}
   .approval-grid{grid-template-columns:1fr;}
 }
+@media print{.topbar{display:none!important}}
 </style>
 </head>
 <body>
@@ -119,6 +120,7 @@ body{background:var(--body-bg);color:var(--text-main);font-family:'Inter',sans-s
     <a class="back-link" href="index.html">&#8592; Home</a>
     <button class="theme-toggle" onclick="toggleTheme()">◑</button>
     <button class="font-toggle" onclick="cycleFont()">Aa</button>
+    <button class="theme-toggle" onclick="window.print()">Print</button>
   </div>
 </nav>
 
