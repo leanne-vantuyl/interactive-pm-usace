@@ -362,6 +362,7 @@
       .page-title { font-size: 1.5rem; }
       .proc-chain { gap: .3rem; }
     }
+    @media print{.topbar{display:none!important}.back-link{display:none!important}}
   </style>
 </head>
 <body>
@@ -376,6 +377,7 @@
     <a class="back-link" href="Toolbelt.html#systems">&#8592; Toolbelt</a>
     <button class="ctrl-btn" onclick="toggleTheme()">&#9680; Theme</button>
     <button class="ctrl-btn" onclick="cycleFont()">Aa</button>
+    <button class="ctrl-btn" onclick="window.print()">Print</button>
   </div>
 </nav>
 

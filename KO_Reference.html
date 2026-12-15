@@ -382,6 +382,7 @@
       .cor-grid { grid-template-columns: 1fr; }
       .ref-table td:first-child { white-space: normal; width: auto; }
     }
+    @media print{.topbar{display:none!important}}
   </style>
 </head>
 <body>
@@ -396,6 +397,7 @@
   </div>
   <div class="topbar-right">
     <button class="ctrl-btn" onclick="toggleTheme()">Light / Dark</button>
+    <button class="ctrl-btn" onclick="window.print()">Print</button>
   </div>
 </div>
 
