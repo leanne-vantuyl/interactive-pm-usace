@@ -219,6 +219,29 @@ body{
   .ra-ref{display:none}
   .ra-table td:first-child{width:40%}
 }
+
+@media print{
+  .topbar{display:none!important}
+  .font-toggle,.theme-toggle{display:none!important}
+
+  /* Every read-ahead is a click-to-expand accordion on screen. Force
+     each card's content to print in full regardless of its on-screen
+     open/closed state, and drop the now-meaningless expand arrow. */
+  .ra-body{ display:block!important; }
+  .ra-chevron{ display:none!important; }
+
+  /* These definition tables are short -- never split one across a
+     page break, and never split a single row either. */
+  .ra-table{ page-break-inside:avoid; break-inside:avoid; }
+  tr{ page-break-inside:avoid; break-inside:avoid; }
+
+  /* Keep each card's header, and each in-card sub-section header,
+     with the content that follows it rather than stranded alone at
+     the bottom of a page. */
+  .ra-header{ page-break-after:avoid; break-after:avoid; }
+  .ra-section-hdr{ page-break-after:avoid; break-after:avoid; }
+  .day-label{ page-break-after:avoid; break-after:avoid; }
+}
 </style>
 </head>
 <body>
