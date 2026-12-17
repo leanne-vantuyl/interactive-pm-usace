@@ -612,7 +612,26 @@
       .cefms-meta { text-align: left; }
       .labor-table { font-size: .72rem; }
     }
-    @media print{.topbar{display:none!important}.back-link{display:none!important}}
+    @media print{
+      .topbar{display:none!important}
+      .back-link{display:none!important}
+
+      /* Repeat each table's header row on every printed page, and never
+         split a single row (or a sub-section header from the row right
+         after it) across a page break -- this is what was leaving blank
+         gaps and orphaned rows in Sections 2, 3, and 6. */
+      thead{ display:table-header-group; }
+      tr{ page-break-inside:avoid; break-inside:avoid; }
+      tr.section-row{ page-break-after:avoid; break-after:avoid; }
+
+      /* Short, self-contained tables should never be split across a
+         page boundary at all. */
+      .keep-together{ page-break-inside:avoid; break-inside:avoid; }
+
+      /* Keep each section's heading with the text that follows it. */
+      .section-label{ page-break-after:avoid; break-after:avoid; }
+      h2.section-title{ page-break-after:avoid; break-after:avoid; }
+    }
   </style>
 </head>
 <body>
@@ -670,7 +689,7 @@
     </div>
   </div>
 
-  <div class="ref-table-wrap">
+  <div class="ref-table-wrap keep-together">
     <table class="ref-table">
       <thead>
         <tr>
@@ -726,7 +745,7 @@
   <h2 class="section-title">How Labor Charges Impact Your Project</h2>
   <p class="section-body">Labor is the most common source of confusion on a USACE project report because the charge does not appear the moment someone works on your project. There is a lag between work, timesheet submission, supervisor approval, and posting. Understanding the lag prevents the PM from making decisions based on a report that is days or weeks behind actual consumption.</p>
 
-  <div class="ref-table-wrap">
+  <div class="ref-table-wrap keep-together">
     <table class="ref-table">
       <thead>
         <tr>
@@ -926,7 +945,10 @@
     <div class="labor-table-wrap">
       <div class="labor-table-hdr">Direct Labor Detail: Pay Period 28-FEB-2026</div>
       <table class="labor-table">
+        <thead>
         <tr><th>Employee / Role</th><th>Labor Code</th><th>Hours</th><th>Direct Labor Cost</th><th>Status</th></tr>
+        </thead>
+        <tbody>
         <tr><td>Maria Chen: Project Manager</td><td>01-PM</td><td>80.0</td><td>$6,840.00</td><td><span class="status-pill costed">Costed</span></td></tr>
         <tr><td>Priya Anand: Mechanical Engineer</td><td>03-MECH</td><td>80.0</td><td>$6,120.00</td><td><span class="status-pill costed">Costed</span></td></tr>
         <tr><td>Dana: Cost Engineer</td><td>00-PM</td><td>40.0</td><td>$3,050.00</td><td><span class="status-pill costed">Costed</span></td></tr>
@@ -934,6 +956,7 @@
         <tr><td>Pat: Scheduling Support</td><td>02-SKED</td><td>80.0</td><td>$4,760.00</td><td><span class="status-pill accrued">Accrued Est.</span></td></tr>
         <tr><td>Overhead / Indirect</td><td>N/A</td><td>N/A</td><td>$8,540.80</td><td><span class="status-pill costed">Costed</span></td></tr>
         <tr class="total-row"><td>Total, This Pay Period</td><td></td><td>360.0</td><td>$35,230.80</td><td></td></tr>
+        </tbody>
       </table>
     </div>
     <div class="annot-list">
@@ -993,7 +1016,7 @@
   <div class="section-label">Section 6</div>
   <h2 class="section-title">Quick Reference</h2>
 
-  <div class="ref-table-wrap">
+  <div class="ref-table-wrap keep-together">
     <table class="ref-table">
       <thead>
         <tr>

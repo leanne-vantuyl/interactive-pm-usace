@@ -453,7 +453,25 @@
       .quad-cell.rowlabel { writing-mode: horizontal-tb; transform:none; padding:.4rem; }
       .page-title { font-size: 1.5rem; }
     }
-  @media print{.topbar{display:none!important}.back-link{display:none!important}}
+  @media print{
+      .topbar{display:none!important}
+      .back-link{display:none!important}
+
+      /* Repeat each table's header row on every printed page, and never
+         split a single row (or a sub-section header from the row right
+         after it) across a page break. */
+      thead{ display:table-header-group; }
+      tr{ page-break-inside:avoid; break-inside:avoid; }
+      tr.section-row{ page-break-after:avoid; break-after:avoid; }
+
+      /* Short, self-contained tables should never be split across a
+         page boundary at all. */
+      .keep-together{ page-break-inside:avoid; break-inside:avoid; }
+
+      /* Keep each section's heading with the text that follows it. */
+      .section-label{ page-break-after:avoid; break-after:avoid; }
+      h2.section-title{ page-break-after:avoid; break-after:avoid; }
+    }
   </style>
 </head>
 <body>
