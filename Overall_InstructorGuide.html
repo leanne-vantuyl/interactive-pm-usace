@@ -1,0 +1,843 @@
+<meta charset="UTF-8">
+<title>Overall Instructor Guide | PROSPECT 355</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ============================================================
+   PROSPECT 355 -- Overall Instructor Guide
+   Layout: sticky sidebar nav + scrolling content, two-column
+   Palette: matches the CW/MP/SF Instructor Guides (navy + gold)
+   ============================================================ */
+:root {
+  --navy:      #1B3A6B;
+  --navy-mid:  #2A5298;
+  --gold:      #C8A84B;
+  --gold-lt:   #E8D080;
+  --cream:     #F7F4EE;
+  --warm-bg:   #FDFAF5;
+  --fg:        #1A1A2E;
+  --fg-mid:    #3A3A5C;
+  --fg-dim:    #6B6B8A;
+  --rule:      #D8D0C0;
+  --tag-bg:    #EAF0F8;
+  --tag-fg:    #1B3A6B;
+  --tip-bg:    #FFF8E8;
+  --tip-border:#C8A84B;
+  --warn-bg:   #FFF3E0;
+  --warn-border:#E08020;
+  --divider:   #E2DDD5;
+  --flow-slide-a: #1F6478;
+  --flow-slide-b: #2A8098;
+  --flow-case-a:  #A32E85;
+  --flow-case-b:  #C23FA0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:      #3A6BB8;
+    --navy-mid:  #5A8FD8;
+    --gold:      #D4B460;
+    --gold-lt:   #E8CC80;
+    --cream:     #1E1C18;
+    --warm-bg:   #181614;
+    --fg:        #EDE8DF;
+    --fg-mid:    #C0BAB0;
+    --fg-dim:    #8A8478;
+    --rule:      #3A3630;
+    --tag-bg:    #1A2840;
+    --tag-fg:    #90B8E8;
+    --tip-bg:    #2A2210;
+    --tip-border:#C8A84B;
+    --warn-bg:   #2A1A08;
+    --warn-border:#E08020;
+    --divider:   #302C28;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:      #3A6BB8;
+  --navy-mid:  #5A8FD8;
+  --gold:      #D4B460;
+  --gold-lt:   #E8CC80;
+  --cream:     #1E1C18;
+  --warm-bg:   #181614;
+  --fg:        #EDE8DF;
+  --fg-mid:    #C0BAB0;
+  --fg-dim:    #8A8478;
+  --rule:      #3A3630;
+  --tag-bg:    #1A2840;
+  --tag-fg:    #90B8E8;
+  --tip-bg:    #2A2210;
+  --tip-border:#C8A84B;
+  --warn-bg:   #2A1A08;
+  --warn-border:#E08020;
+  --divider:   #302C28;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--warm-bg);
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+
+/* ---- Page header ---- */
+.page-header {
+  background: var(--navy);
+  color: #fff;
+  padding-block: 0;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  border-bottom: 3px solid var(--gold);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--navy);
+  z-index: 101;
+}
+.page-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 10px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  flex-wrap: wrap;
+}
+.header-badge {
+  background: var(--gold);
+  color: #1A1A2E;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.header-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+  min-width: 0;
+  text-wrap: balance;
+}
+.header-meta {
+  font-size: 12px;
+  color: rgba(255,255,255,.6);
+  white-space: nowrap;
+}
+
+/* ---- Layout shell ---- */
+.shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 60px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 720px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+/* ---- Sidebar nav ---- */
+.sidebar {
+  background: var(--cream);
+  border-right: 1px solid var(--divider);
+  padding: 24px 0 40px;
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 46px);
+  height: calc(100vh - 46px - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 12px 16px;
+  padding: 7px 12px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.back-btn:hover { opacity: .82; }
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  padding: 16px 20px 6px;
+}
+.nav-link {
+  display: block;
+  padding: 7px 20px 7px 24px;
+  font-size: 13px;
+  color: var(--fg-mid);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.nav-link:hover {
+  color: var(--navy);
+  background: rgba(27,58,107,.06);
+  border-left-color: var(--gold);
+}
+.nav-link.active {
+  color: var(--navy);
+  font-weight: 600;
+  border-left-color: var(--gold);
+  background: rgba(27,58,107,.08);
+}
+.nav-link .lesson-num {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* ---- Main content ---- */
+.main {
+  padding: 40px 48px 80px;
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  .main { padding: 24px 20px 60px; }
+}
+
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 56px);
+}
+.section-heading {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--gold);
+}
+.block-content {
+  font-size: 14px;
+  color: var(--fg-mid);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.block-content strong { color: var(--fg); font-weight: 600; }
+
+h3.sub-heading {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy-mid);
+  margin: 24px 0 10px;
+}
+
+ul.plain-list, ol.plain-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--fg-mid);
+  line-height: 1.7;
+}
+ul.plain-list li, ol.plain-list li { margin-bottom: 8px; }
+ul.plain-list li strong, ol.plain-list li strong { color: var(--fg); font-weight: 600; }
+
+/* ---- Top intro box ---- */
+.intro-band {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: #fff;
+  padding: 36px max(20px, env(safe-area-inset-left,0px)) 28px;
+}
+.intro-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+.intro-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  margin: 6px 0 4px;
+}
+.intro-role {
+  font-size: 13.5px;
+  font-style: italic;
+  color: rgba(255,255,255,.82);
+  margin-bottom: 14px;
+}
+.intro-box {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 6px;
+  padding: 12px 16px;
+  max-width: 560px;
+  font-size: 13.5px;
+}
+.intro-box .label { font-weight: 700; color: var(--gold-lt); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.intro-box a { color: #fff; }
+.intro-byline { margin-top: 16px; font-size: 12.5px; color: rgba(255,255,255,.7); }
+.intro-warn { margin-top: 4px; font-size: 12.5px; color: var(--gold-lt); font-weight: 600; }
+
+/* ---- Table ---- */
+.table-scroll { overflow-x: auto; }
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ref-table th {
+  background: var(--navy);
+  color: #fff;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.ref-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--divider);
+  color: var(--fg-mid);
+  vertical-align: top;
+}
+.ref-table tr:last-child td { border-bottom: none; }
+.ref-table tr:nth-child(even) td { background: var(--cream); }
+
+/* ---- Callout ---- */
+.callout {
+  border-left: 4px solid var(--tip-border);
+  background: var(--tip-bg);
+  padding: 12px 16px;
+  border-radius: 0 6px 6px 0;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--fg-mid);
+}
+.callout-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ---- Instruction Transition Flow diagram ---- */
+.flow-diagram {
+  margin: 24px 0 32px;
+  padding: 24px 20px 20px;
+  background: var(--cream);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+}
+.flow-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+.flow-step { display: flex; flex-direction: column; align-items: center; }
+.flow-box {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 5px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,.15);
+}
+.flow-box.w1 { width: 46%; align-self: flex-start; background: linear-gradient(135deg, var(--flow-slide-a), var(--flow-slide-b)); }
+.flow-box.w2 { width: 54%; align-self: flex-start; margin-left: 8%; background: linear-gradient(135deg, var(--flow-slide-a), var(--flow-slide-b)); }
+.flow-box.w3 { width: 46%; align-self: flex-start; margin-left: 16%; background: linear-gradient(135deg, var(--flow-case-a), var(--flow-case-b)); }
+.flow-box.w4 { width: 62%; align-self: flex-start; margin-left: 24%; background: linear-gradient(135deg, var(--flow-case-a), var(--flow-case-b)); }
+.flow-box.w5 { width: 62%; align-self: flex-start; margin-left: 32%; background: linear-gradient(135deg, var(--flow-slide-a), var(--flow-slide-b)); }
+.flow-arrow { width: 100%; text-align: center; color: #AAA49A; font-size: 18px; line-height: 1.2; margin: 2px 0; }
+.flow-arrow.a1 { padding-left: 23%; text-align: left; }
+.flow-arrow.a2 { padding-left: 35%; text-align: left; }
+.flow-arrow.a3 { padding-left: 39%; text-align: left; }
+.flow-arrow.a4 { padding-left: 55%; text-align: left; }
+.flow-rule { border-top: 2px solid var(--fg); margin: 18px 0 12px; max-width: 70%; }
+.flow-caption { font-size: 13px; color: var(--fg-mid); }
+.flow-caption strong { color: var(--fg); }
+.flow-caption a { color: var(--navy); font-weight: 600; word-break: break-all; }
+
+@media (max-width: 600px) {
+  .flow-box.w1, .flow-box.w2, .flow-box.w3, .flow-box.w4, .flow-box.w5 { width: 100% !important; margin-left: 0 !important; font-size: 12.5px; }
+  .flow-arrow.a1, .flow-arrow.a2, .flow-arrow.a3, .flow-arrow.a4 { padding-left: 0; text-align: center; }
+}
+
+.hdr-print-btn {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff;
+  border-radius: 4px;
+  padding: .3rem .7rem;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hdr-print-btn:hover { background: rgba(255,255,255,.18); }
+@media print {
+  .page-header, .sidebar { display: none !important; }
+  .shell { grid-template-columns: 1fr !important; }
+  body::before { display: none !important; }
+  .flow-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<div class="intro-band">
+  <div style="max-width:1100px; margin:0 auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px));">
+    <div class="intro-eyebrow">Interactive PM in USACE &middot; Instructor Guide</div>
+    <h1 class="intro-name">Overall Instructor Guide</h1>
+    <div class="intro-role">Instructor Guide: passwords, access, and how to run PROSPECT 355</div>
+    <div class="intro-box">
+      <span class="label">Instructor View</span>
+      leanne-vantuyl.github.io/interactive-pm-usace -- click Instructor View -- password 355FY2027
+    </div>
+    <div class="intro-byline">Leanne Van Tuyl, PMP &middot; PPM Community of Practice, HQ USACE &middot; December 2026</div>
+    <div class="intro-warn">For facilitators and course administrators only. Not for distribution to students.</div>
+  </div>
+</div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <span class="header-badge">All Tracks</span>
+    <span class="header-title">Overall Instructor Guide: PROSPECT 355</span>
+    <span class="header-meta">ER 5-1-11 &middot; EM 5-1-11 &middot; PMI PMBOK 8th Ed.</span>
+    <button class="hdr-print-btn" onclick="window.print()">Print</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="sidebar" aria-label="Section navigation">
+    <a href="IG.html" class="back-btn" aria-label="Back to Instructor View">&larr; Instructor View</a>
+    <div class="nav-section-label">Sections</div>
+    <a class="nav-link" href="#how-it-works">1. How the Course Works</a>
+    <a class="nav-link" href="#instructor-view">2. Getting Into the Instructor View</a>
+    <a class="nav-link" href="#passwords">3. Giving Out Cohort Passwords</a>
+    <a class="nav-link" href="#tracker">4. Using the Course Tracker</a>
+    <a class="nav-link" href="#role">5. Your Role as an Instructor</a>
+    <a class="nav-link" href="#template">6. The Case File Template</a>
+    <a class="nav-link" href="#schedule">7. Running the Course, Day by Day</a>
+    <a class="nav-link" href="#checklist">8. Instructor Preparation Checklist</a>
+    <a class="nav-link" href="#admin">9. Admin &amp; Recordkeeping</a>
+    <a class="nav-link" href="#troubleshooting">10. If Something Goes Wrong</a>
+    <a class="nav-link" href="#quickref">11. Quick Reference</a>
+  </nav>
+
+  <main class="main">
+
+    <section class="section" id="how-it-works">
+      <h2 class="section-heading">1. How the Course Works</h2>
+      <p class="block-content">Interactive PM in USACE is the interactive component of PROSPECT 355, a 4-day instructor-led course built around the PDBP lifecycle. Students follow a single fictional PM, Maria Chen, through a Building 4521 renovation across thirteen case files, from an unfamiliar PDT in Case File 01 to a closed-out AAR in Case File 13. Each case file pairs a PDBP doctrine concept with a people-skill lesson, a branching decision scenario, and a Knowledge Check (67% to pass).</p>
+      <p class="block-content">Students work through the site on their own device during class, with class time reserved for discussion and debrief rather than reading. The storyline is continuous (later case files reference earlier ones), but every case file also stands on its own.</p>
+
+      <h3 class="sub-heading">Day-by-day structure</h3>
+      <p class="block-content">This follows the official Schedule of Instruction for PROSPECT 2027-ULC-355 (references: ER 5-1-11, EM 5-1-11, PMI PMBOK 8th Ed.). Lesson leads for L01-L13 (other than SF's three, below) are not dictated by the schedule -- CW and MP agree on the split between themselves.</p>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Day</th><th>Theme</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td>Day 1</td><td>Who You Are and Where You Are -- Initiation</td><td>L00 (USACE &amp; PDBP); L01-L02 combined; Case Files 01-03</td></tr>
+            <tr><td>Day 2</td><td>What Do We Promise -- Planning</td><td>L04-L07; Case Files 04-06 (L06 is SF-led)</td></tr>
+            <tr><td>Day 3</td><td>How Do We Deliver -- Execution &amp; Control</td><td>L08-L10; Case Files 07-10 (L09 is SF-led)</td></tr>
+            <tr><td>Day 4</td><td>Finishing Well -- Closeout</td><td>L11-L13; Case Files 11-13; Post-Test (L12 is SF-led)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="block-content" style="margin-top:16px;">All of this depends on the instructor sending the Student Quick Start guide and the cohort's Pre-Test password out several days before Day 1 -- see Section 3 and Section 8. Once students have both, they should:</p>
+      <ul class="plain-list">
+        <li>Register their profile on the Register page (sets up their name and cohort for tracking).</li>
+        <li>Complete the Pre-Work read-aheads (14 short cards, one per lesson).</li>
+        <li>Take the Pre-Test (cohort password required, see Section 3).</li>
+      </ul>
+      <p class="block-content">Case File 13 on Day 4 is followed by a live AAR &amp; Wrap-Up, then the Course Review Kahoot, the Post-Test, and finally the official End-of-Course Questionnaire/Survey during class close-out.</p>
+    </section>
+
+    <section class="section" id="instructor-view">
+      <h2 class="section-heading">2. Getting Into the Instructor View</h2>
+      <p class="block-content">The student homepage (index.html) has an Instructor View card near the top, separate from everything students use. It is password-protected and opens a dashboard of facilitator tools; it does not require logging into GitHub or anything outside the browser.</p>
+
+      <h3 class="sub-heading">Instructor password</h3>
+      <p class="block-content">355FY2027 (not case-sensitive; the site automatically uppercases what you type)</p>
+
+      <p class="block-content">From the Instructor View dashboard you can reach every facilitator tool in one place:</p>
+      <ul class="plain-list">
+        <li><strong>Course Tracker:</strong> the admin dashboard (Section 4).</li>
+        <li><strong>Your Instructor Guide (CW, MP, or SF):</strong> day-by-day facilitation notes with scripted SAY blocks and WATCH FOR cues, covering your role, the full schedule, and case file debrief guidance. All three are open to any instructor, not just that track's lead.</li>
+        <li><strong>Knowledge Check Answer Key:</strong> correct answers and explanations for all 13 case files, printable.</li>
+        <li><strong>Pre-Test &amp; Post-Test Answer Key:</strong> all 20 questions on each test with rationale, printable.</li>
+        <li><strong>Kahoot Question Banks:</strong> the Day 2/3/4 opening quiz questions with discussion prompts, plus the Day 4 Course Review Kahoot.</li>
+        <li><strong>Pre-Work Read-Aheads:</strong> the same 14 cards students see, for preview before assigning.</li>
+        <li><strong>Schedule of Instructors, FY27:</strong> the national roster of who is CW/MP/SF certified and assigned to each session, by date and location.</li>
+      </ul>
+      <p class="block-content">The dashboard also shows the full day-by-day schedule and the student site URL, so it works as a one-page reference during class prep.</p>
+
+      <h3 class="sub-heading">Kahoot login (for SF, to launch each morning's opening quiz)</h3>
+      <p class="block-content">kahoot.com -- leanne.vantuyl@usace.army.mil -- USACEFY27</p>
+    </section>
+
+    <section class="section" id="passwords">
+      <h2 class="section-heading">3. Giving Out Cohort Passwords</h2>
+      <p class="block-content">The Pre-Test and Post-Test are each gated by a password, and every cohort gets its own pair: a Pre-Test password and a different Post-Test password. This keeps a student who learns the Pre-Test password from reusing it on the Post-Test, and keeps one cohort's test results separate from another's.</p>
+      <p class="block-content">The End-of-Course Questionnaire no longer uses a cohort password; it now points straight to the official Training Center form.</p>
+
+      <h3 class="sub-heading">When to share each password</h3>
+      <ul class="plain-list">
+        <li>Share the Pre-Test password several days before Day 1, together with the Student Quick Start guide (the "Student Quick Start" link on the student homepage). The Pre-Test is done before students arrive, not in class -- they need the password in hand well ahead of time to finish it along with registration and the Pre-Work read-aheads.</li>
+        <li>Share the Post-Test password only at the point in Day 4 when the class is ready to test, after Case File 13.</li>
+        <li>Deactivating a password later blocks new submissions without touching data already collected, so you can safely shut a test down once everyone has finished.</li>
+      </ul>
+
+      <h3 class="sub-heading">Where the passwords live</h3>
+      <p class="block-content">Cohort passwords are managed in one place: the Course Tracker, under its Passwords tab (reachable from the Instructor View dashboard). Use the "View Passwords For" dropdown there to pull up one cohort's full set, Pre-Test and Post-Test, instead of scrolling a flat list. The same screen is where you add a password for a brand-new cohort.</p>
+      <p class="block-content">A plain-text copy of each cohort's passwords is also kept in the project's cohort password reference document for quick lookup, but the Course Tracker is the live, authoritative source: add new cohorts there, not in the reference document.</p>
+    </section>
+
+    <section class="section" id="tracker">
+      <h2 class="section-heading">4. Using the Course Tracker</h2>
+      <p class="block-content">The Course Tracker is the instructor-facing admin dashboard behind the Instructor View. It reads live from the course database, so pick a cohort first on whichever tab you're using to load that cohort's data. It has eight tabs:</p>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Tab</th><th>What it's for</th></tr></thead>
+          <tbody>
+            <tr><td>Groups</td><td>Builds balanced small groups from each student's CliftonStrengths results. Lets you set group size, re-shuffle, copy a roster for email, and generate PowerPoint-ready slide images (a class strengths map, a groups overview, and one slide per group) as a downloadable .zip.</td></tr>
+            <tr><td>Decision Trends</td><td>Shows how the whole cohort voted on each case file's branching decisions, case file by case file.</td></tr>
+            <tr><td>Knowledge Check</td><td>Percent correct by question, across all 13 case files' Knowledge Checks.</td></tr>
+            <tr><td>Pre / Post Test</td><td>Side-by-side comparison of each cohort's Pre-Test and Post-Test scores.</td></tr>
+            <tr><td>Passwords</td><td>Add, view, and deactivate each cohort's Pre-Test and Post-Test passwords (Section 3).</td></tr>
+            <tr><td>Test Results</td><td>Individual test submissions and scores.</td></tr>
+            <tr><td>Instructors</td><td>The FY27 national roster -- who is CW/MP/SF certified and who is assigned to each scheduled session, by date and location. Not cohort-specific; viewable by session or by instructor.</td></tr>
+            <tr><td>Export &amp; Setup</td><td>Data export and database status.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="block-content" style="margin-top:16px;">The Groups tab loads first when you open the Course Tracker, since building strengths-balanced groups is usually the first thing an instructor needs before Day 1.</p>
+      <div class="callout">
+        <span class="callout-label">No separate gate</span>
+        The Course Tracker itself has no separate password gate of its own; access to it is controlled by keeping the Instructor View password (Section 2) and its own URL out of student-facing material.
+      </div>
+
+      <h3 class="sub-heading">Running the Groups Tab</h3>
+      <p class="block-content">Groups loads first because it is usually the first thing you need before Day 1:</p>
+      <ul class="plain-list">
+        <li>Pick a cohort at the top of the page, then choose a group size (~4, ~5, or ~6 per group) from the dropdown.</li>
+        <li>Click Re-shuffle as many times as you want until the strengths mix across groups looks right -- there is no limit and nothing is saved until you leave the page as-is.</li>
+        <li>Copy for Email pastes a plain-text roster you can drop straight into an email to the class.</li>
+        <li>Copy Overview Slide and Download All Slides (.zip) give you PowerPoint-ready images -- a groups overview plus one slide per group -- for your deck; Print Class Strengths Map, Copy Class Map Slide, and Download Class Map PNG do the same for the whole-class view (all 34 themes, how many participants have each, and who).</li>
+      </ul>
+
+      <h3 class="sub-heading">Managing Cohort Passwords</h3>
+      <p class="block-content">In the Passwords tab:</p>
+      <ul class="plain-list">
+        <li>Use the "View Passwords For" dropdown to pull up one cohort's existing Pre-Test and Post-Test passwords.</li>
+        <li>To add a new one, pick the cohort and test type below, type the plain-text password, and click + Add Password.</li>
+        <li>Each password row has its own Deactivate button once it is active, and a Reactivate button once it is not -- toggle either way without losing any data already collected.</li>
+      </ul>
+
+      <h3 class="sub-heading">Managing the FY27 Instructor Schedule</h3>
+      <p class="block-content">The Instructors tab holds the national roster, not any one cohort's data:</p>
+      <ul class="plain-list">
+        <li>Switch between By Session and By Instructor to see the same roster organized either way.</li>
+        <li>To add yourself or a colleague, fill in the row under Add an Entry -- name, org, and which of CW/MP/SF -- plus the session code, dates, and location once you have an assignment, and click + Add Entry.</li>
+        <li>An instructor with no FY27 session yet still gets a row, with the session fields left blank for now.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="role">
+      <h2 class="section-heading">5. Your Role as an Instructor</h2>
+      <p class="block-content">Every cohort is co-taught by three instructors, each with their own Instructor Guide:</p>
+      <p class="block-content"><strong>Civil Works (CW) and Military Programs (MP) leads:</strong> split the ten standard lessons between you -- L01 (PDT &amp; Charter), L02 (Scope &amp; Sponsor Alignment), L03 (WBS in Practice), L04 (The Schedule), L05 (The Cost Estimate), L07 (Measuring Performance), L08 (Risk Management), L10 (Change Management), L11 (Risk as Opportunity), and L13 (Closing the Project). Which of you leads which lesson is not dictated -- agree on the split with your co-instructor before Day 1. L01 and L02 run as one combined block on Day 1 morning; split delivery between yourselves. Lesson 00 (USACE and the PDBP), which opens Day 1, is led jointly by all three instructors, not by CW/MP alone.</p>
+      <p class="block-content"><strong>Strengths Facilitator (SF):</strong> opens Day 1 with the Icebreaker, opens every subsequent day with a Kahoot (plus the Day 4 Course Review Kahoot), leads the Strengths Debrief and Bridge Forward portion of every case file, and leads three standalone lessons solo: L06 (Leading the Team), L09 (Running PDT Meetings), and L12 (Prioritization). This part is fixed. The case file that follows each of those three lessons is still co-facilitated by all three instructors like every other case file -- SF leading the lesson itself is what's fixed, not the debrief that follows it.</p>
+      <div class="callout">
+        <span class="callout-label">Lead instructor</span>
+        One of the three is designated lead instructor, by seniority, for the session. The lead owns the administrative and recordkeeping duties in Section 9, regardless of which track they teach. All three Instructor Guides carry the same Admin &amp; Recordkeeping section so whoever ends up leading can work from their own copy.
+      </div>
+    </section>
+
+    <section class="section" id="template">
+      <h2 class="section-heading">6. The Case File Template</h2>
+      <p class="block-content">Every lesson-to-case-file pairing on the schedule follows the same transition flow, moving between the classroom slides and the digital case file on the course site:</p>
+
+      <div class="flow-diagram">
+        <div class="flow-title">Instruction Transition Flow</div>
+        <div class="flow-step">
+          <div class="flow-box w1">Slides: Lesson</div>
+          <div class="flow-arrow a1">&#9660;</div>
+          <div class="flow-box w2">Slides: Skill Exercise</div>
+          <div class="flow-arrow a2">&#9660;</div>
+          <div class="flow-box w3">Case File</div>
+          <div class="flow-arrow a3">&#9660;</div>
+          <div class="flow-box w4">Case File Knowledge Check</div>
+          <div class="flow-arrow a4">&#9660;</div>
+          <div class="flow-box w5">Slides: Debrief &amp; Summary</div>
+        </div>
+        <div class="flow-rule"></div>
+        <div class="flow-caption"><strong>Interactive PM in USACE -- Case Files:</strong><br><a href="index.html">https://leanne-vantuyl.github.io/interactive-pm-usace/index.html</a></div>
+      </div>
+
+      <p class="block-content">All thirteen case files run the same 60-minute shape once you reach the "Case File" step above. Once you know this rhythm, every case file block on the schedule in Section 7 is the same thing in practice:</p>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Block</th><th>Min</th><th>Lead</th><th>What Happens</th></tr></thead>
+          <tbody>
+            <tr><td>Bridge (intro)</td><td>5</td><td>SF</td><td>SF opens: connects the last lesson to this scenario. No scenario content yet.</td></tr>
+            <tr><td>Decision 1</td><td>10</td><td>ALL</td><td>Teams discuss and lock in the tool. Consequence revealed on submit. CW/MP circulate.</td></tr>
+            <tr><td>Decision 2</td><td>10</td><td>ALL</td><td>Same pattern.</td></tr>
+            <tr><td>Decision 3</td><td>10</td><td>ALL</td><td>Same pattern. After the consequence is revealed, the instructor names the doctrine principle.</td></tr>
+            <tr><td>Knowledge Check (6 Qs)</td><td>10</td><td>ALL</td><td>Teams vote in the tool. After final submit, the upside-down question card flips. Unstructured break while teams answer; no instructor-led KC debrief.</td></tr>
+            <tr><td>Strengths Debrief</td><td>10</td><td>SF</td><td>SF reads the prompt aloud, 4-minute table discussion, 2-3 responses to the full room.</td></tr>
+            <tr><td>Bridge Forward</td><td>5</td><td>SF</td><td>SF names the next lesson's concept and states the carry question.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <h2 class="section-heading">7. Running the Course, Day by Day</h2>
+      <p class="block-content">This is the official Schedule of Instruction for PROSPECT 2027-ULC-355, block by block. Case file blocks follow the template in Section 6 and are not spelled out again here. Lead is shown as "CW/MP" wherever the schedule leaves the split between the two of you -- it is not dictated; agree on it with your co-instructor before Day 1. "CW/MP/SF" means all three co-facilitate.</p>
+
+      <h3 class="sub-heading">Day 1: Who You Are and Where You Are -- Initiation: The PDT, Charter, and Scope</h3>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Time</th><th>Block</th><th>Min</th><th>Lead</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>0800-0900</td><td><strong>Course Opening &amp; Overview, and Icebreaker</strong></td><td>60</td><td>SF</td><td>Introductions, SF results context, the Maria Chen story. Confirm everyone has their SF results.</td></tr>
+            <tr><td>0900-0930</td><td><strong>L00: USACE and the PDBP</strong></td><td>30</td><td>CW/MP/SF</td><td>USACE org, PDBP (ER 5-1-11), Lifecycle Map. Led jointly, not split between CW/MP.</td></tr>
+            <tr><td>0930-0945</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>0945-1045</td><td><strong>L01 + L02 Combined: The PDT &amp; Charter / Scope &amp; Sponsor Alignment</strong></td><td>60 (30+30)</td><td>CW/MP</td><td>One integrated block. Split delivery between yourselves.</td></tr>
+            <tr><td>1045-1145</td><td><strong>CF01: New PM, Unclear Roles</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>1145-1245</td><td><strong>Lunch</strong></td><td>60</td><td>--</td><td></td></tr>
+            <tr><td>1245-1345</td><td><strong>CF02: Schedule vs. Scope</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>1345-1400</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1400-1430</td><td><strong>L03: The WBS and Scope in Practice</strong></td><td>30</td><td>CW/MP</td><td>WBS levels, scope-to-schedule connection.</td></tr>
+            <tr><td>1430-1530</td><td><strong>CF03: The Renovation</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>1530-1545</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1545-1600</td><td><strong>Day 1 Soft Skills Synthesis</strong></td><td>15</td><td>SF</td><td>Which strength showed up most in Initiation?</td></tr>
+            <tr><td>1600-1645</td><td><strong>Day 1 AAR -- Class PDT Charter -- Team Logo</strong></td><td>45</td><td>CW/MP/SF</td><td>Build the class's own PDT charter and team logo as a group exercise.</td></tr>
+            <tr><td>1645-1700</td><td><strong>Read-A-Head for Day 2</strong></td><td>15</td><td>Students</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Day 2: What Do We Promise -- Planning: The Schedule, Cost Estimate, Leading the Team, and Performance</h3>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Time</th><th>Block</th><th>Min</th><th>Lead</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>0800-0815</td><td><strong>Kahoot: Day 1 Review</strong></td><td>15</td><td>SF</td><td>10 questions from the Day 1 KC bank.</td></tr>
+            <tr><td>0815-0845</td><td><strong>L04: The Schedule</strong></td><td>30</td><td>CW/MP</td><td>Gantt, critical path, baseline.</td></tr>
+            <tr><td>0845-0945</td><td><strong>CF04: Built to Slip</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>0945-1000</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1000-1030</td><td><strong>L05: The Cost Estimate</strong></td><td>30</td><td>CW/MP</td><td>IGE, SIOH, contingency, ceiling vs. project cost.</td></tr>
+            <tr><td>1030-1130</td><td><strong>CF05: The Number Doesn't Fit</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>1130-1230</td><td><strong>Lunch</strong></td><td>60</td><td>--</td><td></td></tr>
+            <tr><td>1230-1330</td><td><strong>L06: Leading the Team</strong></td><td>60</td><td>SF</td><td>SF leads this lesson solo -- fixed.</td></tr>
+            <tr><td>1330-1345</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1345-1445</td><td><strong>CF06: The Feedback Conversation</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6. All three co-facilitate, same as any other case file.</td></tr>
+            <tr><td>1445-1500</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1500-1530</td><td><strong>L07: Measuring Performance</strong></td><td>30</td><td>CW/MP</td><td>PV, EV, AC, SPI, CPI.</td></tr>
+            <tr><td>1530-1615</td><td><strong>PM Toolbox Walk Through and USACE Quick Links</strong></td><td>45</td><td>SF</td><td></td></tr>
+            <tr><td>1615-1630</td><td><strong>Day 2 Soft Skills Synthesis</strong></td><td>15</td><td>CW/MP/SF</td><td></td></tr>
+            <tr><td>1630-1645</td><td><strong>Day 2 AAR</strong></td><td>15</td><td>CW/MP/SF</td><td></td></tr>
+            <tr><td>1645-1700</td><td><strong>Read-A-Head for Day 3</strong></td><td>15</td><td>Students</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Day 3: How Do We Deliver -- Execution, Monitoring, and Control: The Risk, Running Meetings, and Change Management</h3>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Time</th><th>Block</th><th>Min</th><th>Lead</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>0800-0815</td><td><strong>Kahoot: Day 2 Review</strong></td><td>15</td><td>SF</td><td></td></tr>
+            <tr><td>0815-0915</td><td><strong>CF07: The Phantom Slip</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>0915-0945</td><td><strong>L08: Risk Management</strong></td><td>30</td><td>CW/MP</td><td>Risk Register anatomy; risk vs. assumption vs. issue.</td></tr>
+            <tr><td>0945-1000</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1000-1100</td><td><strong>CF08: The Risk Nobody Tracked</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>1100-1130</td><td><strong>USACE PM Certification</strong></td><td>30</td><td>CW/MP/SF</td><td></td></tr>
+            <tr><td>1130-1230</td><td><strong>Lunch</strong></td><td>60</td><td>--</td><td></td></tr>
+            <tr><td>1230-1315</td><td><strong>L09: Running PDT Meetings</strong></td><td>45</td><td>SF</td><td>SF leads this lesson solo -- fixed.</td></tr>
+            <tr><td>1315-1415</td><td><strong>CF09: The Meeting That Got Away</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6. All three co-facilitate, same as any other case file.</td></tr>
+            <tr><td>1415-1430</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1430-1500</td><td><strong>L10: Change Management</strong></td><td>30</td><td>CW/MP</td><td>A verbal approval is not an approval.</td></tr>
+            <tr><td>1500-1600</td><td><strong>CF10: The Wrong Shade of Gray</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>1600-1615</td><td><strong>Day 3 Synthesis</strong></td><td>15</td><td>CW/MP/SF</td><td></td></tr>
+            <tr><td>1615-1630</td><td><strong>Day 3 AAR</strong></td><td>15</td><td>CW/MP/SF</td><td></td></tr>
+            <tr><td>1630-1700</td><td><strong>Read-A-Head for Day 4</strong></td><td>30</td><td>Students</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Day 4: Finishing Well -- Closeout: The Opportunity of Risk, Prioritization, Time Management, Closeout, and Test</h3>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Time</th><th>Block</th><th>Min</th><th>Lead</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>0800-0815</td><td><strong>Kahoot: Day 3 Review</strong></td><td>15</td><td>SF</td><td></td></tr>
+            <tr><td>0815-0845</td><td><strong>L11: Risk as Opportunity</strong></td><td>30</td><td>CW/MP</td><td>Opportunity register; float as opportunity.</td></tr>
+            <tr><td>0845-0945</td><td><strong>CF11: Two Faces of Risk</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6.</td></tr>
+            <tr><td>0945-1000</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1000-1030</td><td><strong>L12: Prioritization</strong></td><td>30</td><td>SF</td><td>SF leads this lesson solo -- fixed.</td></tr>
+            <tr><td>1030-1130</td><td><strong>CF12: The Favor</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6. All three co-facilitate, same as any other case file.</td></tr>
+            <tr><td>1130-1230</td><td><strong>Lunch</strong></td><td>60</td><td>--</td><td></td></tr>
+            <tr><td>1230-1300</td><td><strong>L13: Closing the Project</strong></td><td>30</td><td>CW/MP</td><td>Closeout checklist; AAR's four questions.</td></tr>
+            <tr><td>1300-1400</td><td><strong>CF13: Closing Well</strong></td><td>60</td><td>CW/MP/SF</td><td>Template in Section 6; caps the full lifecycle arc.</td></tr>
+            <tr><td>1400-1415</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1415-1445</td><td><strong>AAR &amp; Wrap-Up</strong></td><td>30</td><td>CW/MP/SF</td><td></td></tr>
+            <tr><td>1445-1530</td><td><strong>Course Review -- Kahoot</strong></td><td>45</td><td>SF</td><td></td></tr>
+            <tr><td>1530-1545</td><td><strong>Break</strong></td><td>15</td><td>--</td><td></td></tr>
+            <tr><td>1545-1645</td><td><strong>Post-Test</strong></td><td>60</td><td>CW/MP/SF</td><td>Individual and quiet; no group discussion during this block.</td></tr>
+            <tr><td>1645-1700</td><td><strong>EOC Questionnaire/Survey and Clean-Up</strong></td><td>15</td><td>CW/MP/SF</td><td>The official End-of-Course Questionnaire, via the Training Center form.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <h2 class="section-heading">8. Instructor Preparation Checklist</h2>
+      <p class="block-content">Shared across all three tracks, before Day 1:</p>
+      <ol class="plain-list">
+        <li>Get the current Instructor View password from Leanne if 355FY2027 has rotated, and confirm you can get in.</li>
+        <li>Several days before Day 1, send registered students the Student Quick Start guide and your cohort's Pre-Test password, so they can register, work through the Pre-Work read-aheads, and complete the Pre-Test before they arrive.</li>
+        <li>Review all 13 Maria Chen / Building 4521 case files.</li>
+        <li>Coordinate the L01+L02 combined-block split with your co-lead (CW and MP), and review the Day 1 opening sequence (Icebreaker, then L00) together with SF.</li>
+        <li>Confirm case file packets (all 13) are at every seat, or confirm digital access; test A/V.</li>
+        <li>In Course Tracker, confirm your cohort's Pre-Test and Post-Test passwords are set (Passwords tab) and check the Schedule of Instructors for your session's assignment (Instructors tab).</li>
+      </ol>
+      <p class="block-content">Each Instructor Guide's own Pre-Course Preparation section adds a few items specific to that track (for example: tabbing EM 5-1-11 sections, prepping a worked EVM example for L7, confirming the Day 4 closing sequence) -- read that section in your own guide as well.</p>
+    </section>
+
+    <section class="section" id="admin">
+      <h2 class="section-heading">9. Admin &amp; Recordkeeping (Lead Instructor)</h2>
+      <p class="block-content">These belong to whoever is lead instructor for the session, regardless of track. Complete each at the indicated time.</p>
+
+      <h3 class="sub-heading">Room Setup &amp; A/V -- before Day 1, arrive 30 min early</h3>
+      <ul class="plain-list">
+        <li>Confirm the projector/display works and slides advance correctly from your position.</li>
+        <li>Verify the course link (GitHub Pages) is reachable on the classroom network.</li>
+        <li>Post the course URL and cohort login at the front of the room.</li>
+        <li>Confirm all 13 case file packets are at every seat, or confirm digital access.</li>
+        <li>Identify the classroom point of contact for facility issues.</li>
+      </ul>
+
+      <h3 class="sub-heading">iRoster &amp; Attendance -- 0745 each morning</h3>
+      <ul class="plain-list">
+        <li>Day 1: open iRoster, confirm every enrolled participant is listed, and check each in as they arrive -- don't wait until after class starts.</li>
+        <li>Flag any walk-ins or roster discrepancies to the PROSPECT registrar immediately.</li>
+        <li>Days 2-4: mark attendance before the 0800 Kahoot; record early departures.</li>
+      </ul>
+
+      <h3 class="sub-heading">Pre-Test -- before Day 1 (self-paced, students complete it before arriving)</h3>
+      <ul class="plain-list">
+        <li>Several days before Day 1, send registered students the Student Quick Start guide and your cohort's Pre-Test password together, so they can finish it ahead of time -- do not wait until students are in the room.</li>
+        <li>Check iRoster before Day 1 and follow up with anyone who hasn't submitted; record completion once all submissions are in. It is a baseline measure only -- do not review answers with the class.</li>
+      </ul>
+
+      <h3 class="sub-heading">Post-Test -- Day 4, after the final lesson block, before closeout</h3>
+      <ul class="plain-list">
+        <li>Distribute or display the post-test password; allow completion before the closeout remarks.</li>
+        <li>Record completion in iRoster and confirm the system captured every participant.</li>
+      </ul>
+
+      <h3 class="sub-heading">Materials &amp; Course Access</h3>
+      <ul class="plain-list">
+        <li>Share the course URL with all participants: leanne-vantuyl.github.io/interactive-pm-usace</li>
+        <li>Confirm participants can reach the Pre-Work read-aheads and case files from their own devices.</li>
+        <li>Confirm SF has the Kahoot deck loaded for each morning block (Days 2-4) and the Course Review Kahoot (Day 4 afternoon); SF logs in at kahoot.com with leanne.vantuyl@usace.army.mil / USACEFY27.</li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-label">Course Closeout, Day 4</span>
+        Before participants leave, confirm the post-test is complete in iRoster, verify all four days of attendance are recorded, and note any roster exceptions for the PROSPECT registrar. Certificate processing follows standard PROSPECT timelines.
+      </div>
+    </section>
+
+    <section class="section" id="troubleshooting">
+      <h2 class="section-heading">10. If Something Goes Wrong</h2>
+      <ul class="plain-list">
+        <li><strong>The Instructor View password doesn't work.</strong> Double-check you're typing 355FY2027 -- case doesn't matter, the site uppercases it for you. If it still doesn't work, the password may have rotated for a new fiscal year; confirm the current one with Leanne.</li>
+        <li><strong>A cohort's Pre-Test or Post-Test password is not set yet.</strong> Add it directly in Course Tracker's Passwords tab -- it stores the plain password, visible there for the rest of the course.</li>
+        <li><strong>You need EOCQ results.</strong> They are not in Course Tracker. Contact Leanne or Brenda for the Training Center results link.</li>
+        <li><strong>Kahoot won't let SF log in.</strong> Use kahoot.com with leanne.vantuyl@usace.army.mil / USACEFY27. If that no longer works, confirm the current password with Leanne before class.</li>
+        <li><strong>A student's progress disappeared.</strong> This almost always means a different device, browser, or a cleared cache. You cannot restore it, but you can help them get back on track from here.</li>
+        <li><strong>Numbers in Course Tracker look off.</strong> Refresh the page first, and confirm you are viewing the right cohort filter.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="quickref">
+      <h2 class="section-heading">11. Quick Reference</h2>
+      <div class="table-scroll">
+        <table class="ref-table">
+          <thead><tr><th>Item</th><th>Where to Find It</th></tr></thead>
+          <tbody>
+            <tr><td>Student homepage</td><td>leanne-vantuyl.github.io/interactive-pm-usace</td></tr>
+            <tr><td>Instructor View</td><td>Instructor View card on the student homepage; password 355FY2027</td></tr>
+            <tr><td>Course Tracker</td><td>Linked from the Instructor View dashboard</td></tr>
+            <tr><td>Cohort passwords</td><td>Course Tracker &rarr; Passwords tab (add/view/deactivate)</td></tr>
+            <tr><td>FY27 Instructor Schedule</td><td>Course Tracker &rarr; Instructors tab</td></tr>
+            <tr><td>Kahoot login (for SF)</td><td>kahoot.com -- leanne.vantuyl@usace.army.mil / USACEFY27</td></tr>
+            <tr><td>Your Instructor Guide (CW/MP/SF)</td><td>Linked from the Instructor View dashboard; covers your role, the full schedule, and case file facilitation notes</td></tr>
+            <tr><td>Day-by-day schedule, all facilitator tools</td><td>Instructor View dashboard</td></tr>
+            <tr><td>End-of-Course Questionnaire live results</td><td>Official Training Center form's own instructor view; ask Leanne or Brenda for the link</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function() {
+  var sections = document.querySelectorAll('.section[id]');
+  var navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  function onScroll() {
+    var scrollY = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(s) {
+      if (s.offsetTop <= scrollY) current = s.id;
+    });
+    navLinks.forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
